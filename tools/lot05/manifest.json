@@ -1,0 +1,1068 @@
+[
+  {
+    "file": "VEL_B005_Givremorne.glb",
+    "bytes": 2693040,
+    "sha256": "e284f084749b96a3bb389dd588b3e853891ce52ea78fc7c528413ea4d9143005",
+    "qa": {
+      "animated_clips": 7,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Frost_Charge",
+          "duration": 1.8,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.00144,
+          "moving_bones": 25,
+          "sample_max": [
+            1.07938,
+            3.00406,
+            3.32975
+          ],
+          "sample_min": [
+            -1.06884,
+            0.0159,
+            -1.92048
+          ],
+          "tracks": 25
+        },
+        {
+          "advanced": true,
+          "clip": "Idle_Guard",
+          "duration": 3.6,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.84388,
+          "moving_bones": 24,
+          "sample_max": [
+            1.14091,
+            2.98463,
+            3.30058
+          ],
+          "sample_min": [
+            -1.15186,
+            0.01305,
+            -1.96565
+          ],
+          "tracks": 24
+        },
+        {
+          "advanced": true,
+          "clip": "Roar",
+          "duration": 2.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.72124,
+          "moving_bones": 24,
+          "sample_max": [
+            1.07938,
+            3.06109,
+            3.41544
+          ],
+          "sample_min": [
+            -1.06884,
+            0.01504,
+            -1.96562
+          ],
+          "tracks": 24
+        },
+        {
+          "advanced": true,
+          "clip": "Stagger",
+          "duration": 1.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.88146,
+          "moving_bones": 24,
+          "sample_max": [
+            1.29959,
+            3.07895,
+            3.19036
+          ],
+          "sample_min": [
+            -1.27726,
+            0.01508,
+            -1.96561
+          ],
+          "tracks": 24
+        },
+        {
+          "advanced": true,
+          "clip": "Stomp",
+          "duration": 1.85,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.72015,
+          "moving_bones": 25,
+          "sample_max": [
+            1.07938,
+            3.21482,
+            3.23978
+          ],
+          "sample_min": [
+            -1.06884,
+            0.01451,
+            -1.96557
+          ],
+          "tracks": 25
+        },
+        {
+          "advanced": true,
+          "clip": "Trunk_Sweep",
+          "duration": 2.0,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.40366,
+          "moving_bones": 24,
+          "sample_max": [
+            1.14078,
+            2.98461,
+            3.12311
+          ],
+          "sample_min": [
+            -1.15171,
+            0.01305,
+            -1.9656
+          ],
+          "tracks": 24
+        },
+        {
+          "advanced": true,
+          "clip": "Walk_Heavy",
+          "duration": 2.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.79902,
+          "moving_bones": 25,
+          "sample_max": [
+            1.1409,
+            3.07428,
+            3.30051
+          ],
+          "sample_min": [
+            -1.15177,
+            0.05376,
+            -1.96564
+          ],
+          "tracks": 25
+        }
+      ],
+      "bones": 26,
+      "center": [
+        0.0,
+        1.4875,
+        0.57876
+      ],
+      "errors": [],
+      "file": "VEL_B005_Givremorne.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Pelage fin",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Bois doré ancien",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Cristal boréal",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Écailles nacrées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Ardoise minérale",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Glace nervurée",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        1.08863,
+        2.96,
+        3.10331
+      ],
+      "meshes": 1,
+      "min": [
+        -1.08863,
+        0.015,
+        -1.94579
+      ],
+      "ok": true,
+      "probes": 1991,
+      "size": [
+        2.17727,
+        2.945,
+        5.04911
+      ],
+      "skeletons": 1,
+      "surfaces": 9,
+      "triangles": 50068,
+      "vertices": 30036,
+      "warnings": [],
+      "weighted_vertices": 30036
+    }
+  },
+  {
+    "file": "VEL_E003_Passerelle_des_Aurores.glb",
+    "bytes": 2514076,
+    "sha256": "fa5f0aed42b0328c46c019e248b224d0e5686817fd71e78843cca97399364921",
+    "qa": {
+      "animated_clips": 3,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Beacon_Awake",
+          "duration": 3.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.08007,
+          "moving_bones": 6,
+          "sample_max": [
+            1.37983,
+            2.11,
+            3.51805
+          ],
+          "sample_min": [
+            -1.36772,
+            -0.07971,
+            -3.51528
+          ],
+          "tracks": 12
+        },
+        {
+          "advanced": true,
+          "clip": "Blizzard",
+          "duration": 2.8,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.25792,
+          "moving_bones": 6,
+          "sample_max": [
+            1.37983,
+            2.11,
+            3.51805
+          ],
+          "sample_min": [
+            -1.36772,
+            -0.07971,
+            -3.51528
+          ],
+          "tracks": 6
+        },
+        {
+          "advanced": true,
+          "clip": "Gentle_Wind",
+          "duration": 4.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.07071,
+          "moving_bones": 6,
+          "sample_max": [
+            1.37983,
+            2.11,
+            3.51805
+          ],
+          "sample_min": [
+            -1.36772,
+            -0.07971,
+            -3.51528
+          ],
+          "tracks": 6
+        }
+      ],
+      "bones": 7,
+      "center": [
+        0.0061,
+        1.0203,
+        0.0
+      ],
+      "errors": [],
+      "file": "VEL_E003_Passerelle_des_Aurores.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Glace nervurée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Ardoise minérale",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Neige sculptée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Cristal boréal",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Bois doré ancien",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        1.38141,
+        2.12031,
+        3.64753
+      ],
+      "meshes": 1,
+      "min": [
+        -1.36921,
+        -0.07971,
+        -3.64753
+      ],
+      "ok": true,
+      "probes": 1346,
+      "size": [
+        2.75062,
+        2.20003,
+        7.29507
+      ],
+      "skeletons": 1,
+      "surfaces": 6,
+      "triangles": 49396,
+      "vertices": 32998,
+      "warnings": [],
+      "weighted_vertices": 32998
+    }
+  },
+  {
+    "file": "VEL_F010_Nivrel.glb",
+    "bytes": 1307344,
+    "sha256": "45be4358c9afe5a3a133fd9f5aca610bfa67531c8bb40a18da66964c560a2e75",
+    "qa": {
+      "animated_clips": 5,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Alert",
+          "duration": 2.1,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.155,
+          "moving_bones": 17,
+          "sample_max": [
+            0.37399,
+            1.59207,
+            0.7709
+          ],
+          "sample_min": [
+            -0.37959,
+            0.00031,
+            -0.81175
+          ],
+          "tracks": 17
+        },
+        {
+          "advanced": true,
+          "clip": "Hop",
+          "duration": 0.95,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.31573,
+          "moving_bones": 18,
+          "sample_max": [
+            0.40878,
+            1.64425,
+            0.77089
+          ],
+          "sample_min": [
+            -0.45348,
+            -0.05271,
+            -0.81145
+          ],
+          "tracks": 18
+        },
+        {
+          "advanced": true,
+          "clip": "Idle_Breathing",
+          "duration": 3.6,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.30669,
+          "moving_bones": 17,
+          "sample_max": [
+            0.40943,
+            1.60149,
+            0.7709
+          ],
+          "sample_min": [
+            -0.45416,
+            0.00031,
+            -0.81177
+          ],
+          "tracks": 17
+        },
+        {
+          "advanced": true,
+          "clip": "Jump",
+          "duration": 1.25,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.4781,
+          "moving_bones": 18,
+          "sample_max": [
+            0.37399,
+            1.85719,
+            0.7709
+          ],
+          "sample_min": [
+            -0.41123,
+            0.01,
+            -0.8116
+          ],
+          "tracks": 18
+        },
+        {
+          "advanced": true,
+          "clip": "Sniff",
+          "duration": 2.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.68979,
+          "moving_bones": 17,
+          "sample_max": [
+            0.42008,
+            1.6088,
+            0.77406
+          ],
+          "sample_min": [
+            -0.44078,
+            -0.02697,
+            -0.81175
+          ],
+          "tracks": 17
+        }
+      ],
+      "bones": 19,
+      "center": [
+        0.00059,
+        0.82046,
+        -0.01056
+      ],
+      "errors": [],
+      "file": "VEL_F010_Nivrel.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Pelage fin",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Feuillage",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Cristal boréal",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.40825,
+        1.63092,
+        0.768
+      ],
+      "meshes": 1,
+      "min": [
+        -0.40708,
+        0.01,
+        -0.78912
+      ],
+      "ok": true,
+      "probes": 1071,
+      "size": [
+        0.81533,
+        1.62092,
+        1.55712
+      ],
+      "skeletons": 1,
+      "surfaces": 7,
+      "triangles": 25208,
+      "vertices": 14897,
+      "warnings": [],
+      "weighted_vertices": 14897
+    }
+  },
+  {
+    "file": "VEL_F011_Pingoivre.glb",
+    "bytes": 1135908,
+    "sha256": "95fb9b826a3079e6661f78ad7f9015d1386f6366a20d0481c6ad77dca9f4970b",
+    "qa": {
+      "animated_clips": 5,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Idle",
+          "duration": 3.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.21394,
+          "moving_bones": 9,
+          "sample_max": [
+            0.568,
+            1.40338,
+            0.57116
+          ],
+          "sample_min": [
+            -0.56635,
+            -0.01047,
+            -0.49423
+          ],
+          "tracks": 9
+        },
+        {
+          "advanced": true,
+          "clip": "Jump",
+          "duration": 1.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.24798,
+          "moving_bones": 10,
+          "sample_max": [
+            0.54268,
+            1.52568,
+            0.57116
+          ],
+          "sample_min": [
+            -0.55774,
+            -0.01,
+            -0.49423
+          ],
+          "tracks": 10
+        },
+        {
+          "advanced": true,
+          "clip": "Slide",
+          "duration": 1.85,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.89666,
+          "moving_bones": 10,
+          "sample_max": [
+            0.54388,
+            1.40038,
+            0.98228
+          ],
+          "sample_min": [
+            -0.5581,
+            -0.35962,
+            -0.49208
+          ],
+          "tracks": 10
+        },
+        {
+          "advanced": true,
+          "clip": "Swim",
+          "duration": 1.65,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.55133,
+          "moving_bones": 9,
+          "sample_max": [
+            0.57895,
+            1.40038,
+            0.80024
+          ],
+          "sample_min": [
+            -0.5783,
+            -0.07596,
+            -0.56525
+          ],
+          "tracks": 9
+        },
+        {
+          "advanced": true,
+          "clip": "Waddle",
+          "duration": 1.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.23212,
+          "moving_bones": 10,
+          "sample_max": [
+            0.56891,
+            1.45062,
+            0.56776
+          ],
+          "sample_min": [
+            -0.57753,
+            -0.06123,
+            -0.49968
+          ],
+          "tracks": 10
+        }
+      ],
+      "bones": 10,
+      "center": [
+        0.0,
+        0.69535,
+        0.04224
+      ],
+      "errors": [],
+      "file": "VEL_F011_Pingoivre.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Pelage fin",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Écailles nacrées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Ardoise minérale",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Feuillage",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Cristal boréal",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.55265,
+        1.4007,
+        0.56506
+      ],
+      "meshes": 1,
+      "min": [
+        -0.55265,
+        -0.01,
+        -0.48059
+      ],
+      "ok": true,
+      "probes": 1535,
+      "size": [
+        1.1053,
+        1.4107,
+        1.04565
+      ],
+      "skeletons": 1,
+      "surfaces": 9,
+      "triangles": 18464,
+      "vertices": 10917,
+      "warnings": [],
+      "weighted_vertices": 10917
+    }
+  },
+  {
+    "file": "VEL_F012_Selko.glb",
+    "bytes": 1007160,
+    "sha256": "63b22d868eb64bf15fc5e5508522d5a001b41f9a159c6cf5a066d9f1bcb1f231",
+    "qa": {
+      "animated_clips": 5,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Dive",
+          "duration": 1.65,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.87763,
+          "moving_bones": 8,
+          "sample_max": [
+            0.81533,
+            0.90935,
+            1.13433
+          ],
+          "sample_min": [
+            -0.81623,
+            -0.31872,
+            -1.45171
+          ],
+          "tracks": 8
+        },
+        {
+          "advanced": true,
+          "clip": "Idle_Breathing",
+          "duration": 3.6,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.33024,
+          "moving_bones": 7,
+          "sample_max": [
+            0.82051,
+            0.94167,
+            1.00077
+          ],
+          "sample_min": [
+            -0.8099,
+            0.0107,
+            -1.50369
+          ],
+          "tracks": 7
+        },
+        {
+          "advanced": true,
+          "clip": "Playful",
+          "duration": 2.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.33303,
+          "moving_bones": 7,
+          "sample_max": [
+            0.81553,
+            1.00232,
+            0.97425
+          ],
+          "sample_min": [
+            -0.81634,
+            -0.05454,
+            -1.48294
+          ],
+          "tracks": 7
+        },
+        {
+          "advanced": true,
+          "clip": "Swim",
+          "duration": 1.55,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.40629,
+          "moving_bones": 8,
+          "sample_max": [
+            0.95106,
+            0.98523,
+            1.00072
+          ],
+          "sample_min": [
+            -0.95529,
+            -0.02015,
+            -1.50791
+          ],
+          "tracks": 8
+        },
+        {
+          "advanced": true,
+          "clip": "Wriggle",
+          "duration": 1.8,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.45371,
+          "moving_bones": 8,
+          "sample_max": [
+            0.81549,
+            1.02332,
+            0.97634
+          ],
+          "sample_min": [
+            -0.81637,
+            -0.14456,
+            -1.43656
+          ],
+          "tracks": 8
+        }
+      ],
+      "bones": 8,
+      "center": [
+        0.0,
+        0.48038,
+        -0.2256
+      ],
+      "errors": [],
+      "file": "VEL_F012_Selko.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Pelage fin",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Membrane irisée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Cristal boréal",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.75236,
+        0.91077,
+        0.97881
+      ],
+      "meshes": 1,
+      "min": [
+        -0.75236,
+        0.05,
+        -1.43
+      ],
+      "ok": true,
+      "probes": 1286,
+      "size": [
+        1.50471,
+        0.86077,
+        2.40881
+      ],
+      "skeletons": 1,
+      "surfaces": 7,
+      "triangles": 17136,
+      "vertices": 10511,
+      "warnings": [],
+      "weighted_vertices": 10511
+    }
+  }
+]
