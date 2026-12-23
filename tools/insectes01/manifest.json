@@ -1,0 +1,1447 @@
+[
+  {
+    "file": "VEL_I001_Fourmi_rousse.glb",
+    "bytes": 1548368,
+    "sha256": "90226659cd3c0795a8d37b3095718d931aa737be84e709032456d83fc9814690",
+    "qa": {
+      "animated_clips": 6,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Bite",
+          "duration": 1.25,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.01037,
+          "moving_bones": 27,
+          "sample_max": [
+            0.03471,
+            0.03848,
+            0.04993
+          ],
+          "sample_min": [
+            -0.03466,
+            -0.00316,
+            -0.05255
+          ],
+          "tracks": 27
+        },
+        {
+          "advanced": true,
+          "clip": "Forage",
+          "duration": 2.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.01439,
+          "moving_bones": 28,
+          "sample_max": [
+            0.04039,
+            0.03891,
+            0.04993
+          ],
+          "sample_min": [
+            -0.04011,
+            -0.00461,
+            -0.05255
+          ],
+          "tracks": 28
+        },
+        {
+          "advanced": true,
+          "clip": "Groom",
+          "duration": 2.7,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.01827,
+          "moving_bones": 28,
+          "sample_max": [
+            0.0404,
+            0.03891,
+            0.04994
+          ],
+          "sample_min": [
+            -0.04011,
+            -0.00411,
+            -0.05255
+          ],
+          "tracks": 28
+        },
+        {
+          "advanced": true,
+          "clip": "Idle",
+          "duration": 2.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.0104,
+          "moving_bones": 27,
+          "sample_max": [
+            0.03472,
+            0.03851,
+            0.04994
+          ],
+          "sample_min": [
+            -0.03467,
+            -0.00317,
+            -0.05255
+          ],
+          "tracks": 27
+        },
+        {
+          "advanced": true,
+          "clip": "Run",
+          "duration": 0.48,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.01348,
+          "moving_bones": 28,
+          "sample_max": [
+            0.03968,
+            0.03875,
+            0.04988
+          ],
+          "sample_min": [
+            -0.0399,
+            -0.00403,
+            -0.05256
+          ],
+          "tracks": 28
+        },
+        {
+          "advanced": true,
+          "clip": "Walk",
+          "duration": 0.85,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.01427,
+          "moving_bones": 28,
+          "sample_max": [
+            0.04033,
+            0.03884,
+            0.04993
+          ],
+          "sample_min": [
+            -0.04008,
+            -0.00459,
+            -0.05256
+          ],
+          "tracks": 28
+        }
+      ],
+      "bones": 28,
+      "center": [
+        0.0,
+        0.0175,
+        -0.00328
+      ],
+      "errors": [],
+      "file": "VEL_I001_Fourmi_rousse.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Cuticule microtexturée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Chitine sombre",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Œil composé à facettes",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Membrane articulaire",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Soies sensorielles",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.03272,
+        0.03478,
+        0.04703
+      ],
+      "meshes": 1,
+      "min": [
+        -0.03271,
+        0.00021,
+        -0.0536
+      ],
+      "ok": true,
+      "probes": 1179,
+      "size": [
+        0.06543,
+        0.03457,
+        0.10064
+      ],
+      "skeletons": 1,
+      "surfaces": 5,
+      "triangles": 24875,
+      "vertices": 15323,
+      "warnings": [],
+      "weighted_vertices": 15323
+    }
+  },
+  {
+    "file": "VEL_I002_Abeille_mellifere.glb",
+    "bytes": 3338640,
+    "sha256": "95415ffc534f6ba19394db13d2183b06f08cceca7616f31f1b23ccb9cff1910b",
+    "qa": {
+      "animated_clips": 7,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Flight",
+          "duration": 0.45,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.04023,
+          "moving_bones": 30,
+          "sample_max": [
+            0.05475,
+            0.06826,
+            0.07572
+          ],
+          "sample_min": [
+            -0.0546,
+            -0.00557,
+            -0.066
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Forage",
+          "duration": 2.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.01947,
+          "moving_bones": 30,
+          "sample_max": [
+            0.05641,
+            0.06061,
+            0.07584
+          ],
+          "sample_min": [
+            -0.05642,
+            -0.00592,
+            -0.066
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Groom",
+          "duration": 2.1,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.02376,
+          "moving_bones": 30,
+          "sample_max": [
+            0.05641,
+            0.06062,
+            0.07584
+          ],
+          "sample_min": [
+            -0.05642,
+            -0.00592,
+            -0.066
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Hover",
+          "duration": 1.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.04626,
+          "moving_bones": 30,
+          "sample_max": [
+            0.05475,
+            0.0741,
+            0.07584
+          ],
+          "sample_min": [
+            -0.0546,
+            -0.00583,
+            -0.066
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Idle",
+          "duration": 2.6,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.0177,
+          "moving_bones": 29,
+          "sample_max": [
+            0.05641,
+            0.05978,
+            0.07585
+          ],
+          "sample_min": [
+            -0.05642,
+            -0.00441,
+            -0.066
+          ],
+          "tracks": 29
+        },
+        {
+          "advanced": true,
+          "clip": "Takeoff",
+          "duration": 1.25,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.05378,
+          "moving_bones": 30,
+          "sample_max": [
+            0.05475,
+            0.08749,
+            0.07583
+          ],
+          "sample_min": [
+            -0.0546,
+            -0.00224,
+            -0.066
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Walk",
+          "duration": 0.9,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.01935,
+          "moving_bones": 30,
+          "sample_max": [
+            0.0564,
+            0.06056,
+            0.07583
+          ],
+          "sample_min": [
+            -0.05641,
+            -0.00588,
+            -0.066
+          ],
+          "tracks": 30
+        }
+      ],
+      "bones": 30,
+      "center": [
+        -1e-05,
+        0.02625,
+        0.00243
+      ],
+      "errors": [],
+      "file": "VEL_I002_Abeille_mellifere.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Cuticule microtexturée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Chitine sombre",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Œil composé à facettes",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Membrane articulaire",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Soies sensorielles",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Membrane alaire translucide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Nervures sclérifiées",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.05493,
+        0.05223,
+        0.07156
+      ],
+      "meshes": 1,
+      "min": [
+        -0.05495,
+        0.00028,
+        -0.06671
+      ],
+      "ok": true,
+      "probes": 1720,
+      "size": [
+        0.10988,
+        0.05195,
+        0.13827
+      ],
+      "skeletons": 1,
+      "surfaces": 7,
+      "triangles": 56240,
+      "vertices": 43087,
+      "warnings": [],
+      "weighted_vertices": 43087
+    }
+  },
+  {
+    "file": "VEL_I003_Libellule_bleue.glb",
+    "bytes": 2966804,
+    "sha256": "6dbab89fe399ac08dc47a11fa3a64ae763cf291d6ebf431951290521e965c632",
+    "qa": {
+      "animated_clips": 7,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Flight",
+          "duration": 0.42,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.11654,
+          "moving_bones": 39,
+          "sample_max": [
+            0.12383,
+            0.10134,
+            0.05732
+          ],
+          "sample_min": [
+            -0.12384,
+            -0.03834,
+            -0.14598
+          ],
+          "tracks": 39
+        },
+        {
+          "advanced": true,
+          "clip": "Groom",
+          "duration": 2.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.0508,
+          "moving_bones": 39,
+          "sample_max": [
+            0.12417,
+            0.07829,
+            0.06061
+          ],
+          "sample_min": [
+            -0.12418,
+            -0.0069,
+            -0.14598
+          ],
+          "tracks": 39
+        },
+        {
+          "advanced": true,
+          "clip": "Hover",
+          "duration": 1.1,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.13664,
+          "moving_bones": 39,
+          "sample_max": [
+            0.12375,
+            0.12323,
+            0.05739
+          ],
+          "sample_min": [
+            -0.12375,
+            -0.04694,
+            -0.14598
+          ],
+          "tracks": 39
+        },
+        {
+          "advanced": true,
+          "clip": "Idle",
+          "duration": 2.8,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.05073,
+          "moving_bones": 38,
+          "sample_max": [
+            0.12417,
+            0.07762,
+            0.0574
+          ],
+          "sample_min": [
+            -0.12418,
+            -0.00534,
+            -0.14598
+          ],
+          "tracks": 38
+        },
+        {
+          "advanced": true,
+          "clip": "Land",
+          "duration": 1.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.14478,
+          "moving_bones": 39,
+          "sample_max": [
+            0.12375,
+            0.14089,
+            0.0574
+          ],
+          "sample_min": [
+            -0.12375,
+            -0.04385,
+            -0.14598
+          ],
+          "tracks": 39
+        },
+        {
+          "advanced": true,
+          "clip": "Takeoff",
+          "duration": 1.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.14533,
+          "moving_bones": 39,
+          "sample_max": [
+            0.12375,
+            0.14136,
+            0.0574
+          ],
+          "sample_min": [
+            -0.12375,
+            -0.04466,
+            -0.14598
+          ],
+          "tracks": 39
+        },
+        {
+          "advanced": true,
+          "clip": "Walk",
+          "duration": 1.1,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.05082,
+          "moving_bones": 39,
+          "sample_max": [
+            0.12417,
+            0.07817,
+            0.06097
+          ],
+          "sample_min": [
+            -0.12418,
+            -0.00693,
+            -0.14598
+          ],
+          "tracks": 39
+        }
+      ],
+      "bones": 39,
+      "center": [
+        0.0,
+        0.02781,
+        -0.04612
+      ],
+      "errors": [],
+      "file": "VEL_I003_Libellule_bleue.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Cuticule microtexturée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Œil composé à facettes",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Chitine sombre",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Membrane articulaire",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Membrane alaire translucide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Nervures sclérifiées",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.12375,
+        0.05527,
+        0.05333
+      ],
+      "meshes": 1,
+      "min": [
+        -0.12375,
+        0.00035,
+        -0.14557
+      ],
+      "ok": true,
+      "probes": 1478,
+      "size": [
+        0.2475,
+        0.05492,
+        0.1989
+      ],
+      "skeletons": 1,
+      "surfaces": 6,
+      "triangles": 55508,
+      "vertices": 34134,
+      "warnings": [],
+      "weighted_vertices": 34134
+    }
+  },
+  {
+    "file": "VEL_I004_Coccinelle_sept_points.glb",
+    "bytes": 2597476,
+    "sha256": "132be561869b479611e7f5c04c136ba061a5e957fc5d5af48482a5feb3767dd0",
+    "qa": {
+      "animated_clips": 6,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Flight",
+          "duration": 0.55,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.01217,
+          "moving_bones": 28,
+          "sample_max": [
+            0.04079,
+            0.03703,
+            0.033
+          ],
+          "sample_min": [
+            -0.04079,
+            -0.00357,
+            -0.03633
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Groom",
+          "duration": 2.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.01512,
+          "moving_bones": 26,
+          "sample_max": [
+            0.03411,
+            0.03458,
+            0.03607
+          ],
+          "sample_min": [
+            -0.03347,
+            -0.00342,
+            -0.03828
+          ],
+          "tracks": 26
+        },
+        {
+          "advanced": true,
+          "clip": "Idle",
+          "duration": 2.8,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.0056,
+          "moving_bones": 25,
+          "sample_max": [
+            0.02899,
+            0.03417,
+            0.03309
+          ],
+          "sample_min": [
+            -0.02877,
+            -0.00266,
+            -0.03828
+          ],
+          "tracks": 25
+        },
+        {
+          "advanced": true,
+          "clip": "Land",
+          "duration": 1.8,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.04421,
+          "moving_bones": 30,
+          "sample_max": [
+            0.04133,
+            0.049,
+            0.03309
+          ],
+          "sample_min": [
+            -0.04145,
+            -0.00105,
+            -0.03825
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Takeoff",
+          "duration": 1.8,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.04421,
+          "moving_bones": 30,
+          "sample_max": [
+            0.04133,
+            0.049,
+            0.03309
+          ],
+          "sample_min": [
+            -0.04145,
+            -0.00105,
+            -0.03825
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Walk",
+          "duration": 0.85,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.01222,
+          "moving_bones": 26,
+          "sample_max": [
+            0.03404,
+            0.03457,
+            0.0367
+          ],
+          "sample_min": [
+            -0.03345,
+            -0.00346,
+            -0.03828
+          ],
+          "tracks": 26
+        }
+      ],
+      "bones": 30,
+      "center": [
+        0.0,
+        0.01683,
+        -0.00414
+      ],
+      "errors": [],
+      "file": "VEL_I004_Coccinelle_sept_points.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Chitine sombre",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Cuticule microtexturée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Œil composé à facettes",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Élytres brillants",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Membrane articulaire",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              1024,
+              1024
+            ]
+          },
+          "name": "Motifs naturels des élytres",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Membrane alaire translucide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Nervures sclérifiées",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.02686,
+        0.03345,
+        0.03024
+      ],
+      "meshes": 1,
+      "min": [
+        -0.02686,
+        0.00021,
+        -0.03852
+      ],
+      "ok": true,
+      "probes": 1950,
+      "size": [
+        0.05371,
+        0.03324,
+        0.06875
+      ],
+      "skeletons": 1,
+      "surfaces": 8,
+      "triangles": 42014,
+      "vertices": 25035,
+      "warnings": [],
+      "weighted_vertices": 25035
+    }
+  },
+  {
+    "file": "VEL_I005_Criquet_vert.glb",
+    "bytes": 2175024,
+    "sha256": "002e5b805d08bb8b98cdbc1721305b4dd3fee42a85a24f03dd200c55100efa77",
+    "qa": {
+      "animated_clips": 6,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Alert",
+          "duration": 1.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.03019,
+          "moving_bones": 29,
+          "sample_max": [
+            0.06309,
+            0.08737,
+            0.10452
+          ],
+          "sample_min": [
+            -0.06373,
+            -0.00784,
+            -0.10413
+          ],
+          "tracks": 29
+        },
+        {
+          "advanced": true,
+          "clip": "Groom",
+          "duration": 2.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.03261,
+          "moving_bones": 30,
+          "sample_max": [
+            0.07878,
+            0.08242,
+            0.10566
+          ],
+          "sample_min": [
+            -0.07969,
+            -0.01263,
+            -0.10413
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Idle",
+          "duration": 2.9,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.0236,
+          "moving_bones": 29,
+          "sample_max": [
+            0.06309,
+            0.08132,
+            0.10566
+          ],
+          "sample_min": [
+            -0.06374,
+            -0.00785,
+            -0.10413
+          ],
+          "tracks": 29
+        },
+        {
+          "advanced": true,
+          "clip": "Jump",
+          "duration": 1.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.04612,
+          "moving_bones": 30,
+          "sample_max": [
+            0.07576,
+            0.10496,
+            0.10566
+          ],
+          "sample_min": [
+            -0.07989,
+            -0.00318,
+            -0.10413
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Land",
+          "duration": 1.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.04215,
+          "moving_bones": 30,
+          "sample_max": [
+            0.06308,
+            0.10089,
+            0.10566
+          ],
+          "sample_min": [
+            -0.06374,
+            -0.00446,
+            -0.10433
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Walk",
+          "duration": 0.95,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.03235,
+          "moving_bones": 30,
+          "sample_max": [
+            0.07858,
+            0.08228,
+            0.10563
+          ],
+          "sample_min": [
+            -0.07955,
+            -0.01249,
+            -0.10413
+          ],
+          "tracks": 30
+        }
+      ],
+      "bones": 30,
+      "center": [
+        0.0,
+        0.03559,
+        -0.00097
+      ],
+      "errors": [],
+      "file": "VEL_I005_Criquet_vert.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Cuticule microtexturée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Chitine sombre",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Œil composé à facettes",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Membrane articulaire",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Écailles alaires",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Nervures sclérifiées",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.05742,
+        0.07081,
+        0.10205
+      ],
+      "meshes": 1,
+      "min": [
+        -0.05742,
+        0.00037,
+        -0.104
+      ],
+      "ok": true,
+      "probes": 1460,
+      "size": [
+        0.11483,
+        0.07044,
+        0.20605
+      ],
+      "skeletons": 1,
+      "surfaces": 6,
+      "triangles": 37412,
+      "vertices": 22493,
+      "warnings": [],
+      "weighted_vertices": 22493
+    }
+  },
+  {
+    "file": "VEL_I006_Papillon_paon_du_jour.glb",
+    "bytes": 2978244,
+    "sha256": "36402c3a8cc571fc7d65674e6b8ac3ff035490b27b8a131c13a68b8e7997fae9",
+    "qa": {
+      "animated_clips": 7,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Flight",
+          "duration": 0.75,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.08766,
+          "moving_bones": 30,
+          "sample_max": [
+            0.09375,
+            0.10913,
+            0.08368
+          ],
+          "sample_min": [
+            -0.09375,
+            -0.01476,
+            -0.06899
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Glide",
+          "duration": 2.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.02048,
+          "moving_bones": 29,
+          "sample_max": [
+            0.09523,
+            0.06476,
+            0.08372
+          ],
+          "sample_min": [
+            -0.09523,
+            -0.00527,
+            -0.06866
+          ],
+          "tracks": 29
+        },
+        {
+          "advanced": true,
+          "clip": "Idle",
+          "duration": 3.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.02048,
+          "moving_bones": 29,
+          "sample_max": [
+            0.09523,
+            0.06476,
+            0.08372
+          ],
+          "sample_min": [
+            -0.09524,
+            -0.00528,
+            -0.06866
+          ],
+          "tracks": 29
+        },
+        {
+          "advanced": true,
+          "clip": "Land",
+          "duration": 1.8,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.09875,
+          "moving_bones": 30,
+          "sample_max": [
+            0.09375,
+            0.13027,
+            0.08372
+          ],
+          "sample_min": [
+            -0.09375,
+            -0.01823,
+            -0.06899
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Rest_Closed",
+          "duration": 2.8,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.09443,
+          "moving_bones": 29,
+          "sample_max": [
+            0.09375,
+            0.12559,
+            0.08372
+          ],
+          "sample_min": [
+            -0.09382,
+            -0.00527,
+            -0.06845
+          ],
+          "tracks": 29
+        },
+        {
+          "advanced": true,
+          "clip": "Takeoff",
+          "duration": 1.6,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.09874,
+          "moving_bones": 30,
+          "sample_max": [
+            0.09375,
+            0.13003,
+            0.08372
+          ],
+          "sample_min": [
+            -0.09375,
+            -0.01762,
+            -0.06899
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Walk",
+          "duration": 1.1,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.0218,
+          "moving_bones": 30,
+          "sample_max": [
+            0.09522,
+            0.06575,
+            0.08371
+          ],
+          "sample_min": [
+            -0.09523,
+            -0.00631,
+            -0.06866
+          ],
+          "tracks": 30
+        }
+      ],
+      "bones": 30,
+      "center": [
+        0.0,
+        0.02827,
+        0.00593
+      ],
+      "errors": [],
+      "file": "VEL_I006_Papillon_paon_du_jour.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Cuticule microtexturée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Œil composé à facettes",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Chitine sombre",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Membrane articulaire",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Soies sensorielles",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              1024,
+              1024
+            ]
+          },
+          "name": "Écailles de l’aile antérieure",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Nervures sclérifiées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              1024,
+              1024
+            ]
+          },
+          "name": "Écailles de l’aile postérieure",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.09375,
+        0.0562,
+        0.07955
+      ],
+      "meshes": 1,
+      "min": [
+        -0.09375,
+        0.00035,
+        -0.06769
+      ],
+      "ok": true,
+      "probes": 1919,
+      "size": [
+        0.1875,
+        0.05585,
+        0.14724
+      ],
+      "skeletons": 1,
+      "surfaces": 8,
+      "triangles": 32646,
+      "vertices": 21986,
+      "warnings": [],
+      "weighted_vertices": 21986
+    }
+  }
+]
