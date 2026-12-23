@@ -1,0 +1,1033 @@
+[
+  {
+    "file": "VEL_B010_Ignorak.glb",
+    "bytes": 2909480,
+    "sha256": "17e2c313c76785f9863668975c8122874b19e4e22d823e412cf988f259930bd5",
+    "git_blob": "e342a90e58ba4f769bd92ea4cbb0e50b2cec07e1",
+    "bones": 24,
+    "clips": [
+      "Idle_Guard",
+      "Walk_Heavy",
+      "Magma_Breath",
+      "Tail_Sweep",
+      "Lava_Dive",
+      "Ground_Slam",
+      "Roar",
+      "Stagger"
+    ],
+    "godot": {
+      "animated_clips": 8,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Ground_Slam",
+          "duration": 2.0,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.18951,
+          "moving_bones": 24,
+          "sample_max": [
+            1.4466,
+            2.78327,
+            2.39807
+          ],
+          "sample_min": [
+            -1.48459,
+            -0.08023,
+            -3.97102
+          ],
+          "tracks": 24
+        },
+        {
+          "advanced": true,
+          "clip": "Idle_Guard",
+          "duration": 4.1,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.10144,
+          "moving_bones": 24,
+          "sample_max": [
+            1.47783,
+            2.36051,
+            2.39967
+          ],
+          "sample_min": [
+            -1.5143,
+            -0.02958,
+            -3.97102
+          ],
+          "tracks": 24
+        },
+        {
+          "advanced": true,
+          "clip": "Lava_Dive",
+          "duration": 2.6,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.26306,
+          "moving_bones": 24,
+          "sample_max": [
+            1.45634,
+            2.29551,
+            2.38599
+          ],
+          "sample_min": [
+            -1.46963,
+            -0.74477,
+            -4.17789
+          ],
+          "tracks": 24
+        },
+        {
+          "advanced": true,
+          "clip": "Magma_Breath",
+          "duration": 2.8,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.1212,
+          "moving_bones": 24,
+          "sample_max": [
+            1.47781,
+            2.32501,
+            2.39858
+          ],
+          "sample_min": [
+            -1.51424,
+            -0.03782,
+            -3.97102
+          ],
+          "tracks": 24
+        },
+        {
+          "advanced": true,
+          "clip": "Roar",
+          "duration": 2.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.10089,
+          "moving_bones": 24,
+          "sample_max": [
+            1.47782,
+            2.30142,
+            2.39847
+          ],
+          "sample_min": [
+            -1.51421,
+            -0.02959,
+            -3.97102
+          ],
+          "tracks": 24
+        },
+        {
+          "advanced": true,
+          "clip": "Stagger",
+          "duration": 1.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.66552,
+          "moving_bones": 24,
+          "sample_max": [
+            1.59232,
+            2.68755,
+            2.45488
+          ],
+          "sample_min": [
+            -1.69029,
+            -0.28127,
+            -3.97504
+          ],
+          "tracks": 25
+        },
+        {
+          "advanced": true,
+          "clip": "Tail_Sweep",
+          "duration": 2.1,
+          "end_gap": 0.0,
+          "max_sample_displacement": 4.50557,
+          "moving_bones": 24,
+          "sample_max": [
+            2.98912,
+            2.39816,
+            2.38985
+          ],
+          "sample_min": [
+            -2.886,
+            -0.02862,
+            -3.89988
+          ],
+          "tracks": 24
+        },
+        {
+          "advanced": true,
+          "clip": "Walk_Heavy",
+          "duration": 2.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.1007,
+          "moving_bones": 24,
+          "sample_max": [
+            1.49408,
+            2.36047,
+            2.39966
+          ],
+          "sample_min": [
+            -1.51755,
+            -0.11339,
+            -3.97102
+          ],
+          "tracks": 24
+        }
+      ],
+      "bones": 24,
+      "center": [
+        0.0,
+        1.18861,
+        -0.75686
+      ],
+      "errors": [],
+      "file": "VEL_B010_Ignorak.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Peau volcanique",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Basalte fracturé",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Magma vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        1.41982,
+        2.33222,
+        2.45
+      ],
+      "meshes": 1,
+      "min": [
+        -1.41982,
+        0.045,
+        -3.96373
+      ],
+      "ok": true,
+      "probes": 1298,
+      "size": [
+        2.83964,
+        2.28721,
+        6.41373
+      ],
+      "skeletons": 1,
+      "surfaces": 6,
+      "triangles": 60556,
+      "vertices": 34923,
+      "warnings": [],
+      "weighted_vertices": 34923
+    }
+  },
+  {
+    "file": "VEL_E008_Forge_des_Braises.glb",
+    "bytes": 1171128,
+    "sha256": "cbc1808c20af1c16e6efff3ebbae8c1114dc9e418b1404fe57b02d5f1947fa14",
+    "git_blob": "050c87f1c0c2522807345ce4e4d9ccb34af24325",
+    "bones": 27,
+    "clips": [
+      "Idle_Glow",
+      "Activate",
+      "Eruption"
+    ],
+    "godot": {
+      "animated_clips": 3,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Activate",
+          "duration": 3.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.63007,
+          "moving_bones": 26,
+          "sample_max": [
+            1.96182,
+            2.85326,
+            1.62035
+          ],
+          "sample_min": [
+            -1.97734,
+            -0.12451,
+            -1.42263
+          ],
+          "tracks": 43
+        },
+        {
+          "advanced": true,
+          "clip": "Eruption",
+          "duration": 3.0,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.72036,
+          "moving_bones": 26,
+          "sample_max": [
+            1.96182,
+            2.85326,
+            1.62035
+          ],
+          "sample_min": [
+            -1.97734,
+            -0.12451,
+            -1.42263
+          ],
+          "tracks": 42
+        },
+        {
+          "advanced": true,
+          "clip": "Idle_Glow",
+          "duration": 4.1,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.24228,
+          "moving_bones": 26,
+          "sample_max": [
+            1.96182,
+            2.85326,
+            1.62035
+          ],
+          "sample_min": [
+            -1.97734,
+            -0.12451,
+            -1.42263
+          ],
+          "tracks": 42
+        }
+      ],
+      "bones": 27,
+      "center": [
+        0.05836,
+        1.36694,
+        -0.01212
+      ],
+      "errors": [],
+      "file": "VEL_E008_Forge_des_Braises.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Basalte fracturé",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Lave incandescente",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Magma vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Cuivre patiné",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        2.37659,
+        2.86361,
+        1.74618
+      ],
+      "meshes": 1,
+      "min": [
+        -2.25987,
+        -0.12973,
+        -1.77043
+      ],
+      "ok": true,
+      "probes": 960,
+      "size": [
+        4.63646,
+        2.99334,
+        3.51661
+      ],
+      "skeletons": 1,
+      "surfaces": 4,
+      "triangles": 17622,
+      "vertices": 10801,
+      "warnings": [],
+      "weighted_vertices": 10801
+    }
+  },
+  {
+    "file": "VEL_F025_Pyrik.glb",
+    "bytes": 1185056,
+    "sha256": "a3faabde8abf54db851d0c108516133ea60c087a9314ef1d13ebf14cd9fc9735",
+    "git_blob": "f03a556fcc3b37941af5254868d0708b226767af",
+    "bones": 9,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Curl",
+      "Roll",
+      "Sniff"
+    ],
+    "godot": {
+      "animated_clips": 5,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Curl",
+          "duration": 2.1,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.41298,
+          "moving_bones": 9,
+          "sample_max": [
+            0.52865,
+            0.91457,
+            0.78436
+          ],
+          "sample_min": [
+            -0.51907,
+            -0.01583,
+            -0.60573
+          ],
+          "tracks": 11
+        },
+        {
+          "advanced": true,
+          "clip": "Idle",
+          "duration": 3.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.09459,
+          "moving_bones": 9,
+          "sample_max": [
+            0.51399,
+            0.89103,
+            0.78436
+          ],
+          "sample_min": [
+            -0.50373,
+            0.00072,
+            -0.61481
+          ],
+          "tracks": 9
+        },
+        {
+          "advanced": true,
+          "clip": "Roll",
+          "duration": 1.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.96719,
+          "moving_bones": 9,
+          "sample_max": [
+            0.51398,
+            0.92518,
+            1.14913
+          ],
+          "sample_min": [
+            -0.50372,
+            -0.70678,
+            -0.87137
+          ],
+          "tracks": 10
+        },
+        {
+          "advanced": true,
+          "clip": "Sniff",
+          "duration": 2.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.14716,
+          "moving_bones": 9,
+          "sample_max": [
+            0.51398,
+            0.89103,
+            0.78452
+          ],
+          "sample_min": [
+            -0.50373,
+            0.00073,
+            -0.6148
+          ],
+          "tracks": 9
+        },
+        {
+          "advanced": true,
+          "clip": "Walk",
+          "duration": 1.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.1679,
+          "moving_bones": 9,
+          "sample_max": [
+            0.51396,
+            0.89097,
+            0.78436
+          ],
+          "sample_min": [
+            -0.50371,
+            -0.00872,
+            -0.61478
+          ],
+          "tracks": 9
+        }
+      ],
+      "bones": 9,
+      "center": [
+        0.01361,
+        0.45252,
+        0.08366
+      ],
+      "errors": [],
+      "file": "VEL_F025_Pyrik.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Pelage fin",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Basalte fracturé",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Magma vivant",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.52745,
+        0.88305,
+        0.78436
+      ],
+      "meshes": 1,
+      "min": [
+        -0.50023,
+        0.022,
+        -0.61704
+      ],
+      "ok": true,
+      "probes": 1117,
+      "size": [
+        1.02768,
+        0.86105,
+        1.4014
+      ],
+      "skeletons": 1,
+      "surfaces": 6,
+      "triangles": 21596,
+      "vertices": 13413,
+      "warnings": [],
+      "weighted_vertices": 13413
+    }
+  },
+  {
+    "file": "VEL_F026_Magmalys.glb",
+    "bytes": 1270176,
+    "sha256": "5d3a7b783214e800c1fa214705718297461cf677d8a71b8ce755fcc2f2227d07",
+    "git_blob": "6427f0826ece14378518324c6e90b65e53143370",
+    "bones": 23,
+    "clips": [
+      "Idle",
+      "Walk_Side",
+      "Claw_Snap",
+      "Guard",
+      "Scuttle"
+    ],
+    "godot": {
+      "animated_clips": 5,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Claw_Snap",
+          "duration": 1.7,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.56172,
+          "moving_bones": 23,
+          "sample_max": [
+            1.30472,
+            1.01765,
+            1.16415
+          ],
+          "sample_min": [
+            -1.28228,
+            -0.0004,
+            -0.61446
+          ],
+          "tracks": 23
+        },
+        {
+          "advanced": true,
+          "clip": "Guard",
+          "duration": 2.0,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.41439,
+          "moving_bones": 23,
+          "sample_max": [
+            1.36203,
+            0.97778,
+            1.16514
+          ],
+          "sample_min": [
+            -1.34472,
+            -0.00042,
+            -0.61444
+          ],
+          "tracks": 23
+        },
+        {
+          "advanced": true,
+          "clip": "Idle",
+          "duration": 3.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.3675,
+          "moving_bones": 23,
+          "sample_max": [
+            1.32189,
+            0.9778,
+            1.24919
+          ],
+          "sample_min": [
+            -1.18158,
+            -0.00045,
+            -0.61451
+          ],
+          "tracks": 23
+        },
+        {
+          "advanced": true,
+          "clip": "Scuttle",
+          "duration": 1.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.49534,
+          "moving_bones": 23,
+          "sample_max": [
+            1.52681,
+            0.98673,
+            1.32424
+          ],
+          "sample_min": [
+            -1.16778,
+            0.01694,
+            -0.59799
+          ],
+          "tracks": 23
+        },
+        {
+          "advanced": true,
+          "clip": "Walk_Side",
+          "duration": 1.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.53024,
+          "moving_bones": 23,
+          "sample_max": [
+            1.46181,
+            0.99359,
+            1.24915
+          ],
+          "sample_min": [
+            -1.29589,
+            0.0272,
+            -0.68539
+          ],
+          "tracks": 23
+        }
+      ],
+      "bones": 23,
+      "center": [
+        0.0,
+        0.48606,
+        0.29842
+      ],
+      "errors": [],
+      "file": "VEL_F026_Magmalys.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Basalte fracturé",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Magma vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Peau volcanique",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        1.17112,
+        0.956,
+        1.16599
+      ],
+      "meshes": 1,
+      "min": [
+        -1.17112,
+        0.01611,
+        -0.56914
+      ],
+      "ok": true,
+      "probes": 1211,
+      "size": [
+        2.34224,
+        0.93989,
+        1.73513
+      ],
+      "skeletons": 1,
+      "surfaces": 6,
+      "triangles": 23178,
+      "vertices": 13431,
+      "warnings": [],
+      "weighted_vertices": 13431
+    }
+  },
+  {
+    "file": "VEL_F027_Cendral.glb",
+    "bytes": 1159032,
+    "sha256": "786e8ee20b44fca31f6cf1b6d347be6d619a4787f3e0e35376b0b77cc23f435d",
+    "git_blob": "826de5d0699a808c4f5de91f0f776b47e04e41dc",
+    "bones": 21,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Jump",
+      "Headbutt"
+    ],
+    "godot": {
+      "animated_clips": 5,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Headbutt",
+          "duration": 1.6,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.56256,
+          "moving_bones": 21,
+          "sample_max": [
+            0.32575,
+            1.47427,
+            1.05686
+          ],
+          "sample_min": [
+            -0.32856,
+            0.0013,
+            -0.64169
+          ],
+          "tracks": 21
+        },
+        {
+          "advanced": true,
+          "clip": "Idle",
+          "duration": 3.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.1465,
+          "moving_bones": 21,
+          "sample_max": [
+            0.37464,
+            1.4111,
+            0.89925
+          ],
+          "sample_min": [
+            -0.37375,
+            -0.01258,
+            -0.65742
+          ],
+          "tracks": 21
+        },
+        {
+          "advanced": true,
+          "clip": "Jump",
+          "duration": 1.8,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.4667,
+          "moving_bones": 21,
+          "sample_max": [
+            0.37463,
+            1.68565,
+            1.10229
+          ],
+          "sample_min": [
+            -0.3737,
+            -0.00293,
+            -0.64
+          ],
+          "tracks": 21
+        },
+        {
+          "advanced": true,
+          "clip": "Run",
+          "duration": 1.15,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.42314,
+          "moving_bones": 21,
+          "sample_max": [
+            0.37439,
+            1.41095,
+            0.89923
+          ],
+          "sample_min": [
+            -0.37356,
+            -0.01096,
+            -0.65734
+          ],
+          "tracks": 21
+        },
+        {
+          "advanced": true,
+          "clip": "Walk",
+          "duration": 1.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.25597,
+          "moving_bones": 21,
+          "sample_max": [
+            0.37464,
+            1.41105,
+            0.89924
+          ],
+          "sample_min": [
+            -0.37368,
+            -0.01173,
+            -0.65742
+          ],
+          "tracks": 21
+        }
+      ],
+      "bones": 21,
+      "center": [
+        -0.00029,
+        0.69897,
+        0.12435
+      ],
+      "errors": [],
+      "file": "VEL_F027_Cendral.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Pelage fin",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Basalte fracturé",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Magma vivant",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.33083,
+        1.37993,
+        0.88942
+      ],
+      "meshes": 1,
+      "min": [
+        -0.33141,
+        0.018,
+        -0.64073
+      ],
+      "ok": true,
+      "probes": 1127,
+      "size": [
+        0.66224,
+        1.36193,
+        1.53016
+      ],
+      "skeletons": 1,
+      "surfaces": 6,
+      "triangles": 20430,
+      "vertices": 12103,
+      "warnings": [],
+      "weighted_vertices": 12103
+    }
+  }
+]
