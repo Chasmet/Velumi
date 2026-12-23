@@ -1,0 +1,296 @@
+[
+  {
+    "file": "VEL_P007_Tivren.glb",
+    "bytes": 1253664,
+    "sha256": "20a4e6a2d507b4310e9389a18a25d320540da5421f0c62baadfb3f2faecd54d5",
+    "git_blob": "f4b502fc9f2e471bd8040f3b1d58ed72407ddc2f",
+    "triangles": 12568,
+    "bones": 24,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Talk",
+      "Wave",
+      "Point",
+      "Give",
+      "Work",
+      "Rest",
+      "Look_Around",
+      "Celebrate"
+    ]
+  },
+  {
+    "file": "VEL_P008_Bardoc.glb",
+    "bytes": 1327268,
+    "sha256": "e5bd8d6d541ca62128fe79560febe6c7bede77705a05015df4460922a35517fb",
+    "git_blob": "7c77aa50d781c3d4aef87159ee937787df076351",
+    "triangles": 11874,
+    "bones": 24,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Talk",
+      "Wave",
+      "Point",
+      "Give",
+      "Work",
+      "Rest",
+      "Look_Around",
+      "Celebrate"
+    ]
+  },
+  {
+    "file": "VEL_P009_Mourvan.glb",
+    "bytes": 1376100,
+    "sha256": "36b7a70bcb62b978e0ab7e76e1ce990fb00acc820804cc763cd0d30cf5fea250",
+    "git_blob": "346dcbe0f3e25df4d623bdfa41f3724dd1a73fec",
+    "triangles": 12982,
+    "bones": 24,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Talk",
+      "Wave",
+      "Point",
+      "Give",
+      "Work",
+      "Rest",
+      "Look_Around",
+      "Celebrate"
+    ]
+  },
+  {
+    "file": "VEL_P010_Felyra.glb",
+    "bytes": 1330024,
+    "sha256": "ab8efc85a4d25c3f06dbe0e35bc03297d8dde0f023212de795e70648e0fc2c80",
+    "git_blob": "5b6ede5d510af3e676eecdaa901ed509c1585df5",
+    "triangles": 12036,
+    "bones": 24,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Talk",
+      "Wave",
+      "Point",
+      "Give",
+      "Work",
+      "Rest",
+      "Look_Around",
+      "Celebrate"
+    ]
+  },
+  {
+    "file": "VEL_P011_Corvyn.glb",
+    "bytes": 1135680,
+    "sha256": "114518de73af1b4b0a99d1b80b7d0353eecf6dfd6b6cbd12fcce0d432dd534e0",
+    "git_blob": "c9593633dcc72301b0e4deb778b760d10ae95025",
+    "triangles": 11456,
+    "bones": 24,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Talk",
+      "Wave",
+      "Point",
+      "Give",
+      "Work",
+      "Rest",
+      "Look_Around",
+      "Celebrate"
+    ]
+  },
+  {
+    "file": "VEL_P012_Nymara.glb",
+    "bytes": 1347480,
+    "sha256": "0906cd770c3c660a9abfdc0ac7059dc9413eaf23bd871ba9d3817f727aa85c78",
+    "git_blob": "86c125a3b3c88ee09c16d03897e62cd82804774b",
+    "triangles": 11228,
+    "bones": 24,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Talk",
+      "Wave",
+      "Point",
+      "Give",
+      "Work",
+      "Rest",
+      "Look_Around",
+      "Celebrate"
+    ]
+  },
+  {
+    "file": "VEL_P013_Piprel.glb",
+    "bytes": 1356856,
+    "sha256": "c0a0e1344cedfb45972d1abb7026e72b935826d43afe34212f62af2d3e0e0af6",
+    "git_blob": "152047e5d98c2c6cec4747b5f5eb399a121e0d54",
+    "triangles": 12600,
+    "bones": 24,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Talk",
+      "Wave",
+      "Point",
+      "Give",
+      "Work",
+      "Rest",
+      "Look_Around",
+      "Celebrate"
+    ]
+  },
+  {
+    "file": "VEL_P014_Oryvan.glb",
+    "bytes": 1336892,
+    "sha256": "4c287bbdc0ee98165c84f19edc4424c379d05cdb1240c489c5d0a7e9ff927c45",
+    "git_blob": "520941061a83d60e9c38a6edaf4b17b24acd16c5",
+    "triangles": 12256,
+    "bones": 24,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Talk",
+      "Wave",
+      "Point",
+      "Give",
+      "Work",
+      "Rest",
+      "Look_Around",
+      "Celebrate"
+    ]
+  },
+  {
+    "file": "VEL_P015_Tortelis.glb",
+    "bytes": 1224660,
+    "sha256": "4f6ca746fcf5e963af75aded0bac045f7640089567c755f7b0a285ff66288314",
+    "git_blob": "2523decd66e2ae8101397faa9ecc61ef27cdf6f0",
+    "triangles": 11624,
+    "bones": 24,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Talk",
+      "Wave",
+      "Point",
+      "Give",
+      "Work",
+      "Rest",
+      "Look_Around",
+      "Celebrate"
+    ]
+  },
+  {
+    "file": "VEL_P016_Serevane.glb",
+    "bytes": 1438648,
+    "sha256": "9b18e9e201dedbe48cb7a09d361babf04a02844083533f7bd0c8dfd719af48c5",
+    "git_blob": "3ad697f954e225a9268b91dcd54ceafbe5745815",
+    "triangles": 13332,
+    "bones": 24,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Talk",
+      "Wave",
+      "Point",
+      "Give",
+      "Work",
+      "Rest",
+      "Look_Around",
+      "Celebrate"
+    ]
+  },
+  {
+    "file": "VEL_P017_Virelio.glb",
+    "bytes": 1271944,
+    "sha256": "6ae56f1eee8eb0276b148002a9e647cc64ae6fca2e707cdb902d7443336ad955",
+    "git_blob": "21b7acc82f340c2df2e05f685ab5cf959648741c",
+    "triangles": 13008,
+    "bones": 24,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Talk",
+      "Wave",
+      "Point",
+      "Give",
+      "Work",
+      "Rest",
+      "Look_Around",
+      "Celebrate"
+    ]
+  },
+  {
+    "file": "VEL_P018_Mycora.glb",
+    "bytes": 1269136,
+    "sha256": "1af833db342b0c08f61a8a6b77979a4002c5a787f44b378732119c970f08d807",
+    "git_blob": "420aadbacdea8471a60223b6ef6c6b42253b31ee",
+    "triangles": 12145,
+    "bones": 24,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Talk",
+      "Wave",
+      "Point",
+      "Give",
+      "Work",
+      "Rest",
+      "Look_Around",
+      "Celebrate"
+    ]
+  },
+  {
+    "file": "VEL_P019_Mossin.glb",
+    "bytes": 1204956,
+    "sha256": "d44328a06d5b12ffe91266630063a34f51cc073e6cdd9c1a7626f8720b50aa65",
+    "git_blob": "030559f7a2eb1d1d59e746be269f544dc05db00f",
+    "triangles": 10124,
+    "bones": 24,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Talk",
+      "Wave",
+      "Point",
+      "Give",
+      "Work",
+      "Rest",
+      "Look_Around",
+      "Celebrate"
+    ]
+  },
+  {
+    "file": "VEL_P020_Lizor.glb",
+    "bytes": 1356736,
+    "sha256": "853c8cc2ecfe2f1265f3382a1355b9a8a4163e2f52706de9cd158b2a86efd43c",
+    "git_blob": "946ddea71ccc67c45ef3b147ef5b57b71a2e9586",
+    "triangles": 12572,
+    "bones": 24,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Talk",
+      "Wave",
+      "Point",
+      "Give",
+      "Work",
+      "Rest",
+      "Look_Around",
+      "Celebrate"
+    ]
+  }
+]

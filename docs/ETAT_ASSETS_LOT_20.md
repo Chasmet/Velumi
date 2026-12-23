@@ -1,0 +1,2 @@
+# Inventaire après lot 20
+198/230 modèles maîtres (86,09%), 662 clips intégrés. Héros 1/1; PNJ 20/20; faune 45/45; végétation 35/35; structures 35/35; accessoires 50/50; boss et mini-boss 12/20; hostiles 0/24. Restent 24 ennemis et 8 mini-boss. Les 14 personnages de ce lot partagent un standard d'animation mais ont des espèces, proportions, rôles, accessoires et géométries dédiés. La synchronisation CHK reste bloquée hors ligne. Les fichiers validés ne sont pas écrasés. Les niveaux, IA et performances Android restent à réaliser.

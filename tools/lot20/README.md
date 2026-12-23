@@ -1,0 +1,2 @@
+# Lot 20 — Habitants de Velumi
+P007-P020, 14 personnages anthropomorphes distincts. Messager, charpentier, gardien, cartographe, archiviste, herboriste, aubergiste, berger, potier, druide, marchand, apothicaire, jardinier, veilleur. 11 clips chacun (Idle, Walk, Run, Talk, Wave, Point, Give, Work, Rest, Look_Around, Celebrate), 154 clips. Import runtime Godot et échantillonnage du skin vérifiés individuellement, deux vues Blender. Style stylisé texturé; animations et accessoires visuels, pas encore dialogues/IA, collisions ou intégration Android. Héros officiel intact.
