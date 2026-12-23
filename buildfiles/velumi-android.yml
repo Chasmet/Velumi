@@ -1,0 +1,66 @@
+name: VELUMI Android preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android export tools
+        run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.1.0"
+      - name: Install and verify Godot 4.8
+        shell: bash
+        run: |
+          set -euo pipefail
+          url='https://github.com/godotengine/godot-builds/releases/download/4.8-stable'
+          templates="$GITHUB_WORKSPACE/buildfiles/.cache/data/godot/export_templates/4.8.stable"
+          cd "$RUNNER_TEMP"
+          mkdir -p "$templates" godot
+          curl --retry 4 -fsSL "$url/Godot_v4.8-stable_linux.x86_64.zip" -o editor.zip
+          echo '3b56f9fe8f0ea24c9af9ed820d6f7897664aef4aa0fba5fa8cfc2ed6022782bba1a7a1ca69b940e680b0e942b3e154c651db1609c9eb9c96f31f2fad8352193b  editor.zip' | sha512sum -c -
+          unzip -q editor.zip -d godot
+          mv godot/Godot_v4.8-stable_linux.x86_64 godot/godot
+          chmod +x godot/godot
+          echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
+          curl --retry 4 -fsSL "$url/Godot_v4.8-stable_export_templates.tpz" -o templates.tpz
+          echo '1a9f118018565249d83751c9278940b08c1c00bf5c02951a55741a122cefed497fe7178832ec3818b3887f7adab03b0e4f07b0526080325292d2a08679f7e307  templates.tpz' | sha512sum -c -
+          unzip -jq templates.tpz templates/android_release.apk templates/android_debug.apk templates/version.txt -d "$templates"
+          rm templates.tpz editor.zip
+      - name: Export and verify offline preview
+        env:
+          STORE_DATA: ${{ secrets.VELUMI_PREVIEW_KEYSTORE_BASE64 }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: ${{ secrets.VELUMI_PREVIEW_ALIAS }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.VELUMI_PREVIEW_PASSWORD }}
+        run: |
+          set -euo pipefail
+          umask 077
+          : "${STORE_DATA:?Configure VELUMI_PREVIEW_KEYSTORE_BASE64 first}"
+          : "${GODOT_ANDROID_KEYSTORE_RELEASE_USER:?Configure VELUMI_PREVIEW_ALIAS first}"
+          : "${GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD:?Configure VELUMI_PREVIEW_PASSWORD first}"
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$RUNNER_TEMP/preview.jks"
+          trap 'rm -f -- "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"' EXIT
+          printf %s "$STORE_DATA" | base64 --decode > "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"
+          unset STORE_DATA
+          bash buildfiles/build-android.sh game dist/VELUMI-arm64.apk
+      - name: Keep the APK and its checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: VELUMI-Android-arm64-${{ github.run_number }}
+          path: |
+            dist/VELUMI-arm64.apk
+            dist/VELUMI-arm64.apk.sha256
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 14

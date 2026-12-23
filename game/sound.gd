@@ -1,0 +1,105 @@
+extends Node
+## Forêt de Veloluni. Une boucle stéréo et des effets joués sur huit voix.
+const FOREST: AudioStreamOggVorbis = preload("res://audio/sous_bois.ogg")
+const SOUNDS := {
+	"jump": preload("res://audio/jump.ogg"),
+	"swing": preload("res://audio/swing.ogg"),
+	"hit": preload("res://audio/hit.ogg"),
+	"hurt": preload("res://audio/hurt.ogg"),
+	"collect": preload("res://audio/collect.ogg"),
+	"talk": preload("res://audio/talk.ogg"),
+	"win": preload("res://audio/win.ogg"),
+	"save": preload("res://audio/save.ogg"),
+	"over": preload("res://audio/over.ogg"),
+	"step": preload("res://audio/step.ogg"),
+	"step2": preload("res://audio/step2.ogg"),
+	"step3": preload("res://audio/step3.ogg")
+}
+const STEPS := ["step", "step2", "step3"]
+const LIMIT_MS := {"step":115, "swing":75, "hit":55, "hurt":120, "talk":210, "save":290, "win":800, "over":800}
+var _forest := AudioStreamPlayer.new()
+var _voices: Array[AudioStreamPlayer] = []
+var _last_time := {}
+var _enabled := true
+var _foot := 0
+var _next := 0
+var _duck: Tween
+var _rng := RandomNumberGenerator.new()
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_rng.randomize()
+	add_child(_forest)
+	var background: AudioStreamOggVorbis = FOREST
+	background.loop = true
+	_forest.stream = background
+	for i in range(8):
+		var player := AudioStreamPlayer.new()
+		add_child(player)
+		_voices.append(player)
+	if _enabled:
+		_start()
+
+func _start() -> void:
+	_forest.volume_db = -50.0
+	_forest.play()
+	_duck = create_tween()
+	_duck.tween_property(_forest, "volume_db", 0.0, 0.82).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+func toggle(enabled: bool) -> void:
+	_enabled = enabled
+	if not is_node_ready():
+		return
+	if enabled:
+		if _forest.stream_paused:
+			_forest.stream_paused = false
+		elif not _forest.playing:
+			_start()
+	else:
+		_forest.stream_paused = true
+		for player in _voices:
+			player.stop()
+
+func fx(cue: String) -> void:
+	if not _enabled or _voices.is_empty() or not SOUNDS.has(cue):
+		return
+	var now := Time.get_ticks_msec()
+	if now - int(_last_time.get(cue, -2000)) < int(LIMIT_MS.get(cue, 32)):
+		return
+	_last_time[cue] = now
+	if cue in ["over", "win"]:
+		if _duck and _duck.is_valid():
+			_duck.kill()
+		_duck = create_tween()
+		_duck.tween_property(_forest, "volume_db", -9.0, 0.19)
+		_duck.tween_interval(3.2 if cue == "win" else 2.45)
+		_duck.tween_property(_forest, "volume_db", 0.0, 1.32)
+	var voice := _voices[_next]
+	for i in _voices.size():
+		if not voice.playing:
+			break
+		_next = (_next + 1) % _voices.size()
+		voice = _voices[_next]
+	_next = (_next + 1) % _voices.size()
+	voice.stop()
+	voice.volume_db = -1.0
+	voice.pitch_scale = 1.0
+	if cue == "step":
+		_foot = (_foot + _rng.randi_range(1, 2)) % STEPS.size()
+		cue = STEPS[_foot]
+		voice.volume_db = _rng.randf_range(-4.0, -2.0)
+		voice.pitch_scale = _rng.randf_range(0.90, 1.12)
+	elif cue in ["swing", "hit", "hurt", "jump", "talk"]:
+		voice.pitch_scale = _rng.randf_range(0.94, 1.07)
+	voice.stream = SOUNDS[cue]
+	voice.play()
+
+func shutdown() -> void:
+	_enabled = false
+	if _duck and _duck.is_valid():
+		_duck.kill()
+	_forest.stop()
+	_forest.stream = null
+	for player in _voices:
+		player.stop()
+		player.stream = null
