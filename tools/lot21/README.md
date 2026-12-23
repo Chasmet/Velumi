@@ -1,0 +1,2 @@
+# Lot 21 — huit hostiles originaux
+X001–X008, sept clips par modèle (56 clips). GLB 2.0 texturés et skinnés; maillages échantillonnés pour Android. Import runtime Godot et mouvement du skin contrôlés, deux vues Blender. Les clips Defeat_Preview sont des boucles d'aperçu; l'IA et les états de mort sont à réaliser dans Godot. Le modèle X008 reste plus lourd (24 810 triangles); LOD à mesurer. Aucune collision ou performance Android testée.
