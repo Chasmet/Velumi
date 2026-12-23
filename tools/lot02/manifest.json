@@ -1,0 +1,1037 @@
+[
+  {
+    "file": "VEL_B001_Bramor_V2.glb",
+    "bytes": 1617008,
+    "sha256": "83063170b6462fef17d43e5b217b0147a6e9334ba12dad5de436f339384d4edf",
+    "qa": {
+      "animated_clips": 5,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Idle_Guardian",
+          "duration": 3.6,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.52429,
+          "moving_bones": 11,
+          "sample_max": [
+            1.89017,
+            5.23186,
+            0.96479
+          ],
+          "sample_min": [
+            -1.87807,
+            0.00078,
+            -0.62702
+          ],
+          "tracks": 11
+        },
+        {
+          "advanced": true,
+          "clip": "Roar",
+          "duration": 2.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.34932,
+          "moving_bones": 11,
+          "sample_max": [
+            2.12489,
+            5.23699,
+            1.65031
+          ],
+          "sample_min": [
+            -2.1047,
+            0.00078,
+            -0.94518
+          ],
+          "tracks": 11
+        },
+        {
+          "advanced": true,
+          "clip": "Root_Slam",
+          "duration": 2.0,
+          "end_gap": 0.0,
+          "max_sample_displacement": 4.89436,
+          "moving_bones": 11,
+          "sample_max": [
+            2.18075,
+            5.20846,
+            2.79364
+          ],
+          "sample_min": [
+            -2.19767,
+            -0.1,
+            -0.70593
+          ],
+          "tracks": 11
+        },
+        {
+          "advanced": true,
+          "clip": "Stagger",
+          "duration": 1.25,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.43392,
+          "moving_bones": 11,
+          "sample_max": [
+            1.9325,
+            5.23464,
+            0.88588
+          ],
+          "sample_min": [
+            -1.93715,
+            0.00089,
+            -1.06233
+          ],
+          "tracks": 11
+        },
+        {
+          "advanced": true,
+          "clip": "Walk_Heavy",
+          "duration": 2.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.46121,
+          "moving_bones": 15,
+          "sample_max": [
+            1.88619,
+            5.23185,
+            1.3051
+          ],
+          "sample_min": [
+            -1.89293,
+            0.00041,
+            -0.64811
+          ],
+          "tracks": 15
+        }
+      ],
+      "bones": 16,
+      "center": [
+        0.0,
+        2.61577,
+        0.12343
+      ],
+      "errors": [],
+      "file": "VEL_B001_Bramor_V2.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Écorce veinée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Ardoise minérale",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Sève enchantée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Bois doré ancien",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Feuillage",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        1.89048,
+        5.21155,
+        0.88588
+      ],
+      "meshes": 1,
+      "min": [
+        -1.89048,
+        0.02,
+        -0.63902
+      ],
+      "ok": true,
+      "probes": 1670,
+      "size": [
+        3.78096,
+        5.19155,
+        1.52491
+      ],
+      "skeletons": 1,
+      "surfaces": 7,
+      "triangles": 30572,
+      "vertices": 18696,
+      "warnings": [],
+      "weighted_vertices": 18696
+    }
+  },
+  {
+    "file": "VEL_B002_Nacreon.glb",
+    "bytes": 1258412,
+    "sha256": "17910c0b6534a6872347e171bb2a81d7b0c778a56884f8e929f1d0c0d2750227",
+    "qa": {
+      "animated_clips": 5,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Idle_Breathing",
+          "duration": 3.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.96823,
+          "moving_bones": 12,
+          "sample_max": [
+            2.36115,
+            2.48809,
+            2.34115
+          ],
+          "sample_min": [
+            -1.74745,
+            0.19603,
+            -4.0749
+          ],
+          "tracks": 12
+        },
+        {
+          "advanced": true,
+          "clip": "Lunge",
+          "duration": 2.0,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.69316,
+          "moving_bones": 12,
+          "sample_max": [
+            2.12123,
+            2.63149,
+            3.02765
+          ],
+          "sample_min": [
+            -1.75156,
+            -0.01204,
+            -3.9948
+          ],
+          "tracks": 12
+        },
+        {
+          "advanced": true,
+          "clip": "Roar",
+          "duration": 2.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.96733,
+          "moving_bones": 12,
+          "sample_max": [
+            2.36055,
+            2.48776,
+            2.33868
+          ],
+          "sample_min": [
+            -1.74745,
+            0.19622,
+            -4.0749
+          ],
+          "tracks": 12
+        },
+        {
+          "advanced": true,
+          "clip": "Stagger",
+          "duration": 1.6,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.96792,
+          "moving_bones": 12,
+          "sample_max": [
+            2.35944,
+            2.48798,
+            2.35162
+          ],
+          "sample_min": [
+            -1.74745,
+            0.19641,
+            -4.07488
+          ],
+          "tracks": 12
+        },
+        {
+          "advanced": true,
+          "clip": "Swim",
+          "duration": 1.75,
+          "end_gap": 0.0,
+          "max_sample_displacement": 2.88745,
+          "moving_bones": 12,
+          "sample_max": [
+            2.73296,
+            2.4897,
+            2.34115
+          ],
+          "sample_min": [
+            -1.74745,
+            0.19636,
+            -4.17474
+          ],
+          "tracks": 12
+        }
+      ],
+      "bones": 12,
+      "center": [
+        2e-05,
+        1.31501,
+        -0.76863
+      ],
+      "errors": [],
+      "file": "VEL_B002_Nacreon.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Écailles nacrées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Ardoise minérale",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Feuillage",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Membrane irisée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Sève enchantée",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        1.7478,
+        2.24965,
+        2.34635
+      ],
+      "meshes": 1,
+      "min": [
+        -1.74777,
+        0.38036,
+        -3.88361
+      ],
+      "ok": true,
+      "probes": 1997,
+      "size": [
+        3.49557,
+        1.86929,
+        6.22997
+      ],
+      "skeletons": 1,
+      "surfaces": 9,
+      "triangles": 19366,
+      "vertices": 12035,
+      "warnings": [],
+      "weighted_vertices": 12035
+    }
+  },
+  {
+    "file": "VEL_F001_Luminelle_V2.glb",
+    "bytes": 1348172,
+    "sha256": "045ecd83faacf967a87dfe744524175405b92ecf66bfc88ceb794966391ecc0c",
+    "qa": {
+      "animated_clips": 3,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Flight_Glide",
+          "duration": 2.0,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.25082,
+          "moving_bones": 15,
+          "sample_max": [
+            1.20662,
+            0.66431,
+            0.90433
+          ],
+          "sample_min": [
+            -1.20845,
+            0.01445,
+            -1.05179
+          ],
+          "tracks": 15
+        },
+        {
+          "advanced": true,
+          "clip": "Flight_Hover",
+          "duration": 1.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.07324,
+          "moving_bones": 16,
+          "sample_max": [
+            1.20207,
+            1.21815,
+            0.92997
+          ],
+          "sample_min": [
+            -1.2048,
+            -0.6264,
+            -1.04353
+          ],
+          "tracks": 16
+        },
+        {
+          "advanced": true,
+          "clip": "Rest_Wings",
+          "duration": 3.0,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.19019,
+          "moving_bones": 15,
+          "sample_max": [
+            1.00165,
+            0.66436,
+            0.92823
+          ],
+          "sample_min": [
+            -1.02416,
+            -0.51869,
+            -1.02463
+          ],
+          "tracks": 15
+        }
+      ],
+      "bones": 16,
+      "center": [
+        0.0,
+        0.32109,
+        -0.06004
+      ],
+      "errors": [],
+      "file": "VEL_F001_Luminelle_V2.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Pelage fin",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Écailles nacrées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Ambre vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Feuillage",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Membrane irisée",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        1.21736,
+        0.6194,
+        0.895
+      ],
+      "meshes": 1,
+      "min": [
+        -1.21736,
+        0.02277,
+        -1.01508
+      ],
+      "ok": true,
+      "probes": 1793,
+      "size": [
+        2.43471,
+        0.59664,
+        1.91008
+      ],
+      "skeletons": 1,
+      "surfaces": 9,
+      "triangles": 23358,
+      "vertices": 13876,
+      "warnings": [],
+      "weighted_vertices": 13876
+    }
+  },
+  {
+    "file": "VEL_F002_Sylvandre_V2.glb",
+    "bytes": 1387952,
+    "sha256": "c75eefcffea75419d1869b2daf8ba0f1e6ec0d8b973878ace397f9d4f71c14af",
+    "qa": {
+      "animated_clips": 5,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Alert",
+          "duration": 2.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.6867,
+          "moving_bones": 7,
+          "sample_max": [
+            0.5709,
+            2.77279,
+            1.11348
+          ],
+          "sample_min": [
+            -0.64544,
+            -0.00578,
+            -1.03613
+          ],
+          "tracks": 7
+        },
+        {
+          "advanced": true,
+          "clip": "Graze",
+          "duration": 4.0,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.88136,
+          "moving_bones": 7,
+          "sample_max": [
+            0.5709,
+            2.77482,
+            2.01542
+          ],
+          "sample_min": [
+            -0.5709,
+            -0.00582,
+            -1.03613
+          ],
+          "tracks": 7
+        },
+        {
+          "advanced": true,
+          "clip": "Idle_Breathing",
+          "duration": 4.0,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.15351,
+          "moving_bones": 7,
+          "sample_max": [
+            0.58211,
+            2.77823,
+            1.13474
+          ],
+          "sample_min": [
+            -0.58178,
+            -0.00582,
+            -1.03613
+          ],
+          "tracks": 7
+        },
+        {
+          "advanced": true,
+          "clip": "Run",
+          "duration": 0.8,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.81364,
+          "moving_bones": 19,
+          "sample_max": [
+            0.58206,
+            2.86644,
+            1.13456
+          ],
+          "sample_min": [
+            -0.5817,
+            0.05748,
+            -1.03613
+          ],
+          "tracks": 19
+        },
+        {
+          "advanced": true,
+          "clip": "Walk",
+          "duration": 1.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.48621,
+          "moving_bones": 19,
+          "sample_max": [
+            0.58208,
+            2.77807,
+            1.1347
+          ],
+          "sample_min": [
+            -0.58176,
+            -0.00702,
+            -1.03613
+          ],
+          "tracks": 19
+        }
+      ],
+      "bones": 20,
+      "center": [
+        0.0,
+        1.3865,
+        0.04383
+      ],
+      "errors": [],
+      "file": "VEL_F002_Sylvandre_V2.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Pelage fin",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Bois doré ancien",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Feuillage",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Sève enchantée",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.5709,
+        2.765,
+        1.118
+      ],
+      "meshes": 1,
+      "min": [
+        -0.5709,
+        0.008,
+        -1.03035
+      ],
+      "ok": true,
+      "probes": 1572,
+      "size": [
+        1.1418,
+        2.757,
+        2.14835
+      ],
+      "skeletons": 1,
+      "surfaces": 8,
+      "triangles": 23884,
+      "vertices": 14698,
+      "warnings": [],
+      "weighted_vertices": 14698
+    }
+  },
+  {
+    "file": "VEL_F003_Nymbrelle.glb",
+    "bytes": 1038828,
+    "sha256": "e304027af591e8f3506160cb054da8198461dfc145237454635505d08b5c25ac",
+    "qa": {
+      "animated_clips": 4,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Croak",
+          "duration": 2.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.10255,
+          "moving_bones": 12,
+          "sample_max": [
+            0.59911,
+            0.86846,
+            0.65661
+          ],
+          "sample_min": [
+            -0.59694,
+            -0.02035,
+            -0.55793
+          ],
+          "tracks": 14
+        },
+        {
+          "advanced": true,
+          "clip": "Idle_Breathing",
+          "duration": 3.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.14999,
+          "moving_bones": 12,
+          "sample_max": [
+            0.59912,
+            0.86846,
+            0.63475
+          ],
+          "sample_min": [
+            -0.59695,
+            -0.02038,
+            -0.55793
+          ],
+          "tracks": 15
+        },
+        {
+          "advanced": true,
+          "clip": "Jump",
+          "duration": 1.25,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.74357,
+          "moving_bones": 13,
+          "sample_max": [
+            0.59907,
+            1.4385,
+            0.63474
+          ],
+          "sample_min": [
+            -0.59689,
+            0.00974,
+            -0.55793
+          ],
+          "tracks": 14
+        },
+        {
+          "advanced": true,
+          "clip": "Swim",
+          "duration": 1.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.21297,
+          "moving_bones": 12,
+          "sample_max": [
+            0.59909,
+            0.86846,
+            0.68013
+          ],
+          "sample_min": [
+            -0.59692,
+            -0.06291,
+            -0.55793
+          ],
+          "tracks": 13
+        }
+      ],
+      "bones": 15,
+      "center": [
+        0.0,
+        0.4395,
+        0.01997
+      ],
+      "errors": [],
+      "file": "VEL_F003_Nymbrelle.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Écailles nacrées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Pelage fin",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Feuillage",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Ambre vivant",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.58968,
+        0.86,
+        0.62794
+      ],
+      "meshes": 1,
+      "min": [
+        -0.58968,
+        0.019,
+        -0.588
+      ],
+      "ok": true,
+      "probes": 1455,
+      "size": [
+        1.17936,
+        0.841,
+        1.21594
+      ],
+      "skeletons": 1,
+      "surfaces": 8,
+      "triangles": 16744,
+      "vertices": 10419,
+      "warnings": [],
+      "weighted_vertices": 10419
+    }
+  }
+]
