@@ -1,0 +1,18 @@
+{
+  "main_hero": {
+    "name": "Veloluni",
+    "asset": "assets/heros/VEL_H001_Veloluni_Anime.glb",
+    "height_m": 0.8,
+    "archive": "assets/heros/Veloluni-GLB-LZMA.zip"
+  },
+  "retained_secondary": [
+    {
+      "asset": "assets/personnages/VEL_H001_Velumi.glb",
+      "role": "Personnage secondaire à définir"
+    },
+    {
+      "asset": "assets/personnages/VEL_H001_Velumi_V2.glb",
+      "role": "Personnage secondaire à définir"
+    }
+  ]
+}

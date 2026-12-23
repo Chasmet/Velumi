@@ -1,0 +1,651 @@
+{
+  "source": "velonni-local-c2466ca6.glb",
+  "source_sha256": "071e86c25c77cd0d851445a3050833dbea12dc8a1fac1ddb07c4428183dc8df6",
+  "source_bytes": 17129284,
+  "output": "VEL_H001_Veloluni_Anime.glb",
+  "output_sha256": "b1f1434a2fcbd910981e4d9ba68368079d2a2bf9d9ae3695a181e38cc3b90457",
+  "output_bytes": 16768340,
+  "source_triangles": 384000,
+  "output_triangles": 384000,
+  "source_vertices": 206162,
+  "output_vertices": 207910,
+  "texture_dimensions": [
+    4096,
+    2048
+  ],
+  "source_png_bytes": 5920533,
+  "output_png_bytes": 5652682,
+  "texture_rgba_equal": true,
+  "exact_triangle_corner_attributes": true,
+  "bone_count": 23,
+  "clips": [
+    [
+      "Idle_Breathing",
+      4
+    ],
+    [
+      "Walk",
+      1.25
+    ],
+    [
+      "Walk_Cautious",
+      1.7
+    ],
+    [
+      "Run",
+      0.8
+    ],
+    [
+      "Sprint",
+      0.65
+    ],
+    [
+      "Jump",
+      1.2
+    ],
+    [
+      "Land",
+      0.7
+    ],
+    [
+      "Crouch",
+      2.2
+    ],
+    [
+      "Sneak",
+      1.8
+    ],
+    [
+      "Guard",
+      2.0
+    ],
+    [
+      "Punch_Left",
+      0.72
+    ],
+    [
+      "Punch_Right",
+      0.72
+    ],
+    [
+      "Kick",
+      0.9
+    ],
+    [
+      "Pick_Up",
+      1.65
+    ],
+    [
+      "Interact",
+      1.4
+    ],
+    [
+      "Carry",
+      2.5
+    ],
+    [
+      "Wave",
+      2.6
+    ],
+    [
+      "Celebrate",
+      2.5
+    ],
+    [
+      "Hurt",
+      0.85
+    ],
+    [
+      "Sit_Rest",
+      4.2
+    ],
+    [
+      "Swim",
+      2.3
+    ],
+    [
+      "Climb",
+      2.0
+    ],
+    [
+      "Look_Around",
+      3.3
+    ],
+    [
+      "Dodge_Side",
+      0.85
+    ]
+  ],
+  "height_m": 0.8,
+  "split_surfaces": [
+    {
+      "triangles": 123942,
+      "vertices": 65533
+    },
+    {
+      "triangles": 121332,
+      "vertices": 65535
+    },
+    {
+      "triangles": 118778,
+      "vertices": 65535
+    },
+    {
+      "triangles": 19948,
+      "vertices": 11307
+    }
+  ],
+  "normalized_weight_sum_exact": true,
+  "archive_bytes": 13034652,
+  "archive_exact": true,
+  "godot_qa": {
+    "animated_clips": 24,
+    "animations": [
+      {
+        "advanced": true,
+        "clip": "Carry",
+        "duration": 2.5,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.20583,
+        "moving_bones": 14,
+        "sample_max": [
+          0.31589,
+          0.79851,
+          0.3275
+        ],
+        "sample_min": [
+          -0.30853,
+          0.00087,
+          -0.26285
+        ],
+        "tracks": 14
+      },
+      {
+        "advanced": true,
+        "clip": "Celebrate",
+        "duration": 2.5,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.25371,
+        "moving_bones": 15,
+        "sample_max": [
+          0.34239,
+          0.85331,
+          0.32766
+        ],
+        "sample_min": [
+          -0.32743,
+          0.00087,
+          -0.26285
+        ],
+        "tracks": 15
+      },
+      {
+        "advanced": true,
+        "clip": "Climb",
+        "duration": 2.0,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.45684,
+        "moving_bones": 19,
+        "sample_max": [
+          0.3186,
+          0.92546,
+          0.32766
+        ],
+        "sample_min": [
+          -0.30869,
+          0.00087,
+          -0.26285
+        ],
+        "tracks": 20
+      },
+      {
+        "advanced": true,
+        "clip": "Crouch",
+        "duration": 2.2,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.08284,
+        "moving_bones": 21,
+        "sample_max": [
+          0.32172,
+          0.79634,
+          0.32766
+        ],
+        "sample_min": [
+          -0.31097,
+          -0.04615,
+          -0.26285
+        ],
+        "tracks": 22
+      },
+      {
+        "advanced": true,
+        "clip": "Dodge_Side",
+        "duration": 0.85,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.2044,
+        "moving_bones": 20,
+        "sample_max": [
+          0.49448,
+          0.79634,
+          0.32766
+        ],
+        "sample_min": [
+          -0.30354,
+          -0.07942,
+          -0.26285
+        ],
+        "tracks": 22
+      },
+      {
+        "advanced": true,
+        "clip": "Guard",
+        "duration": 2.0,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.14118,
+        "moving_bones": 21,
+        "sample_max": [
+          0.3218,
+          0.79634,
+          0.32766
+        ],
+        "sample_min": [
+          -0.31057,
+          -0.04615,
+          -0.26285
+        ],
+        "tracks": 22
+      },
+      {
+        "advanced": true,
+        "clip": "Hurt",
+        "duration": 0.85,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.11934,
+        "moving_bones": 15,
+        "sample_max": [
+          0.34375,
+          0.79796,
+          0.3275
+        ],
+        "sample_min": [
+          -0.32558,
+          0.00087,
+          -0.31533
+        ],
+        "tracks": 16
+      },
+      {
+        "advanced": true,
+        "clip": "Idle_Breathing",
+        "duration": 4.0,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.01337,
+        "moving_bones": 14,
+        "sample_max": [
+          0.31343,
+          0.79798,
+          0.32766
+        ],
+        "sample_min": [
+          -0.30773,
+          0.00087,
+          -0.26285
+        ],
+        "tracks": 14
+      },
+      {
+        "advanced": true,
+        "clip": "Interact",
+        "duration": 1.4,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.23698,
+        "moving_bones": 14,
+        "sample_max": [
+          0.31558,
+          0.79851,
+          0.3275
+        ],
+        "sample_min": [
+          -0.30824,
+          0.00087,
+          -0.26285
+        ],
+        "tracks": 14
+      },
+      {
+        "advanced": true,
+        "clip": "Jump",
+        "duration": 1.2,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.4318,
+        "moving_bones": 22,
+        "sample_max": [
+          0.33967,
+          1.01391,
+          0.3275
+        ],
+        "sample_min": [
+          -0.31343,
+          0.00087,
+          -0.26285
+        ],
+        "tracks": 24
+      },
+      {
+        "advanced": true,
+        "clip": "Kick",
+        "duration": 0.9,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.11141,
+        "moving_bones": 18,
+        "sample_max": [
+          0.34636,
+          0.7982,
+          0.32939
+        ],
+        "sample_min": [
+          -0.31271,
+          0.00087,
+          -0.26492
+        ],
+        "tracks": 19
+      },
+      {
+        "advanced": true,
+        "clip": "Land",
+        "duration": 0.7,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.12835,
+        "moving_bones": 21,
+        "sample_max": [
+          0.32104,
+          0.79634,
+          0.32999
+        ],
+        "sample_min": [
+          -0.31012,
+          -0.06282,
+          -0.26285
+        ],
+        "tracks": 21
+      },
+      {
+        "advanced": true,
+        "clip": "Look_Around",
+        "duration": 3.3,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.1157,
+        "moving_bones": 15,
+        "sample_max": [
+          0.31343,
+          0.79761,
+          0.32766
+        ],
+        "sample_min": [
+          -0.30773,
+          0.00087,
+          -0.26285
+        ],
+        "tracks": 15
+      },
+      {
+        "advanced": true,
+        "clip": "Pick_Up",
+        "duration": 1.65,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.20809,
+        "moving_bones": 15,
+        "sample_max": [
+          0.31557,
+          0.79634,
+          0.3512
+        ],
+        "sample_min": [
+          -0.30823,
+          -0.04053,
+          -0.26285
+        ],
+        "tracks": 15
+      },
+      {
+        "advanced": true,
+        "clip": "Punch_Left",
+        "duration": 0.72,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.23623,
+        "moving_bones": 15,
+        "sample_max": [
+          0.31037,
+          0.79811,
+          0.3275
+        ],
+        "sample_min": [
+          -0.31108,
+          0.00087,
+          -0.26285
+        ],
+        "tracks": 16
+      },
+      {
+        "advanced": true,
+        "clip": "Punch_Right",
+        "duration": 0.72,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.19511,
+        "moving_bones": 15,
+        "sample_max": [
+          0.32054,
+          0.79819,
+          0.32939
+        ],
+        "sample_min": [
+          -0.30493,
+          0.00087,
+          -0.26492
+        ],
+        "tracks": 16
+      },
+      {
+        "advanced": true,
+        "clip": "Run",
+        "duration": 0.8,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.16936,
+        "moving_bones": 21,
+        "sample_max": [
+          0.33133,
+          0.83328,
+          0.32993
+        ],
+        "sample_min": [
+          -0.31438,
+          0.00143,
+          -0.2653
+        ],
+        "tracks": 23
+      },
+      {
+        "advanced": true,
+        "clip": "Sit_Rest",
+        "duration": 4.2,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.12721,
+        "moving_bones": 21,
+        "sample_max": [
+          0.3173,
+          0.79634,
+          0.3275
+        ],
+        "sample_min": [
+          -0.30866,
+          -0.03705,
+          -0.28547
+        ],
+        "tracks": 21
+      },
+      {
+        "advanced": true,
+        "clip": "Sneak",
+        "duration": 1.8,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.08284,
+        "moving_bones": 21,
+        "sample_max": [
+          0.32172,
+          0.79634,
+          0.32766
+        ],
+        "sample_min": [
+          -0.31097,
+          -0.05156,
+          -0.26285
+        ],
+        "tracks": 22
+      },
+      {
+        "advanced": true,
+        "clip": "Sprint",
+        "duration": 0.65,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.20008,
+        "moving_bones": 21,
+        "sample_max": [
+          0.33127,
+          0.83331,
+          0.32987
+        ],
+        "sample_min": [
+          -0.31424,
+          0.00753,
+          -0.26523
+        ],
+        "tracks": 23
+      },
+      {
+        "advanced": true,
+        "clip": "Swim",
+        "duration": 2.3,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.60727,
+        "moving_bones": 19,
+        "sample_max": [
+          0.33162,
+          0.83494,
+          0.3275
+        ],
+        "sample_min": [
+          -0.31073,
+          0.00087,
+          -0.54226
+        ],
+        "tracks": 20
+      },
+      {
+        "advanced": true,
+        "clip": "Walk",
+        "duration": 1.25,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.1117,
+        "moving_bones": 21,
+        "sample_max": [
+          0.33105,
+          0.81293,
+          0.32994
+        ],
+        "sample_min": [
+          -0.31423,
+          -0.00322,
+          -0.2653
+        ],
+        "tracks": 23
+      },
+      {
+        "advanced": true,
+        "clip": "Walk_Cautious",
+        "duration": 1.7,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.06932,
+        "moving_bones": 21,
+        "sample_max": [
+          0.33104,
+          0.81304,
+          0.32996
+        ],
+        "sample_min": [
+          -0.31428,
+          -0.00356,
+          -0.26533
+        ],
+        "tracks": 23
+      },
+      {
+        "advanced": true,
+        "clip": "Wave",
+        "duration": 2.6,
+        "end_gap": 0.0,
+        "max_sample_displacement": 0.23817,
+        "moving_bones": 14,
+        "sample_max": [
+          0.3433,
+          0.80285,
+          0.32766
+        ],
+        "sample_min": [
+          -0.30773,
+          0.00087,
+          -0.26285
+        ],
+        "tracks": 14
+      }
+    ],
+    "bones": 23,
+    "center": [
+      0.00573,
+      0.4,
+      0.03043
+    ],
+    "errors": [],
+    "file": "VEL_H001_Veloluni_Anime.glb",
+    "materials": [
+      {
+        "class": "StandardMaterial3D",
+        "emissive": false,
+        "maps": {
+          "albedo": [
+            4096,
+            2048
+          ]
+        },
+        "name": "Texture multivue propre",
+        "vertex_color": false
+      }
+    ],
+    "max": [
+      0.31707,
+      0.8,
+      0.33432
+    ],
+    "meshes": 1,
+    "min": [
+      -0.3056,
+      0.0,
+      -0.27346
+    ],
+    "ok": true,
+    "probes": 1020,
+    "size": [
+      0.62268,
+      0.8,
+      0.60779
+    ],
+    "skeletons": 1,
+    "surfaces": 4,
+    "triangles": 384000,
+    "vertices": 207910,
+    "warnings": [],
+    "weighted_vertices": 207910
+  },
+  "lzma_archive_bytes": 11447071,
+  "lzma_archive_sha256": "19fafb2ab5d85f8a586669d4db1f4b8fec754d626220e5a5799afbae56f10e89",
+  "lzma_archive_exact": true
+}
