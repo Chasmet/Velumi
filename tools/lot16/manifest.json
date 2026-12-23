@@ -1,0 +1,422 @@
+[
+  {
+    "file": "VEL_V001_Chene_ancien.glb",
+    "bytes": 1842304,
+    "sha256": "b0adcab45410bc343e78e380264e848533ebd56a9ca69d039d8aac66111aaa6f",
+    "git_blob": "cb3073d9da46ad6d83e6ca9638f014945c032747",
+    "bones": 13,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 26096
+  },
+  {
+    "file": "VEL_V002_Bouleau_argente.glb",
+    "bytes": 1842184,
+    "sha256": "4480c05c4608b9328afb634946186cbbb2e1a00f0476a692f5b74ab2c63da6dd",
+    "git_blob": "5769a05aa70fe5bc810c63490b4218881181ad5c",
+    "bones": 13,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 26096
+  },
+  {
+    "file": "VEL_V003_Saule_rivierain.glb",
+    "bytes": 1637736,
+    "sha256": "a03acc8877982fe26caae2623c0ece9405bf1a4fea6b276afa8f6f6a0da77cdb",
+    "git_blob": "67a41d43b3d05ad2ec823b95da29090b4bfd3ec7",
+    "bones": 12,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 22146
+  },
+  {
+    "file": "VEL_V004_Pin_rocheux.glb",
+    "bytes": 2545356,
+    "sha256": "f295f492ee9798b45dfdd8e526929504946705badc60275a3cdf6687dfc2c7a7",
+    "git_blob": "47bba8b849f6d82342ea485a8fe1a8e14e372448",
+    "bones": 15,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 35472
+  },
+  {
+    "file": "VEL_V005_Erable_ambre.glb",
+    "bytes": 1842300,
+    "sha256": "299b94413b4ffec9e72a34bf1402d0fc804739297e21d40ac21ff62a4486d9c8",
+    "git_blob": "0233ac428094c282b95ed2d94baf594815fa394f",
+    "bones": 13,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 26096
+  },
+  {
+    "file": "VEL_V006_Paletuvier.glb",
+    "bytes": 1656796,
+    "sha256": "06d3777d55f4ca25b2d8ee339d25e41f8966e5a4d4c7cf4add8d3b6bdeefa9f8",
+    "git_blob": "4a75bcf7832689bb2cbbf81ed00606340f8d827e",
+    "bones": 12,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 23186
+  },
+  {
+    "file": "VEL_V007_Cypres_elance.glb",
+    "bytes": 2545472,
+    "sha256": "fba89b701f4f2303f22025c2e9b74ae7ff3f95e9124852b69a445b69892fb72c",
+    "git_blob": "0747e226b33a601722ce8444bb42be19c9dba658",
+    "bones": 15,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 35472
+  },
+  {
+    "file": "VEL_V008_Tronc_mort.glb",
+    "bytes": 672124,
+    "sha256": "7c388ed3ebb799632675be2168c2d39b52e0d5f13a0b0bb766c63b938dd8c60a",
+    "git_blob": "5c8b1b41a74118fc1e47762e273543b3381fe18f",
+    "bones": 7,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 11124
+  },
+  {
+    "file": "VEL_V009_Fougere_royale.glb",
+    "bytes": 372084,
+    "sha256": "ce87cf7c3cc627ab8505b849445c4a36e78326c5c3ff35edf55621df7632888e",
+    "git_blob": "7ad16527fdbdfb8d75080b2687a2cf3ae6185c32",
+    "bones": 14,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 3718
+  },
+  {
+    "file": "VEL_V010_Fougere_arborescente.glb",
+    "bytes": 446384,
+    "sha256": "4e4638e4c810ca05c1236b8d22382d4902d1061956d48766327fe9c87c4d4f1a",
+    "git_blob": "e02533133f5d566d3e83ec11edc16edf2d456315",
+    "bones": 12,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 3786
+  },
+  {
+    "file": "VEL_V011_Lierre_grimpant.glb",
+    "bytes": 190104,
+    "sha256": "6ba3681362bc5ec69c60d77674eb9e5ea6066b6826c34a207d32a7a689f1b198",
+    "git_blob": "a83c657b4db9eeaf27f0d3f75a35ba258c8145ea",
+    "bones": 9,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 1472
+  },
+  {
+    "file": "VEL_V012_Ronce_sauvage.glb",
+    "bytes": 469264,
+    "sha256": "fd390165fe0e6175ace67dfb8f937731fa159a51fb70b56463f2d73e25af01f3",
+    "git_blob": "0238d83684e33169f17297e5e89c20754f1d016b",
+    "bones": 8,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 5096
+  },
+  {
+    "file": "VEL_V013_Bruyere_rose.glb",
+    "bytes": 2324140,
+    "sha256": "ca30d0568d9119884ce1f906d8a8ed70bc0f1636961ca7023bca4c3e0758ede8",
+    "git_blob": "567be34a3ca809f1af288f28243320e127668098",
+    "bones": 13,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 39336
+  },
+  {
+    "file": "VEL_V014_Rose_sauvage.glb",
+    "bytes": 558716,
+    "sha256": "c232129b6d518be523f68d267e3aa00be726a07f8efc739876f7151f3c52283e",
+    "git_blob": "28c56cd7dabe5a1052e9aba442b28ca49d1a154d",
+    "bones": 8,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 6370
+  },
+  {
+    "file": "VEL_V015_Romarin_sauvage.glb",
+    "bytes": 226436,
+    "sha256": "e9bfa44db52b1afbc809cd79c2b3c659886bbd7a9b32791f54cc98a85c83cb7d",
+    "git_blob": "9985e2aff86188048f0f6383f34c00d7784124ec",
+    "bones": 12,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 1848
+  },
+  {
+    "file": "VEL_V016_Palmier_nain.glb",
+    "bytes": 396624,
+    "sha256": "f8f4ab688a73fc93e12b694d7d005ec040fdd1ee1d7c96c9f4b949daeb72705d",
+    "git_blob": "502a71fcba3584e58d481a6e61c2e0f7abd0b406",
+    "bones": 10,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 3214
+  },
+  {
+    "file": "VEL_V017_Herbes_hautes.glb",
+    "bytes": 165320,
+    "sha256": "a7c372c210ff74f7afcaa6017112d89446fd7a5e61ac7125f77f230da57bfc6f",
+    "git_blob": "59350248aa81851b35eadcfb78c302b534b4e9d2",
+    "bones": 17,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 1024
+  },
+  {
+    "file": "VEL_V018_Carex_riviere.glb",
+    "bytes": 298836,
+    "sha256": "8d48d6337da640dfe0a17ebc94f27abe4e836b0e0b3efb4222ff811d3187912d",
+    "git_blob": "98baec5b0fd26fc6e80d096787ee24637963629e",
+    "bones": 13,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 2448
+  },
+  {
+    "file": "VEL_V019_Roseaux.glb",
+    "bytes": 379868,
+    "sha256": "8edff8e4b2b44e44d23562581b5cd317b3e7b854fc1b41dab1896180369e7ce8",
+    "git_blob": "6413009b2c8948a57928c8faf7d19d86c5d94bdc",
+    "bones": 9,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 4672
+  },
+  {
+    "file": "VEL_V020_Mousse_tapis.glb",
+    "bytes": 451228,
+    "sha256": "e4d50fc2df2265dc9bc3b2e4a46b08986e052fb023898e384a25c3e0da274da9",
+    "git_blob": "0d0b730dbdd060280ec0e36e646f96f9b79ce805",
+    "bones": 18,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 5440
+  },
+  {
+    "file": "VEL_V021_Trefles.glb",
+    "bytes": 363400,
+    "sha256": "acef6ee8d69ec3e4b8935cca1cf65ec91c4eeb1ceb07bacaaece4512a4bb4dab",
+    "git_blob": "dc3b30c0dd93220601fc06fce47a58f309b9e71e",
+    "bones": 20,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 4674
+  },
+  {
+    "file": "VEL_V022_Jacinthe_bleue.glb",
+    "bytes": 1524632,
+    "sha256": "dbbe982522ba7a96d1dc6745708e0a3b5cbf90f611dd5752fb64c82ca9113bb9",
+    "git_blob": "ded27d40bba10c5c70aca79ac80aa8563abc5cae",
+    "bones": 9,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 25904
+  },
+  {
+    "file": "VEL_V023_Digitale.glb",
+    "bytes": 1644572,
+    "sha256": "05e35d29dd9a84adffdfc4fa24b58f664ca0d1cd014aa20c19a505a66f4d87d5",
+    "git_blob": "37b530f1ad1aa902bb985185808ea376637ee708",
+    "bones": 7,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 28404
+  },
+  {
+    "file": "VEL_V024_Marguerite.glb",
+    "bytes": 737316,
+    "sha256": "0e0f11c058b6f6a0e292b575748084a03548928587d6bbfc5861839a20aa0e72",
+    "git_blob": "6cf1164225bfb2dbb2800be30e069847ae1d9eeb",
+    "bones": 10,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 9972
+  },
+  {
+    "file": "VEL_V025_Coquelicot.glb",
+    "bytes": 512420,
+    "sha256": "2087772f97f29757c7e81b37aca8a71581ef636254e138572d2309c02be72e5c",
+    "git_blob": "09b6541693f2b4dd76d63b7da02f0f9272fd104e",
+    "bones": 8,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 6076
+  },
+  {
+    "file": "VEL_V026_Orchidee_des_bois.glb",
+    "bytes": 741028,
+    "sha256": "9fa270df1972780494b358da330910eb8536d19475a1865796eb5a4bac696752",
+    "git_blob": "0d383789593524ab76207e9e159ee485bc818d7d",
+    "bones": 6,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 10560
+  },
+  {
+    "file": "VEL_V027_Nenuphar_lotus.glb",
+    "bytes": 378936,
+    "sha256": "16562e34ff778fe995c1f9bb11fdd5eb7171a029b32ea25b89a36ff2f69ae39e",
+    "git_blob": "de928766b1e8127610c3e67be0ef60365d790063",
+    "bones": 9,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 4002
+  },
+  {
+    "file": "VEL_V028_Champignon_bois.glb",
+    "bytes": 1107560,
+    "sha256": "ef65ed2e70419a03e59f63bf2d1936c910166c3034f480c1c1486f9aaf8f9aa4",
+    "git_blob": "04bacdef29ec4ba09f09a8ddcb0b0b76f8e5c1e6",
+    "bones": 8,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 22799
+  },
+  {
+    "file": "VEL_V029_Mousseron_lumineux.glb",
+    "bytes": 1058884,
+    "sha256": "a59a2adaaccd1b7a576286ef3120f710e34f706d161415a98f22d37868ae0701",
+    "git_blob": "e22f6dcf1a929d25b01713e7dab5617f26c6fbf4",
+    "bones": 8,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 22799
+  },
+  {
+    "file": "VEL_V030_Amanite_geante.glb",
+    "bytes": 229860,
+    "sha256": "70571dd67c16f7480785158e0ff4f1bae60bd81c617b2b7ad1f521ad6a0fc32e",
+    "git_blob": "ebe615164fa2fa479a3798796816394e8668d69a",
+    "bones": 2,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 3257
+  },
+  {
+    "file": "VEL_V031_Fleur_cristalline.glb",
+    "bytes": 150252,
+    "sha256": "203f1ccbec7dec19a443871e658777286b2eee25dc9b66fc708ac89499d78664",
+    "git_blob": "5416a9c52e96a6f053648f28c8d3cad5cde9dea0",
+    "bones": 8,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 1498
+  },
+  {
+    "file": "VEL_V032_Liane_fruits.glb",
+    "bytes": 515328,
+    "sha256": "ae0a86d84b05e797524606b21cae825d58072157cafd711f23c6cd3f00144b7a",
+    "git_blob": "585031a458ebc50e5cdd8c6db505d74de2ae964a",
+    "bones": 9,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 5840
+  },
+  {
+    "file": "VEL_V033_Cactus_fleur.glb",
+    "bytes": 499140,
+    "sha256": "8f9f1c63896fa39f88c92fe6c13cdae69aab5fb5aa74096c1be4d9451388c460",
+    "git_blob": "91bdca421ae362740d012a09a25ebee7fae63fe5",
+    "bones": 6,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 6928
+  },
+  {
+    "file": "VEL_V034_Succulente_rosette.glb",
+    "bytes": 167772,
+    "sha256": "a9ae1d733bdbac6735a64a96b10c28ac0da4534ae808f24f0733dd03ea899cd5",
+    "git_blob": "a226f0d3f5ecff14b74f986dffbc011ea282542d",
+    "bones": 13,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 1344
+  },
+  {
+    "file": "VEL_V035_Racines_entrelacees.glb",
+    "bytes": 549996,
+    "sha256": "3a3b82f33359420473096ef068d554812e22362eba6a9859938da87af01d4b42",
+    "git_blob": "572ed0b5b52aae71acc8fb276df9437a418e1494",
+    "bones": 9,
+    "clips": [
+      "Breeze",
+      "Wind_Gust"
+    ],
+    "triangles": 8288
+  }
+]
