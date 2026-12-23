@@ -1,0 +1,138 @@
+[
+  {
+    "file": "VEL_X017_Brumombre.glb",
+    "bytes": 752088,
+    "sha256": "57be24910a969a0a8bb36325b053050291f8f8fac842ba8b615d607f04a4e31b",
+    "git_blob": "755bc20a3404b70d6999ead300574af19cf08045",
+    "triangles": 8668,
+    "bones": 16,
+    "clips": [
+      "Idle",
+      "Hover",
+      "Anticipation",
+      "Crystal_Burst",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_X018_Denteliane.glb",
+    "bytes": 940468,
+    "sha256": "a55da0ece36445130ab6bcf48e655d4a4707536de5512312fe59bd5cb14b5fac",
+    "git_blob": "4d65214e988c231ae1779291d79d335de65de1ac",
+    "triangles": 12954,
+    "bones": 20,
+    "clips": [
+      "Idle",
+      "Crawl",
+      "Anticipation",
+      "Bite",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_X019_Dunefor.glb",
+    "bytes": 1147084,
+    "sha256": "3183da250c76630724d7f0c4fde1f131c368fcc80a161e51030df561d57202d8",
+    "git_blob": "5c02b423c55bbdcff32d67328489327b3c41c750",
+    "triangles": 22570,
+    "bones": 12,
+    "clips": [
+      "Idle",
+      "Crawl",
+      "Anticipation",
+      "Bite",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_X020_Bifidard.glb",
+    "bytes": 939656,
+    "sha256": "652de6d52a917ee35a7d4142b432a8d3a0713a422329dbc5fc17cf1a9474ef25",
+    "git_blob": "2de6bb7891945bf00ce91fac1fb327eb178e8615",
+    "triangles": 12768,
+    "bones": 40,
+    "clips": [
+      "Idle",
+      "Scuttle",
+      "Anticipation",
+      "Sting",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_X021_Givregriffe.glb",
+    "bytes": 892848,
+    "sha256": "937098f40edd50b126ae53979f60d0e8775d368f0c601e477aade4ffd8ac5b10",
+    "git_blob": "e17f1acd12acb23ff25a5922d641d4cda50d7e73",
+    "triangles": 12020,
+    "bones": 15,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Anticipation",
+      "Claw_Sweep",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_X022_Abyscroc.glb",
+    "bytes": 832092,
+    "sha256": "da1f15a8439c6f095b4b539d3cdb4137b238c74a52ba9a557f6cb50387283bb4",
+    "git_blob": "858add50b4e731846b118af3e28e23661f2eea82",
+    "triangles": 11862,
+    "bones": 15,
+    "clips": [
+      "Idle",
+      "Swim",
+      "Anticipation",
+      "Bite",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_X023_Zephyron.glb",
+    "bytes": 583864,
+    "sha256": "acfec6898384709606195318d7f7fff579603a3170a146eec0f25a8ae8bac452",
+    "git_blob": "4418a55c6a432009993b6035bad6acb9f306d9bc",
+    "triangles": 7720,
+    "bones": 8,
+    "clips": [
+      "Idle",
+      "Hover",
+      "Anticipation",
+      "Crystal_Burst",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_X024_Drakarne.glb",
+    "bytes": 1069664,
+    "sha256": "c72c8d6dd21d1a6b4e995509b42e0e28eeeccd810c47940780d8e9d43df2be10",
+    "git_blob": "bbd967a8f8a32afb1a7c887e7a095c518dd4b2f5",
+    "triangles": 15402,
+    "bones": 27,
+    "clips": [
+      "Idle",
+      "Fly",
+      "Anticipation",
+      "Bite",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ]
+  }
+]

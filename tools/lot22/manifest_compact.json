@@ -1,0 +1,138 @@
+[
+  {
+    "file": "VEL_X009_Sangbrume.glb",
+    "bytes": 870248,
+    "sha256": "1719b0895c1f2e408db2c7ce9994f832da1738bdae8c9717db9c0ee8f83bff70",
+    "git_blob": "63d09f84bd98c8bce30b1e4243f2cbf8dc5579a7",
+    "triangles": 11072,
+    "bones": 12,
+    "clips": [
+      "Idle",
+      "Crawl",
+      "Anticipation",
+      "Bite",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_X010_Epivyr.glb",
+    "bytes": 553224,
+    "sha256": "cf18109330d5832fb4f6c58e8df31bcd6589999f1a0c7578afd11c29a5aad659",
+    "git_blob": "0ccacede55ada9dfd9f66f8a5e65ad9d32da7b4f",
+    "triangles": 8086,
+    "bones": 15,
+    "clips": [
+      "Idle",
+      "Crawl",
+      "Anticipation",
+      "Venom_Strike",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_X011_Coralcroc.glb",
+    "bytes": 948088,
+    "sha256": "f5026be25f0f9e5c6b966859c5b17db2faa6aafc91716732c939a99639fd7b44",
+    "git_blob": "b9deeda98ed2a1f1d0fbd739df2d7d5946b5243a",
+    "triangles": 14062,
+    "bones": 33,
+    "clips": [
+      "Idle",
+      "Scuttle",
+      "Anticipation",
+      "Claw_Sweep",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_X012_Cendregueule.glb",
+    "bytes": 907412,
+    "sha256": "1835465d872f4bc7de77f95b19f77a6dc97e7cf1fa1382a3ac6f69377f12af4a",
+    "git_blob": "5ef70b7b73d1a5b1f3095b896555dd14f861e3fa",
+    "triangles": 13462,
+    "bones": 21,
+    "clips": [
+      "Idle",
+      "Run",
+      "Anticipation",
+      "Bite",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_X013_Nuitail.glb",
+    "bytes": 848172,
+    "sha256": "f69518d18d4ba6f87dd935fb7420dc6f66659b274f06cce51937bb4f0285f393",
+    "git_blob": "766a23eeaf68839d47bba8cb198f10b111589e52",
+    "triangles": 10214,
+    "bones": 16,
+    "clips": [
+      "Idle",
+      "Fly",
+      "Anticipation",
+      "Dive",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_X014_Charognor.glb",
+    "bytes": 1138048,
+    "sha256": "0578cd133adbb083d35241c948f7bc056d1fb1483ea1c54f9bf9d0c7cf4cf777",
+    "git_blob": "0e907f25ee4f944f2409157e8c21e61d67ed8593",
+    "triangles": 16412,
+    "bones": 17,
+    "clips": [
+      "Idle",
+      "Fly",
+      "Anticipation",
+      "Dive",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_X015_Argilok.glb",
+    "bytes": 655264,
+    "sha256": "60da7fd3c2372dc843c2ff1190183da97214477f4e7aeb80457a5cbcb6d2370a",
+    "git_blob": "a346e462563460bddef26f97be29b2ddd508e437",
+    "triangles": 8844,
+    "bones": 15,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Anticipation",
+      "Claw_Sweep",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_X016_Ecorlame.glb",
+    "bytes": 789840,
+    "sha256": "1eac4c4c9c3c5af0ba04ec74906e288721a373bae4189cfaef63ff18d1ad28ff",
+    "git_blob": "07b86febfff2d6e3f17067ba94dd18c41d414629",
+    "triangles": 11966,
+    "bones": 15,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Anticipation",
+      "Claw_Sweep",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ]
+  }
+]

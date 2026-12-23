@@ -1,0 +1,2140 @@
+[
+  {
+    "file": "VEL_X001_Roncegriffe.glb",
+    "bytes": 1017520,
+    "sha256": "eedcac7cad2850301a070d385a0c7fd4be15bb7f88b02f256d8313f40969b799",
+    "git_blob": "60022236e6415b5157b178b40ce8d894fbf9356f",
+    "triangles": 13264,
+    "bones": 15,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Anticipation",
+      "Claw_Sweep",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 21,
+    "category": "hostile",
+    "size_m": [
+      1.74311,
+      2.04886,
+      0.91551
+    ],
+    "bounds_m": {
+      "min": [
+        -0.87151,
+        -0.00225,
+        -0.45161
+      ],
+      "max": [
+        0.8716,
+        2.04661,
+        0.4639
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {}
+    ],
+    "vertices": 8360,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X002_Noctyr.glb",
+    "bytes": 1078868,
+    "sha256": "a0179267379b4ab91e0e14d5c3926f1de172ab6b7cc610aa79d7375d8e23c8c7",
+    "git_blob": "89cb4d7c22104835b232de352a481bc0da7e453a",
+    "triangles": 17720,
+    "bones": 19,
+    "clips": [
+      "Idle",
+      "Run",
+      "Anticipation",
+      "Pounce",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 21,
+    "category": "hostile",
+    "size_m": [
+      0.94912,
+      1.39939,
+      2.3922
+    ],
+    "bounds_m": {
+      "min": [
+        -0.47456,
+        0.00061,
+        -1.3002
+      ],
+      "max": [
+        0.47456,
+        1.4,
+        1.09201
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {}
+    ],
+    "vertices": 11122,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X003_Sporox.glb",
+    "bytes": 1108488,
+    "sha256": "2d59ee98a0f75bcf07185c8ff611f518f0207b21f9524578dc76e21ca453223f",
+    "git_blob": "9d0b5eb26d73a6182952d526a17267ea6125c0bb",
+    "triangles": 12619,
+    "bones": 16,
+    "clips": [
+      "Idle",
+      "Crawl",
+      "Anticipation",
+      "Spore_Burst",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 21,
+    "category": "hostile",
+    "size_m": [
+      1.32517,
+      1.44908,
+      1.28728
+    ],
+    "bounds_m": {
+      "min": [
+        -0.66002,
+        -0.00908,
+        -0.68603
+      ],
+      "max": [
+        0.66515,
+        1.44,
+        0.60126
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {}
+    ],
+    "vertices": 8414,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X004_Quartzor.glb",
+    "bytes": 299660,
+    "sha256": "540d84a67bd92b25855b6b548546a177991d74df38ab80400cbe5471b34ae9af",
+    "git_blob": "eb4fb31d773bd31771590ecabad1663b5732f5c4",
+    "triangles": 2712,
+    "bones": 12,
+    "clips": [
+      "Idle",
+      "Hover",
+      "Anticipation",
+      "Crystal_Burst",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 21,
+    "category": "hostile",
+    "size_m": [
+      1.52151,
+      1.8208,
+      1.26727
+    ],
+    "bounds_m": {
+      "min": [
+        -0.74261,
+        0.17061,
+        -0.46364
+      ],
+      "max": [
+        0.7789,
+        1.99141,
+        0.80364
+      ]
+    },
+    "texture_maps": [
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      }
+    ],
+    "vertices": 1953,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X005_Vespicore.glb",
+    "bytes": 1087832,
+    "sha256": "69ace371cca25f6fc2ed82e18ed13f2a56907d4b4c40f93a0270606d7b9bff75",
+    "git_blob": "7c57a399cb90de9870fba61d3e5d680c176a58d3",
+    "triangles": 14248,
+    "bones": 37,
+    "clips": [
+      "Idle",
+      "Fly",
+      "Anticipation",
+      "Sting",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 21,
+    "category": "hostile",
+    "size_m": [
+      2.12009,
+      1.04815,
+      1.47276
+    ],
+    "bounds_m": {
+      "min": [
+        -1.06005,
+        0.20531,
+        -0.84164
+      ],
+      "max": [
+        1.06005,
+        1.25346,
+        0.63113
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {}
+    ],
+    "vertices": 8879,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X006_Carapax.glb",
+    "bytes": 977764,
+    "sha256": "3259d00148621192e00a8cc9e56bbf796343969661f12cbd7b3e0003f01cbc41",
+    "git_blob": "5e35c8098d1e926b75eb545cf3c8882924223a2a",
+    "triangles": 15394,
+    "bones": 30,
+    "clips": [
+      "Idle",
+      "Charge",
+      "Anticipation",
+      "Bite",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 21,
+    "category": "hostile",
+    "size_m": [
+      1.58254,
+      1.00118,
+      1.91344
+    ],
+    "bounds_m": {
+      "min": [
+        -0.79082,
+        0.02365,
+        -0.80905
+      ],
+      "max": [
+        0.79172,
+        1.02482,
+        1.10439
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {}
+    ],
+    "vertices": 9580,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X007_Araknyx.glb",
+    "bytes": 1216048,
+    "sha256": "f0a18b209898b80fe95b3aaf394f114c4edc2d03c2e010dc8bd7778f3a6a36ea",
+    "git_blob": "bff9dd55eea80090f52c1926707735cc8c061f14",
+    "triangles": 19316,
+    "bones": 29,
+    "clips": [
+      "Idle",
+      "Scuttle",
+      "Anticipation",
+      "Venom_Strike",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 21,
+    "category": "hostile",
+    "size_m": [
+      2.17152,
+      1.11196,
+      1.70357
+    ],
+    "bounds_m": {
+      "min": [
+        -1.08576,
+        -0.0012,
+        -0.7965
+      ],
+      "max": [
+        1.08576,
+        1.11076,
+        0.90707
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {}
+    ],
+    "vertices": 12086,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X008_Millebraise.glb",
+    "bytes": 1634116,
+    "sha256": "919e8cb62605e7499f753825a25066b451e9ca358ef50fe15dda75bf987dd238",
+    "git_blob": "875aafeb65e155d979e577e1bd2613d3a2420f44",
+    "triangles": 24810,
+    "bones": 67,
+    "clips": [
+      "Idle",
+      "Crawl",
+      "Anticipation",
+      "Bite",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 21,
+    "category": "hostile",
+    "size_m": [
+      0.94554,
+      0.69293,
+      2.77223
+    ],
+    "bounds_m": {
+      "min": [
+        -0.47277,
+        0.00329,
+        -1.65128
+      ],
+      "max": [
+        0.47277,
+        0.69623,
+        1.12096
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {}
+    ],
+    "vertices": 15475,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X009_Sangbrume.glb",
+    "bytes": 870248,
+    "sha256": "1719b0895c1f2e408db2c7ce9994f832da1738bdae8c9717db9c0ee8f83bff70",
+    "git_blob": "63d09f84bd98c8bce30b1e4243f2cbf8dc5579a7",
+    "triangles": 11072,
+    "bones": 12,
+    "clips": [
+      "Idle",
+      "Crawl",
+      "Anticipation",
+      "Bite",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 22,
+    "category": "hostile",
+    "size_m": [
+      0.78413,
+      0.46117,
+      2.58968
+    ],
+    "bounds_m": {
+      "min": [
+        -0.375,
+        0.18883,
+        -1.65
+      ],
+      "max": [
+        0.40913,
+        0.65,
+        0.93968
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {}
+    ],
+    "vertices": 7032,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X010_Epivyr.glb",
+    "bytes": 553224,
+    "sha256": "cf18109330d5832fb4f6c58e8df31bcd6589999f1a0c7578afd11c29a5aad659",
+    "git_blob": "0ccacede55ada9dfd9f66f8a5e65ad9d32da7b4f",
+    "triangles": 8086,
+    "bones": 15,
+    "clips": [
+      "Idle",
+      "Crawl",
+      "Anticipation",
+      "Venom_Strike",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 22,
+    "category": "hostile",
+    "size_m": [
+      1.28439,
+      1.00949,
+      2.13752
+    ],
+    "bounds_m": {
+      "min": [
+        -0.49586,
+        -0.01949,
+        -1.16837
+      ],
+      "max": [
+        0.78853,
+        0.99,
+        0.96915
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      }
+    ],
+    "vertices": 4889,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X011_Coralcroc.glb",
+    "bytes": 948088,
+    "sha256": "f5026be25f0f9e5c6b966859c5b17db2faa6aafc91716732c939a99639fd7b44",
+    "git_blob": "b9deeda98ed2a1f1d0fbd739df2d7d5946b5243a",
+    "triangles": 14062,
+    "bones": 33,
+    "clips": [
+      "Idle",
+      "Scuttle",
+      "Anticipation",
+      "Claw_Sweep",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 22,
+    "category": "hostile",
+    "size_m": [
+      2.15126,
+      0.98218,
+      1.55597
+    ],
+    "bounds_m": {
+      "min": [
+        -1.07386,
+        0.01028,
+        -0.45353
+      ],
+      "max": [
+        1.0774,
+        0.99247,
+        1.10244
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {}
+    ],
+    "vertices": 8876,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X012_Cendregueule.glb",
+    "bytes": 907412,
+    "sha256": "1835465d872f4bc7de77f95b19f77a6dc97e7cf1fa1382a3ac6f69377f12af4a",
+    "git_blob": "5ef70b7b73d1a5b1f3095b896555dd14f861e3fa",
+    "triangles": 13462,
+    "bones": 21,
+    "clips": [
+      "Idle",
+      "Run",
+      "Anticipation",
+      "Bite",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 22,
+    "category": "hostile",
+    "size_m": [
+      1.13615,
+      0.88951,
+      2.44572
+    ],
+    "bounds_m": {
+      "min": [
+        -0.56724,
+        0.00115,
+        -1.54112
+      ],
+      "max": [
+        0.56891,
+        0.89066,
+        0.9046
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      }
+    ],
+    "vertices": 8240,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X013_Nuitail.glb",
+    "bytes": 848172,
+    "sha256": "f69518d18d4ba6f87dd935fb7420dc6f66659b274f06cce51937bb4f0285f393",
+    "git_blob": "766a23eeaf68839d47bba8cb198f10b111589e52",
+    "triangles": 10214,
+    "bones": 16,
+    "clips": [
+      "Idle",
+      "Fly",
+      "Anticipation",
+      "Dive",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 22,
+    "category": "hostile",
+    "size_m": [
+      1.86678,
+      1.37026,
+      0.88974
+    ],
+    "bounds_m": {
+      "min": [
+        -0.93339,
+        0.05974,
+        -0.44007
+      ],
+      "max": [
+        0.93339,
+        1.43,
+        0.44967
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      }
+    ],
+    "vertices": 6332,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X014_Charognor.glb",
+    "bytes": 1138048,
+    "sha256": "0578cd133adbb083d35241c948f7bc056d1fb1483ea1c54f9bf9d0c7cf4cf777",
+    "git_blob": "0e907f25ee4f944f2409157e8c21e61d67ed8593",
+    "triangles": 16412,
+    "bones": 17,
+    "clips": [
+      "Idle",
+      "Fly",
+      "Anticipation",
+      "Dive",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 22,
+    "category": "hostile",
+    "size_m": [
+      2.96111,
+      1.47337,
+      1.51194
+    ],
+    "bounds_m": {
+      "min": [
+        -1.48056,
+        0.02663,
+        -0.85
+      ],
+      "max": [
+        1.48056,
+        1.5,
+        0.66194
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      }
+    ],
+    "vertices": 10327,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X015_Argilok.glb",
+    "bytes": 655264,
+    "sha256": "60da7fd3c2372dc843c2ff1190183da97214477f4e7aeb80457a5cbcb6d2370a",
+    "git_blob": "a346e462563460bddef26f97be29b2ddd508e437",
+    "triangles": 8844,
+    "bones": 15,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Anticipation",
+      "Claw_Sweep",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 22,
+    "category": "hostile",
+    "size_m": [
+      1.92361,
+      2.01453,
+      0.8279
+    ],
+    "bounds_m": {
+      "min": [
+        -0.94921,
+        -0.03855,
+        -0.37182
+      ],
+      "max": [
+        0.9744,
+        1.97598,
+        0.45608
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      }
+    ],
+    "vertices": 5737,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X016_Ecorlame.glb",
+    "bytes": 789840,
+    "sha256": "1eac4c4c9c3c5af0ba04ec74906e288721a373bae4189cfaef63ff18d1ad28ff",
+    "git_blob": "07b86febfff2d6e3f17067ba94dd18c41d414629",
+    "triangles": 11966,
+    "bones": 15,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Anticipation",
+      "Claw_Sweep",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 22,
+    "category": "hostile",
+    "size_m": [
+      1.68044,
+      2.12698,
+      1.12305
+    ],
+    "bounds_m": {
+      "min": [
+        -0.92876,
+        -0.0063,
+        -0.40158
+      ],
+      "max": [
+        0.75168,
+        2.12067,
+        0.72147
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      }
+    ],
+    "vertices": 7264,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X017_Brumombre.glb",
+    "bytes": 752088,
+    "sha256": "57be24910a969a0a8bb36325b053050291f8f8fac842ba8b615d607f04a4e31b",
+    "git_blob": "755bc20a3404b70d6999ead300574af19cf08045",
+    "triangles": 8668,
+    "bones": 16,
+    "clips": [
+      "Idle",
+      "Hover",
+      "Anticipation",
+      "Crystal_Burst",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 23,
+    "category": "hostile",
+    "size_m": [
+      1.78,
+      1.76497,
+      0.84592
+    ],
+    "bounds_m": {
+      "min": [
+        -0.89,
+        -0.01384,
+        -0.42308
+      ],
+      "max": [
+        0.89,
+        1.75113,
+        0.42284
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {}
+    ],
+    "vertices": 5222,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X018_Denteliane.glb",
+    "bytes": 940468,
+    "sha256": "a55da0ece36445130ab6bcf48e655d4a4707536de5512312fe59bd5cb14b5fac",
+    "git_blob": "4d65214e988c231ae1779291d79d335de65de1ac",
+    "triangles": 12954,
+    "bones": 20,
+    "clips": [
+      "Idle",
+      "Crawl",
+      "Anticipation",
+      "Bite",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 23,
+    "category": "hostile",
+    "size_m": [
+      1.53875,
+      1.43845,
+      1.61776
+    ],
+    "bounds_m": {
+      "min": [
+        -0.68834,
+        0.06066,
+        -0.80888
+      ],
+      "max": [
+        0.85041,
+        1.49911,
+        0.80888
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {}
+    ],
+    "vertices": 7852,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X019_Dunefor.glb",
+    "bytes": 1147084,
+    "sha256": "3183da250c76630724d7f0c4fde1f131c368fcc80a161e51030df561d57202d8",
+    "git_blob": "5c02b423c55bbdcff32d67328489327b3c41c750",
+    "triangles": 22570,
+    "bones": 12,
+    "clips": [
+      "Idle",
+      "Crawl",
+      "Anticipation",
+      "Bite",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 23,
+    "category": "hostile",
+    "size_m": [
+      0.84281,
+      1.00666,
+      2.24243
+    ],
+    "bounds_m": {
+      "min": [
+        -0.40147,
+        -0.05532,
+        -1.53092
+      ],
+      "max": [
+        0.44134,
+        0.95134,
+        0.71151
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {}
+    ],
+    "vertices": 13704,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X020_Bifidard.glb",
+    "bytes": 939656,
+    "sha256": "652de6d52a917ee35a7d4142b432a8d3a0713a422329dbc5fc17cf1a9474ef25",
+    "git_blob": "2de6bb7891945bf00ce91fac1fb327eb178e8615",
+    "triangles": 12768,
+    "bones": 40,
+    "clips": [
+      "Idle",
+      "Scuttle",
+      "Anticipation",
+      "Sting",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 23,
+    "category": "hostile",
+    "size_m": [
+      1.65461,
+      1.31433,
+      1.84996
+    ],
+    "bounds_m": {
+      "min": [
+        -0.82575,
+        0.00572,
+        -0.87828
+      ],
+      "max": [
+        0.82887,
+        1.32006,
+        0.97168
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {}
+    ],
+    "vertices": 8108,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X021_Givregriffe.glb",
+    "bytes": 892848,
+    "sha256": "937098f40edd50b126ae53979f60d0e8775d368f0c601e477aade4ffd8ac5b10",
+    "git_blob": "e17f1acd12acb23ff25a5922d641d4cda50d7e73",
+    "triangles": 12020,
+    "bones": 15,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Anticipation",
+      "Claw_Sweep",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 23,
+    "category": "hostile",
+    "size_m": [
+      1.72286,
+      2.02536,
+      0.7622
+    ],
+    "bounds_m": {
+      "min": [
+        -0.85146,
+        -0.01536,
+        -0.33274
+      ],
+      "max": [
+        0.8714,
+        2.01,
+        0.42945
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {}
+    ],
+    "vertices": 7570,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X022_Abyscroc.glb",
+    "bytes": 832092,
+    "sha256": "da1f15a8439c6f095b4b539d3cdb4137b238c74a52ba9a557f6cb50387283bb4",
+    "git_blob": "858add50b4e731846b118af3e28e23661f2eea82",
+    "triangles": 11862,
+    "bones": 15,
+    "clips": [
+      "Idle",
+      "Swim",
+      "Anticipation",
+      "Bite",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 23,
+    "category": "hostile",
+    "size_m": [
+      1.27297,
+      1.09035,
+      2.17935
+    ],
+    "bounds_m": {
+      "min": [
+        -0.63648,
+        0.22344,
+        -1.35033
+      ],
+      "max": [
+        0.63648,
+        1.31379,
+        0.82902
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {}
+    ],
+    "vertices": 7242,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X023_Zephyron.glb",
+    "bytes": 583864,
+    "sha256": "acfec6898384709606195318d7f7fff579603a3170a146eec0f25a8ae8bac452",
+    "git_blob": "4418a55c6a432009993b6035bad6acb9f306d9bc",
+    "triangles": 7720,
+    "bones": 8,
+    "clips": [
+      "Idle",
+      "Hover",
+      "Anticipation",
+      "Crystal_Burst",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 23,
+    "category": "hostile",
+    "size_m": [
+      1.27071,
+      1.32142,
+      1.29935
+    ],
+    "bounds_m": {
+      "min": [
+        -0.64974,
+        0.29946,
+        -0.64993
+      ],
+      "max": [
+        0.62097,
+        1.62088,
+        0.64941
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {}
+    ],
+    "vertices": 4603,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_X024_Drakarne.glb",
+    "bytes": 1069664,
+    "sha256": "c72c8d6dd21d1a6b4e995509b42e0e28eeeccd810c47940780d8e9d43df2be10",
+    "git_blob": "bbd967a8f8a32afb1a7c887e7a095c518dd4b2f5",
+    "triangles": 15402,
+    "bones": 27,
+    "clips": [
+      "Idle",
+      "Fly",
+      "Anticipation",
+      "Bite",
+      "Hit_Reaction",
+      "Retreat",
+      "Defeat_Preview"
+    ],
+    "lot": 23,
+    "category": "hostile",
+    "size_m": [
+      1.72634,
+      1.2167,
+      2.11655
+    ],
+    "bounds_m": {
+      "min": [
+        -0.86317,
+        0.01449,
+        -1.29156
+      ],
+      "max": [
+        0.86317,
+        1.23119,
+        0.82499
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {}
+    ],
+    "vertices": 9487,
+    "godot_import": "PASS",
+    "skin_motion_clips": 7,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_B013_Sylvarche.glb",
+    "bytes": 1805748,
+    "sha256": "197d85420d90442c559cfc2387e990c763c7c143be89e7a8a2897f5e59b8fd3b",
+    "git_blob": "0349750615a4afc8948515924aef1fed76512869",
+    "triangles": 32806,
+    "bones": 18,
+    "clips": [
+      "Idle",
+      "Root_March",
+      "Telegraph",
+      "Bough_Slam",
+      "Root_Sweep",
+      "Guard",
+      "Stagger",
+      "Phase_Change",
+      "Defeat_Preview"
+    ],
+    "lot": 24,
+    "category": "boss/miniboss",
+    "size_m": [
+      2.89342,
+      3.55417,
+      2.45652
+    ],
+    "bounds_m": {
+      "min": [
+        -1.44171,
+        -0.04901,
+        -1.64064
+      ],
+      "max": [
+        1.4517,
+        3.50517,
+        0.81588
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {}
+    ],
+    "vertices": 20685,
+    "godot_import": "PASS",
+    "skin_motion_clips": 9,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_B014_Nerivelle.glb",
+    "bytes": 1409228,
+    "sha256": "9c2bc2dfa844263291fa6f78661ba0c43ebf5ba03d81427c47585dd0768e4967",
+    "git_blob": "fb5fe48cda9fea452f4814dbb3768541037c9571",
+    "triangles": 20388,
+    "bones": 33,
+    "clips": [
+      "Idle",
+      "Swim",
+      "Telegraph",
+      "Tentacle_Sting",
+      "Bell_Pulse",
+      "Guard",
+      "Stagger",
+      "Phase_Change",
+      "Defeat_Preview"
+    ],
+    "lot": 24,
+    "category": "boss/miniboss",
+    "size_m": [
+      2.30876,
+      2.42578,
+      2.26517
+    ],
+    "bounds_m": {
+      "min": [
+        -1.15438,
+        0.19518,
+        -1.13259
+      ],
+      "max": [
+        1.15438,
+        2.62096,
+        1.13259
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {},
+      {}
+    ],
+    "vertices": 12078,
+    "godot_import": "PASS",
+    "skin_motion_clips": 9,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_B015_Mantavol.glb",
+    "bytes": 1030716,
+    "sha256": "9262d6803d13cf5cf39b1892a4052e702751d1ae6da49c07113f3ecbd4839d81",
+    "git_blob": "1a09e581e58b410bdb43267544c2be9514d57105",
+    "triangles": 15584,
+    "bones": 14,
+    "clips": [
+      "Idle",
+      "Glide",
+      "Telegraph",
+      "Dive_Sweep",
+      "Wind_Pulse",
+      "Guard",
+      "Stagger",
+      "Phase_Change",
+      "Defeat_Preview"
+    ],
+    "lot": 24,
+    "category": "boss/miniboss",
+    "size_m": [
+      4.3,
+      0.63526,
+      2.85298
+    ],
+    "bounds_m": {
+      "min": [
+        -2.15,
+        0.96974,
+        -1.88174
+      ],
+      "max": [
+        2.15,
+        1.605,
+        0.97124
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {}
+    ],
+    "vertices": 9074,
+    "godot_import": "PASS",
+    "skin_motion_clips": 9,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_B016_Resonark.glb",
+    "bytes": 735636,
+    "sha256": "90c2800caadc483c2064eb03f2cfecc606ce0a0071a7e401c2e48a357847da11",
+    "git_blob": "fabcf502c650c09d5b9851fd955b16b95b6572d8",
+    "triangles": 12924,
+    "bones": 11,
+    "clips": [
+      "Idle",
+      "Hover",
+      "Telegraph",
+      "Resonance_Slam",
+      "Radial_Burst",
+      "Guard",
+      "Stagger",
+      "Phase_Change",
+      "Defeat_Preview"
+    ],
+    "lot": 24,
+    "category": "boss/miniboss",
+    "size_m": [
+      2.42,
+      2.42,
+      0.9386
+    ],
+    "bounds_m": {
+      "min": [
+        -1.21,
+        0.1,
+        -0.38594
+      ],
+      "max": [
+        1.21,
+        2.52,
+        0.55266
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {}
+    ],
+    "vertices": 7590,
+    "godot_import": "PASS",
+    "skin_motion_clips": 9,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_B017_Sablomante.glb",
+    "bytes": 1656464,
+    "sha256": "bff0871e313e5c510039c37def56b533cf26d1686ac07f47ae8613c1e1b6f8e3",
+    "git_blob": "70ff27ef6e94da9e8146c43468914777411e9cae",
+    "triangles": 28506,
+    "bones": 22,
+    "clips": [
+      "Idle",
+      "Stalk",
+      "Telegraph",
+      "Scythe_Lunge",
+      "Double_Sweep",
+      "Guard",
+      "Stagger",
+      "Phase_Change",
+      "Defeat_Preview"
+    ],
+    "lot": 24,
+    "category": "boss/miniboss",
+    "size_m": [
+      2.25659,
+      2.66824,
+      1.66123
+    ],
+    "bounds_m": {
+      "min": [
+        -1.12839,
+        0.01327,
+        -0.62568
+      ],
+      "max": [
+        1.1282,
+        2.68151,
+        1.03554
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {}
+    ],
+    "vertices": 16814,
+    "godot_import": "PASS",
+    "skin_motion_clips": 9,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_B018_Frimadonte.glb",
+    "bytes": 1660692,
+    "sha256": "070588e9d92e485c3cea2406f14cf1f8e3db3ea4b74b6214709a28e7819fc475",
+    "git_blob": "c4206c3b0d8cbeb817537f94541c30531bcfb1f0",
+    "triangles": 28392,
+    "bones": 21,
+    "clips": [
+      "Idle",
+      "Heavy_March",
+      "Telegraph",
+      "Tusk_Charge",
+      "Trunk_Sweep",
+      "Guard",
+      "Stagger",
+      "Phase_Change",
+      "Defeat_Preview"
+    ],
+    "lot": 24,
+    "category": "boss/miniboss",
+    "size_m": [
+      1.68324,
+      2.19449,
+      3.31882
+    ],
+    "bounds_m": {
+      "min": [
+        -0.84162,
+        -0.04449,
+        -1.17414
+      ],
+      "max": [
+        0.84162,
+        2.15,
+        2.14468
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {}
+    ],
+    "vertices": 16664,
+    "godot_import": "PASS",
+    "skin_motion_clips": 9,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_B019_Hydralys.glb",
+    "bytes": 2190476,
+    "sha256": "111efdf57dc681d17408ae0422a177a1688896673381501c183a1f9e20bd3e91",
+    "git_blob": "8e228f766098f1aa17130a1e39c54610ae16075e",
+    "triangles": 39166,
+    "bones": 34,
+    "clips": [
+      "Idle",
+      "Marsh_March",
+      "Telegraph",
+      "Triple_Lunge",
+      "Tail_Sweep",
+      "Guard",
+      "Stagger",
+      "Phase_Change",
+      "Defeat_Preview"
+    ],
+    "lot": 24,
+    "category": "boss/miniboss",
+    "size_m": [
+      2.05594,
+      2.35353,
+      3.21315
+    ],
+    "bounds_m": {
+      "min": [
+        -1.02712,
+        -0.01237,
+        -1.88414
+      ],
+      "max": [
+        1.02882,
+        2.34116,
+        1.32901
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      }
+    ],
+    "vertices": 23157,
+    "godot_import": "PASS",
+    "skin_motion_clips": 9,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  },
+  {
+    "file": "VEL_B020_Basalcor.glb",
+    "bytes": 2301108,
+    "sha256": "0d74a0f2693a9fd247398faf61bddb5cd0984f5951da78610bae72d92074faa0",
+    "git_blob": "ddb3c4178122addd1004da7aa8819012174c38ed",
+    "triangles": 43690,
+    "bones": 27,
+    "clips": [
+      "Idle",
+      "Heavy_March",
+      "Telegraph",
+      "Shell_Charge",
+      "Magma_Shake",
+      "Guard",
+      "Stagger",
+      "Phase_Change",
+      "Defeat_Preview"
+    ],
+    "lot": 24,
+    "category": "boss/miniboss",
+    "size_m": [
+      1.69304,
+      1.53384,
+      2.83399
+    ],
+    "bounds_m": {
+      "min": [
+        -0.83674,
+        -0.01319,
+        -1.72154
+      ],
+      "max": [
+        0.8563,
+        1.52065,
+        1.11245
+      ]
+    },
+    "texture_maps": [
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      },
+      {},
+      {
+        "albedo": [
+          512,
+          512
+        ]
+      }
+    ],
+    "vertices": 25802,
+    "godot_import": "PASS",
+    "skin_motion_clips": 9,
+    "source": "Original procedural mesh, UV, textures and rig authored for Sync 30 Numérique; no game asset reused."
+  }
+]

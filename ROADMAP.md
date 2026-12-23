@@ -1,10 +1,10 @@
 # VELUMI — Le Souffle des Bois
 **Feuille de route de conception — proposition v1** | Sync 30 Numérique | 23 décembre 2026
 
-> Statut : conception. Aucun jeu, asset 3D, APK, AAB ni test de gameplay n'est encore réalisé. Les volumes, durées et performances ci-dessous sont des objectifs à valider sur appareil.
+> Statut : catalogue GLB complet (230 modèles maîtres, 902 clips), prototype Godot jouable et APK/AAB non réalisés. Voir docs/ETAT_ASSETS_LOT_24.md. Les volumes, durées et performances ci-dessous sont des objectifs à valider sur appareil.
 
 ## 1. Vision
-Jeu solo d'aventure et exploration 3D à la troisième personne, au format paysage sur Android, avec contrôles tactiles personnalisables et retour haptique optionnel. Un petit esprit des bois original, aux pelages cuivre et mousse, grandes oreilles végétales et queue-lanterne évoquant une graine, protège les dix terres d'Elyr. Une brume minérale détraque les cycles de la nature. Le héros restaure les anciens sanctuaires, aide les habitants et apprend à maîtriser l'eau, le vent, la terre et la lumière. Une aventure accessible, sans violence graphique, mais exigeante dans ses énigmes et défis de déplacement.
+Jeu solo d'aventure et exploration 3D à la troisième personne, au format portrait sur Android, avec deux zones distinctes : scène 3D sans HUD superposé en haut, commandes et stats en bas (ratio initial 60/40, ajustable) ; contrôles tactiles personnalisables et retour haptique optionnel. Veloluni, le héros officiel fourni et choisi par Cheikh (assets/heros/VEL_H001_Veloluni_Anime.glb), protège les dix terres d'Elyr. Une brume minérale détraque les cycles de la nature. Le héros restaure les anciens sanctuaires, aide les habitants et apprend à maîtriser l'eau, le vent, la terre et la lumière. Une aventure accessible, sans violence graphique, mais exigeante dans ses énigmes et défis de déplacement.
 
 La référence vidéo guide le genre (exploration, nage, vol, environnements naturels) ; aucun personnage, modèle, décor, nom, niveau, musique ni interface ne sera reproduit. Direction artistique propre : semi-réaliste, forêt détaillée, matériaux naturels, lumière atmosphérique, créatures expressives.
 
@@ -21,9 +21,9 @@ La référence vidéo guide le genre (exploration, nage, vol, environnements nat
 | 1 — L'Éveil des Racines | Forêt géante, clairières, villages arboricoles | Apprendre à marcher, sauter, escalader, retrouver le premier refuge et réparer des passages ; élan de racine | **Bramor**, gardien écorce et pierre : contourner ses charges, libérer ses racines |
 | 2 — Les Eaux de Nérive | Rivières, cascades, lagons, grottes immergées | Nage, plongée, courants, reliques sous-marines, sauvetage de faune ; respiration prolongée | **Nacreon**, sentinelle aquatique : manipuler les courants et ouvrir des vannes |
 | 3 — Les Cimes d'Oréal | Falaises, passerelles, canopée, montagnes | Planeur original en fibres végétales, courants ascendants, livraisons, passages aériens ; maîtrise du vent | **Aérovyr**, rapace de brume : parcours aérien et points d'ancrage |
-| 4 — Les Cavernes de Sylve | Réseau souterrain, cristaux, tunnels, lacs obscurs | Échos, lumière, énigmes sonores et plateformes ; lanterne de graine | **Lithor**, colosse cristallin : réorienter les reflets pour dissiper ses protections |
+| 4 — Les Cavernes de Sylve | Réseau souterrain, cristaux, tunnels, lacs obscurs | Échos, lumière, énigmes sonores et plateformes ; lanterne de graine | **Litharion**, colosse cristallin : réorienter les reflets pour dissiper ses protections |
 | 5 — Le Désert des Chants | Dunes, canyons, ruines, oasis | Tempêtes, surf sur sable, pistes cachées, orientation ; glissade de sable | **Sablune**, créature fouisseuse : lire les vibrations et protéger l'oasis |
-| 6 — Le Royaume des Neiges | Montagnes enneigées, glaciers, villages gelés | Traversées glissantes, grottes de glace, refuges thermiques, sauvetage ; adhérence de givre | **Glacéris**, cervidé titanesque : briser les entraves glacées via des balises |
+| 6 — Le Royaume des Neiges | Montagnes enneigées, glaciers, villages gelés | Traversées glissantes, grottes de glace, refuges thermiques, sauvetage ; adhérence de givre | **Givremorne**, cervidé titanesque : briser les entraves glacées via des balises |
 | 7 — Les Marais Lumineux | Mangroves, plantes bioluminescentes, brume et îlots | Boues, radeaux, végétaux mobiles, observation nocturne ; rebond végétal | **Myrk**, amphibien ancien : assainir les bassins et rétablir les lucioles |
 | 8 — Les Terres Ardentes | Volcans, falaises basaltiques, geysers, îlots | Plateformes thermiques, éruptions prévisibles, voies de refroidissement ; protection temporaire | **Ignorak**, salamandre minérale : refroidir les conduits et éviter les zones instables |
 | 9 — L'Archipel des Nuages | Îles flottantes, cités suspendues, ponts organiques | Vol avancé, vent variable, ruines suspendues, défis d'altitude ; impulsion aérienne | **Orvane**, dragon-plante original : atteindre les sanctuaires flottants pour le délivrer |
@@ -103,4 +103,4 @@ docs/
 - Tous les modèles finaux passent import et contrôle visuel, animation/collision si applicables. Aucun low-poly générique à la place du rendu approuvé.
 - Les objectifs de durée sont mesurés avec des joueurs ; les objectifs FPS et qualité sont vérifiés sur appareils, pas déduits d'un simple build.
 - Aucune prétention de publication, de validation, de performance ou de modèle livré avant vérification effective.
-- État du projet : feuille de route proposée ; reste à valider la direction artistique et commencer la préproduction. Aucun développement de jeu n'est engagé.
+- État du projet : 230 modèles maîtres créés et contrôlés. Le prototype vertical, les collisions, l'IA et le gameplay restent à développer et tester.

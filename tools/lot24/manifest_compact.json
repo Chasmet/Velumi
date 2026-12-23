@@ -1,0 +1,154 @@
+[
+  {
+    "file": "VEL_B013_Sylvarche.glb",
+    "bytes": 1805748,
+    "sha256": "197d85420d90442c559cfc2387e990c763c7c143be89e7a8a2897f5e59b8fd3b",
+    "git_blob": "0349750615a4afc8948515924aef1fed76512869",
+    "triangles": 32806,
+    "bones": 18,
+    "clips": [
+      "Idle",
+      "Root_March",
+      "Telegraph",
+      "Bough_Slam",
+      "Root_Sweep",
+      "Guard",
+      "Stagger",
+      "Phase_Change",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_B014_Nerivelle.glb",
+    "bytes": 1409228,
+    "sha256": "9c2bc2dfa844263291fa6f78661ba0c43ebf5ba03d81427c47585dd0768e4967",
+    "git_blob": "fb5fe48cda9fea452f4814dbb3768541037c9571",
+    "triangles": 20388,
+    "bones": 33,
+    "clips": [
+      "Idle",
+      "Swim",
+      "Telegraph",
+      "Tentacle_Sting",
+      "Bell_Pulse",
+      "Guard",
+      "Stagger",
+      "Phase_Change",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_B015_Mantavol.glb",
+    "bytes": 1030716,
+    "sha256": "9262d6803d13cf5cf39b1892a4052e702751d1ae6da49c07113f3ecbd4839d81",
+    "git_blob": "1a09e581e58b410bdb43267544c2be9514d57105",
+    "triangles": 15584,
+    "bones": 14,
+    "clips": [
+      "Idle",
+      "Glide",
+      "Telegraph",
+      "Dive_Sweep",
+      "Wind_Pulse",
+      "Guard",
+      "Stagger",
+      "Phase_Change",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_B016_Resonark.glb",
+    "bytes": 735636,
+    "sha256": "90c2800caadc483c2064eb03f2cfecc606ce0a0071a7e401c2e48a357847da11",
+    "git_blob": "fabcf502c650c09d5b9851fd955b16b95b6572d8",
+    "triangles": 12924,
+    "bones": 11,
+    "clips": [
+      "Idle",
+      "Hover",
+      "Telegraph",
+      "Resonance_Slam",
+      "Radial_Burst",
+      "Guard",
+      "Stagger",
+      "Phase_Change",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_B017_Sablomante.glb",
+    "bytes": 1656464,
+    "sha256": "bff0871e313e5c510039c37def56b533cf26d1686ac07f47ae8613c1e1b6f8e3",
+    "git_blob": "70ff27ef6e94da9e8146c43468914777411e9cae",
+    "triangles": 28506,
+    "bones": 22,
+    "clips": [
+      "Idle",
+      "Stalk",
+      "Telegraph",
+      "Scythe_Lunge",
+      "Double_Sweep",
+      "Guard",
+      "Stagger",
+      "Phase_Change",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_B018_Frimadonte.glb",
+    "bytes": 1660692,
+    "sha256": "070588e9d92e485c3cea2406f14cf1f8e3db3ea4b74b6214709a28e7819fc475",
+    "git_blob": "c4206c3b0d8cbeb817537f94541c30531bcfb1f0",
+    "triangles": 28392,
+    "bones": 21,
+    "clips": [
+      "Idle",
+      "Heavy_March",
+      "Telegraph",
+      "Tusk_Charge",
+      "Trunk_Sweep",
+      "Guard",
+      "Stagger",
+      "Phase_Change",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_B019_Hydralys.glb",
+    "bytes": 2190476,
+    "sha256": "111efdf57dc681d17408ae0422a177a1688896673381501c183a1f9e20bd3e91",
+    "git_blob": "8e228f766098f1aa17130a1e39c54610ae16075e",
+    "triangles": 39166,
+    "bones": 34,
+    "clips": [
+      "Idle",
+      "Marsh_March",
+      "Telegraph",
+      "Triple_Lunge",
+      "Tail_Sweep",
+      "Guard",
+      "Stagger",
+      "Phase_Change",
+      "Defeat_Preview"
+    ]
+  },
+  {
+    "file": "VEL_B020_Basalcor.glb",
+    "bytes": 2301108,
+    "sha256": "0d74a0f2693a9fd247398faf61bddb5cd0984f5951da78610bae72d92074faa0",
+    "git_blob": "ddb3c4178122addd1004da7aa8819012174c38ed",
+    "triangles": 43690,
+    "bones": 27,
+    "clips": [
+      "Idle",
+      "Heavy_March",
+      "Telegraph",
+      "Shell_Charge",
+      "Magma_Shake",
+      "Guard",
+      "Stagger",
+      "Phase_Change",
+      "Defeat_Preview"
+    ]
+  }
+]
