@@ -5,6 +5,8 @@ from math import sin, cos, pi
 import numpy as np
 OUT=os.path.abspath(os.path.join(os.path.dirname(__file__),'..'))
 random.seed(317)
+for subdir in ('glb','previews','src'):
+ os.makedirs(os.path.join(OUT,subdir),exist_ok=True)
 
 # Mesh assembler: authored, organically shaped surface geometry, per-vertex PBR base color,
 # UVs for micro-normal detail, skin weights and welded individual surfaces.
@@ -373,7 +375,7 @@ def export(m,obj,rig):
  print('VELUMI_STATS',json.dumps(stats),flush=True)
 
 if __name__=='__main__':
- names=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else ['hero','bramor','moth','tree']
+ names=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else ['hero','bramor','moth','tree','deer']
  for name in names:
   clear();bpy.context.scene.render.fps=24
   export(*globals()[name]())
