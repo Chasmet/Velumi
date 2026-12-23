@@ -9,7 +9,8 @@ func run():
  g.set_physics_process(false)
  g.testing=true
  g.action("slot1")
- for setup in [["Intro",0.,0.,0.,0,0],["Hameau",.8,13.2,-.33,1,0],["Cascade",-1.45,32.,1.43,1,1],["Vol",.18,56.,0.,2,3],["Bramor",-.23,65.48,0.,2,3],["Sanctuaire",.59,74.9,-.08,3,3]]:
+ for setup in [["Intro",0.,0.,0.,0,0],["Hameau",.8,13.2,-.33,1,0],["Cascade",-1.45,32.,1.43,1,1],["Vol",.18,56.,0.,1,2],["Bramor",-.23,129.48,0.,2,3],["Sanctuaire",.59,141.9,-.08,3,3]]:
+  if setup[0]=="Bramor": g.enter_region(1,false,true,8)
   var x=setup[1]
   var t=setup[2]
   var flying=setup[0]=="Vol"

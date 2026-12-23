@@ -34,6 +34,9 @@ func tap(id,expected):
  var pos=region.get_center() if region is Rect2 else region[0]
  press_at(h._origin+pos*h._zoom)
  await RenderingServer.frame_post_draw
+ for frame in 100:
+  if g.mode!="transition": break
+  await RenderingServer.frame_post_draw
  check(g.mode==expected,"Après "+id+" le mode attendu est "+expected)
 
 func run():
@@ -78,7 +81,43 @@ func run():
   await tap(key,key)
   await tap("resume","game")
  if failures==0: print("MENU TOUCH OK")
+ if not failures:
+  await test_sector()
  await finish()
+
+func test_sector():
+ # Mise en place de la rencontre. Les réponses et les talents passent par le HUD.
+ g.enter_region(1,false,true,3)
+ await RenderingServer.frame_post_draw
+ for frame in 100:
+  if g.mode!="transition": break
+  await RenderingServer.frame_post_draw
+ check(g.chapter==1 and g.sector==3 and g.mode=="game","Secteur du dialogue")
+ if failures: return
+ g.player=g.sage.position
+ g.action("interact")
+ await RenderingServer.frame_post_draw
+ await tap("continue","dialogue")
+ await tap("continue","dialogue")
+ var buttons=g.hud._buttons
+ check(buttons.has("choose_a") and buttons.has("choose_b") and not buttons.has("continue"),"Deux choix de réponse")
+ await tap("choose_b","game")
+ if failures: return
+ print("DIALOGUE CHOICES OK")
+ g.points=2
+ await tap("bag","bag")
+ await tap("skills","skills")
+ var initial=g.skills.duplicate()
+ await tap("upgrade0","skills")
+ check(g.points==1 and g.skills[0]==initial[0]+1,"Puissance")
+ await tap("upgrade2","skills")
+ check(g.points==0 and g.skills[2]==initial[2]+1,"Cœur")
+ check(g.skills[1]==initial[1],"Souffle inchangé")
+ for i in 3:
+  check(not g.hud._buttons.has("upgrade"+str(i)),"Aucune dépense sans point")
+ await tap("bag","bag")
+ await tap("resume","game")
+ if failures==0: print("TALENTS & RETURN OK")
 
 func finish():
  g.snd.shutdown()

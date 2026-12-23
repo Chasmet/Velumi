@@ -3,6 +3,7 @@ uniform vec3 horizon : source_color;
 uniform vec3 zenith : source_color;
 uniform sampler2D weather : repeat_enable,filter_linear_mipmap;
 uniform int zone;
+uniform int hour;
 float hash(vec2 p){
  return fract(sin(dot(p,vec2(27.471,47.941)))*43758.543);
 }
@@ -12,7 +13,7 @@ void sky(){
  vec2 u=d.xz/(abs(d.y)+.11);
  vec3 c=mix(horizon,zenith,smoothstep(.0,.89,pow(h,.61)));
  float clouds=texture(weather,u*.082+vec2(TIME*.002,0.)).r;
- if(zone==10){
+ if(zone==10 || hour==7){
   vec2 p=d.xy*122.+d.zy*39.;
   float star=smoothstep(.931,.98,hash(floor(p)))*(1.-smoothstep(.018,.135,length(fract(p)-vec2(.5))));
   c+=vec3(.82,.92,1.)*star*2.8;
@@ -23,9 +24,9 @@ void sky(){
  }else{
   c=mix(c,horizon,.50*smoothstep(.46,.69,clouds));
  }
- float sun=distance(d,normalize(vec3(.21,.23,-1.)));
+ float sun=distance(d,normalize(vec3(.37*sin(float(hour)*1.46),.23+.14*sin(float(hour)*2.1),-1.)));
  if(zone!=4 && zone!=7){
-  vec3 tint=zone==10?vec3(.67,.89,1.):vec3(1.,.78,.44);
+  vec3 tint=(zone==10 || hour==7)?vec3(.67,.89,1.):vec3(1.,.78,.44);
   c+=tint*(1.9*(1.-smoothstep(.062,.065,sun))+.86*exp(-sun*7.));
  }
  COLOR=c;

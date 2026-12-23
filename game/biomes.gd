@@ -29,9 +29,12 @@ func path(t):
  if ch==7: bend=1.74*sin(.23*t)-.92*sin(.138*t)
  if ch==9: bend=2.15*sin(t*.142)*sin(t*.19)
  if ch==10: bend=sin(.166*t)*2.18*cos(.26*t)
- return bend*(1.-smoothstep(58.,66.,t))
+ return w.trace(t,bend)
 func ridge(t):
- var a=clampf(t,-4.,64.)
+ if ch in [2,7]: return 0.
+ var a=clampf(t,-4.,118.)
+ return base_ridge(a)+w.relief(a)
+func base_ridge(a):
  match ch:
   3: return .165*a+1.12*sin(.22*a)-.41*sin(.43*a)
   4: return -2.7*smoothstep(0.,19.,a)+1.2*sin(.144*a)
@@ -42,19 +45,20 @@ func ridge(t):
   10: return 3.*smoothstep(11.,32.,a)-2.*smoothstep(36.,49.,a)+.6*sin(.235*a)
  return 0.
 func ground(x,t):
- var u=absf(x-path(t))
+ return shape(x,t,absf(x-path(t)),ridge(t))
+func shape(x,t,u,a):
  var rough=.039*sin(x*2.7+t*.47)+.044*cos(t*1.04-x*.68)+.016*sin(t*2.1+x*2.33)
  var border=smoothstep(1.48,6.8,u)
- var bastion=smoothstep(58.,65.,t)*(1.-smoothstep(5.36,8.52,u))
+ var bastion=smoothstep(110.,118.,t)*(1.-smoothstep(5.89,8.25,u))
+ rough*=1.-.84*bastion
  var side=border*(1.-bastion)
- var a=ridge(t)
- var k=sin(x*.75+t*.41)+.55*cos(t*.62-x*.34)
+ var k=sin(x*.75+t*.41+w.profile*.76)+.55*cos(t*.62-x*.34+w.sector)
  match ch:
   2,7:
-   var inlet=1.-smoothstep(1.3,4.36,minf(absf(t-17.),minf(absf(t-35.),absf(t-54.))))
-   var bank=smoothstep(1.12,3.8,u+.67*sin(t*.55+x*.37))
+   var inlet=1.-smoothstep(1.65+.14*w.profile,5.1+.17*w.profile,minf(absf(t-25.),minf(absf(t-68.),absf(t-107.))))
+   var bank=smoothstep(1.12,3.8,u+.54*sin(t*.55+x*.37+w.sector))
    var level=maxf(inlet,bank)*(1.-bastion)
-   return (rough+.16)*(1.-level)-(.58 if ch==2 else .25)*level+side*maxf(0.,k-.68)*.83
+   return (rough+.16)*(1.-level)-(.68 if ch==2 else .25)*level+side*maxf(0.,k-.68)*.83*(1.-inlet)
   3: return a+rough+side*(k*.88-.66)-smoothstep(6.6,10.6,u)*8.4
   4: return a+rough+side*(1.9+.95*k)+smoothstep(6.,10.,u)*4.
   5: return a+rough*.36+side*(2.5+1.71*k)+smoothstep(8.,14.,u)*2.5
@@ -64,7 +68,7 @@ func ground(x,t):
    return a+rough+side*(1.53+k)-channel*(1.-bastion)*2.38
   9:
    var radius=1.62+3.73*pow(.5+.5*cos(.395*t),1.37)
-   radius=lerpf(radius,6.8,smoothstep(57.,64.,t))
+   radius=lerpf(radius,6.8,smoothstep(110.,118.,t))
    return a+rough*.64+.13*k*side-10.4*smoothstep(radius,radius+1.67,u)
  return a+rough+side*(.66+.4*k)+1.56*smoothstep(7.,11.,u)
 func depth(x,t):
@@ -77,7 +81,7 @@ func setup(world,id):
  w=world
  ch=id
  cfg=CLIMATES[id]
- w.rng.seed=12399+ch*329
+ w.rng.seed=12399+ch*329+1777*w.sector
  w.ambient.ambient_light_color=Color(cfg[7])
  w.ambient.ambient_light_energy=cfg[8]*(.77 if ch in [2,3,5,6,9] else 1.)
  w.ambient.fog_light_color=Color(cfg[9])
@@ -88,13 +92,18 @@ func setup(world,id):
  w.sun.light_color=Color(cfg[5])
  w.sun.light_energy=cfg[6]*(.72 if ch in [2,3,5,6,9] else 1.)
  w.sun.rotation_degrees=Vector3(-37.-float(ch%3)*8.,128.+ch*3.,0.)
+ w.apply_atmosphere()
  var sky=Sky.new()
  sky.process_mode=Sky.PROCESS_MODE_REALTIME
  sky.radiance_size=Sky.RADIANCE_SIZE_32
  var s=ShaderMaterial.new()
  s.shader=load("res://nature/horizon.gdshader")
- s.set_shader_parameter("horizon",Color(cfg[3]))
- s.set_shader_parameter("zenith",Color(cfg[4]))
+ var tone=Color(w.FOG_TINT[w.atmosphere])
+ var amount=.22 if ch in [4,7,8,10] else (.82 if w.atmosphere==7 else .39)
+ if ch==9: w.sun.light_energy*=.78
+ s.set_shader_parameter("horizon",Color(cfg[3]).lerp(tone,amount))
+ s.set_shader_parameter("zenith",Color(cfg[4]).lerp(tone,amount*.79))
+ s.set_shader_parameter("hour",w.atmosphere)
  s.set_shader_parameter("weather",w.noises)
  s.set_shader_parameter("zone",id)
  sky.sky_material=s
@@ -121,35 +130,37 @@ func surface(wall):
  m.set_shader_parameter("cliff",wall)
  return m
 func landscape(liquid):
- var st=w.start()
- var n=98
- var steps=365
- for j in steps:
-  var t=j*.29-10.
-  for i in n+1:
-   var x=(i-n*.5)*.29
-   var edge=smoothstep(.57,1.53,absf(x-path(t))+.16*sin(2.*t+x)+w.r(-.13,.14))
-   var y=ground(x,t)
-   if liquid:
-    var top=ridge(t)-.27 if ch==8 else 0.
-    edge=clampf(top-y,0.,1.)
-    y=top
-   st.set_color(Color(edge,1.,1.))
-   st.set_uv(Vector2(x,-t)*.4)
-   st.add_vertex(Vector3(x,y,-t))
-   if i and j:
-    var a=j*(n+1)+i
-    for v in [a-n-2,a-1,a,a-n-2,a,a-n-1]: st.add_index(v)
- st.generate_normals()
- st.generate_tangents()
  var m=floor_mat
  if liquid:
   m=ShaderMaterial.new()
   m.shader=load("res://nature/lagoon.gdshader")
   m.set_shader_parameter("noise_tex",w.noises)
   m.set_shader_parameter("zone",ch)
- var node=w.geom(st.commit(),m)
- node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ # Sept tronçons de 24 m. L'eau a un maillage indépendant à demi-résolution.
+ var n=48 if liquid else 96
+ var steps=40 if liquid else 80
+ for part in 7:
+  var st=w.start()
+  for j in steps+1:
+   var t=part*24.-10.+j*24./steps
+   var center=path(t)
+   var h=ridge(t)
+   for i in n+1:
+    var x=(i-n*.5)*28.8/n
+    var u=absf(x-center)
+    var edge=smoothstep(.57,1.53,u+.16*sin(2.*t+x)+.13*sin(23.*x+41.*t))
+    var y=shape(x,t,u,h)
+    if liquid:
+     var top=h-.27 if ch==8 else 0.
+     edge=clampf(top-y,0.,1.)
+     y=top
+    st.set_color(Color(edge,1.,1.))
+    st.set_uv(Vector2(x,-t)*.4)
+    st.add_vertex(Vector3(x,y,-t))
+    if i and j:
+     var a=j*(n+1)+i
+     for v in [a-n-2,a-1,a,a-n-2,a,a-n-1]: st.add_index(v)
+  w.land_piece(st,m)
 func shard(tip):
  var st=w.start()
  for j in 6:
@@ -188,7 +199,7 @@ func geology():
  var column=shard(false)
  var spike=shard(true)
  for side in [-1.,1.]:
-  for j in 47:
+  for j in 75:
    var t=j*2.25-9.+w.r(-.71,.71)
    var x=side*w.r(11.9,22.4)
    var base=ridge(t)
@@ -213,10 +224,13 @@ func geology():
     needles.append(w.xf(p,Vector3(3.4,w.r(7.,18.),3.8),yaw))
    else:
     trees.append(w.xf(w.at(side*w.r(8.7,12.4),t,-.36),Vector3.ONE*w.r(.74,1.49),yaw))
-  for j in 31:
+  for j in 53:
    var t=j*3.1-5.+w.r(-.5,.5)
    var x=path(t)+side*w.r(3.83,6.83)
-   if t>61. and t<83.: x=side*w.r(6.6,8.35)
+   if t>115.: x=side*w.r(7.5,9.1)
+   if absf(t-53.)<4. and w.profile%3==1: continue
+   if w.in_camp(t,side): continue
+   if w.profile in [3,5] and j%4==0: x+=side*1.26
    var yaw=w.r(0.,TAU)
    var p=w.at(x,t,-.16)
    var k=w.r(.63,1.37)
@@ -247,7 +261,7 @@ func geology():
      rocks.append(w.xf(p+UP*q*.84,Vector3(1.77-q*.23,.76,1.5),yaw+q*.17))
     w.block(p,1.44,4.)
    if ch in [4,7,8,10] and j%2==0:
-    var loc=w.at(path(t)+side*(6. if t>62. else w.r(2.42,3.33)),t,-.16)
+    var loc=w.at(path(t)+side*(6.76 if t>116. else w.r(2.58,3.47)),t,-.16)
     if ch==8: loc.y=ridge(t)-.44
     for q in 6:
      var size=w.r(.33,1.83)
@@ -255,11 +269,11 @@ func geology():
      tr.basis=Basis(Vector3.BACK,w.r(-.51,.51))*tr.basis
      shards.append(tr)
     w.glint(loc+UP,Vector2.ONE*3.2,cfg[11],.61)
- for i in 2910:
-  var t=w.r(-6.,88.)
+ for i in 4580:
+  var t=w.r(-6.,155.)
   var x=w.r(-8.,8.)
   var gap=absf(x-path(t))
-  if (t>63. and gap<5.6) or depth(x,t)>.19: continue
+  if (t>117. and gap<5.9) or depth(x,t)>.19: continue
   var p=w.at(x,t,-.025)
   var yaw=w.r(0.,TAU)
   var k=w.r(.53,1.76)
@@ -286,19 +300,22 @@ func geology():
  w.scatter(w.green(2),w.mats[3],flowers,12.,false)
 func landmarks():
  var codes={2:"E026",3:"E027",4:"E032",5:"E012",6:"E021",7:"E019",8:"E014",9:"E027",10:"E011"}
- for j in 6:
-  var t=6.+10.38*j+w.r(-1.4,1.4)
-  var side=-1. if j%2 else 1.
-  if ch==9: t=roundf(t/15.9)*15.9
-  var x=path(t)+side*(4.56 if ch==4 else 3.92)
+ for j in 7:
+  var t=5.+16.78*j+w.r(-1.8,1.8)
+  var side=-1. if (j+w.profile)%2 else 1.
+  if ch==9:
+   t=roundf(t/15.9)*15.9
+   if j in [1,3,5,6]: side=-1. if j%3==0 else 1.
+  if w.in_camp(t,side): continue
+  var x=path(t)+side*(4.56 if ch==4 else 4.12)
   var p=w.at(x,t,-.18)
   if ch in [2,7]: p.y=-.54
   if ch==8: p.y=ridge(t)-.4
   w.prop(codes[ch],p,1.02,-side*1.14)
   w.block(p,1.26,4.)
- for j in 16:
+ for j in 28:
   var t=2.2+3.89*j
-  var side=-1. if j%2 else 1.
+  var side=-1. if (j+w.profile)%2 else 1.
   var x=path(t)+side*w.r(1.73,2.52)
   var p=w.at(x,t,-.02)
   match ch:
@@ -316,24 +333,22 @@ func landmarks():
    4,10: w.prop("V029",p,1.27,t,"Breeze",13.)
    8: w.glint(p+UP*.44,Vector2.ONE*3.33,cfg[11],.74)
  if ch in [3,5,8,9,10]:
-  for t in [10.,34.,57.,76.]:
+  for t in [10.,34.,57.,76.,94.,112.]:
    for side in [-1.,1.]:
-    var x=path(t)+side*(2.18 if t<63. else 5.34)
+    var x=path(t)+side*(2.18 if t<115. else 5.34)
     if depth(x,t)>.95: continue
     var p=w.at(x,t,-.17)
     w.prop("E013",p,1.18,side*.4)
     w.block(p,.35)
     w.glint(p+UP*2.3,Vector2.ONE*2.63,cfg[11],.82)
- w.prop("E028",w.at(path(79.),79.,-.15),1.27)
- w.glint(w.at(path(79.),79.,1.6),Vector2.ONE*4.,cfg[11],.75)
 func wildlife():
- for j in 6:
-  var t=4.+j*10.54
-  var owl=ch in [3,4,6,9,10]
+ for j in 10:
+  var t=4.+j*12.23+w.r(-1.34,1.34)
+  var owl=ch in [3,4,6,9,10] or ((w.profile+j)%4==2 and ch!=8)
   var code="F045" if owl else ("I003" if ch in [2,7] else "I006")
   var p=w.at(path(t),t,(2.3 if owl else .89))
   var ob=w.prop(code,p,.51 if owl else 1.14,0.,"Fly" if owl else "Flight",15.)
-  animal.append([ob,p,owl])
+  animal.append([ob,p,owl,w.r(.77,1.37),w.r(.76,1.28)])
  if ch in [3,5,6,10]:
   for t in [5.,26.,45.]:
    w.prop("F043" if ch in [3,5] else "F044",w.at(path(t)-1.83,t),.73,-1.34,"Forage" if ch in [3,5] else "Investigate",14.)
@@ -372,7 +387,7 @@ func climate():
  mm.mesh.radial_segments=4
  mm.mesh.rings=1
  mm.transform_format=MultiMesh.TRANSFORM_3D
- mm.instance_count=490 if ch in [2,5,6] else 210
+ mm.instance_count=int((435 if ch in [2,5,6] else 172)*w.WEATHER_SCALE[w.atmosphere])
  for i in mm.instance_count:
   mm.set_instance_transform(i,w.xf(Vector3(w.r(-7.,7.),w.r(-3.,6.),w.r(-9.,4.)),size*w.r(.34,1.),0.))
  weather.multimesh=mm
@@ -381,14 +396,15 @@ func climate():
  var mat=ShaderMaterial.new()
  mat.shader=load("res://nature/drift.gdshader")
  mat.set_shader_parameter("tint",Color(tint))
- mat.set_shader_parameter("speed",drift)
+ mat.set_shader_parameter("speed",drift*w.WEATHER_SCALE[w.atmosphere])
  weather.material_override=mat
  w.add_child(weather)
 func living(p,_delta):
  weather.position=p.snapped(Vector3(4.,4.,4.))
  if lamp: lamp.position=p+UP*1.64+Vector3.FORWARD*.36
  for a in animal:
-  var yaw=w.clock*(.68 if a[2] else 1.5)+a[1].z
-  var k=2.32 if a[2] else .93
+  if absf(p.z-a[1].z)>18.: continue
+  var yaw=w.clock*(.68 if a[2] else 1.5)*a[3]+a[1].z
+  var k=(2.32 if a[2] else .93)*a[4]
   a[0].position=a[1]+Vector3(k*sin(yaw),.34*cos(2.3*yaw),k*cos(yaw))
   a[0].rotation=Vector3(.11*cos(yaw),yaw+PI*.5,.25*cos(1.31*yaw))

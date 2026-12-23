@@ -5,13 +5,15 @@ uniform sampler2D moss : source_color, repeat_enable, filter_linear_mipmap;
 uniform sampler2D detail : hint_normal, repeat_enable, filter_linear_mipmap;
 uniform sampler2D clouds : repeat_enable, filter_linear_mipmap;
 uniform int kind = 0;
+uniform vec3 foliage:source_color=vec3(1.);
+uniform float wind=1.;
 varying vec3 wp;
 varying float up;
 void vertex(){
  wp=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
  up = (MODEL_NORMAL_MATRIX*NORMAL).y;
  if (kind==3) {
-  VERTEX.x += (sin(TIME*1.65+wp.z+wp.x)*0.024+cos(TIME*2.7+wp.z*2.0)*.009)*UV.y;
+  VERTEX.x += (sin(TIME*1.65+wp.z+wp.x)*0.024+cos(TIME*2.7+wp.z*2.0)*.009)*UV.y*wind;
  }
 }
 void fragment(){
@@ -39,7 +41,7 @@ void fragment(){
   NORMAL_MAP=n;
   NORMAL_MAP_DEPTH=0.78;
  } else {
-  c*=mix(0.56,1.29,UV.y);
+  c*=mix(0.56,1.29,UV.y)*foliage;
   if (!FRONT_FACING){ NORMAL=-NORMAL; }
  }
  ALBEDO=c*mix(vec3(.48,.58,.68),vec3(1.38,1.30,1.04),shadow);

@@ -1,9 +1,26 @@
 extends Node3D
 ## La vallée est décrite en mètres. t avance vers le nord, soit -Z.
 var chapter:=1
+var sector:=1
+var decorating:=false
+var distant=[]
+var stops=[]
+var roamers=[]
+var lod_z:=INF
+var profile:=0
+var atmosphere:=0
+# Aube, brumes, vent, automne, orage calme, zénith, soir bleu, nuit.
+const SKY_TINT=["ffeac4","b2d8e6","d3edff","ffb578","9fadc9","fff4cf","ff9287","8486ed"]
+const FOG_TINT=["dec29e","9dcbce","95b3cb","dc9473","75879c","e9d8b1","a578a4","393e74"]
+const EXPOSURE=[1.,.72,.92,.88,.59,1.08,.76,.53]
+const FOG_SPAN=[1.,.69,.99,.92,.76,1.12,.88,.78]
+const SUN_ANGLE=[144.,68.,218.,152.,101.,207.,-119.,45.]
+const SUN_DOWN=[42.,37.,56.,29.,47.,67.,21.,46.]
+const WEATHER_SCALE=[1.,.84,1.46,.65,1.63,.37,.73,.92]
 var zone
 var rng:=RandomNumberGenerator.new()
 var blockers:Array[Vector4]=[]
+var local_blocks:Dictionary={}
 var mats:Array[ShaderMaterial]=[]
 var noises:ImageTexture
 var ambient:Environment
@@ -27,33 +44,79 @@ func r(a,b):
  return rng.randf_range(a,b)
 func path(t):
  if zone: return zone.path(t)
- return 1.65*sin(t*.169)-.45*sin(t*.38)
+ return trace(t,1.65*sin(t*.169)-.45*sin(t*.38))
+func trace(t,base):
+ # Le profil modifie la géométrie du sentier, pas seulement la décoration.
+ var p=base
+ var f=t*(1.+.027*chapter)
+ match profile:
+  1: p=-2.56*sin(f*.117)+.26*base
+  2: p=1.64*sin(.238*f)+1.02*sin(.087*f)
+  3: p=-.66*base+1.41*sin(f*.147)
+  4: p=2.72*sin(.126*f)*sin(.132*f)-1.04*sin(.172*f)
+  5: p=-2.22*sin(f*.126)-.64*sin(f*.32)
+  6: p=-1.52*sin(.216*f)*cos(.083*f)-.63*base
+  7: p=(1.+1.72*sin(f*.069))*sin(f*.178)
+ return p*(1.-smoothstep(111.,119.,t))
+func relief(t):
+ var f=clampf(t,-5.,118.)
+ match profile:
+  1: return 1.57*sin(f*.16)-1.08*sin(.09*f)
+  2: return .048*f+.71*sin(f*.235)
+  3: return 2.64*smoothstep(9.,29.,f)-4.21*smoothstep(58.,81.,f)+2.16*smoothstep(94.,109.,f)
+  4: return -.061*f+.63*sin(f*.186)
+  5: return 1.22*sin(.137*f)-.49*sin(.32*f)
+  6: return 3.*smoothstep(10.,26.,f)-3.4*smoothstep(34.,52.,f)+3.6*smoothstep(79.,100.,f)
+  7: return -.64*sin(f*.22)+.04*f
+ return 0.
 func brook(t):
- return -3.32+.77*cos(.31*t)+.64*sin(.122*t)
+ var x=-3.32+.77*cos(.31*t)+.64*sin(.122*t)
+ if sector>1: x=(1. if sector%2==0 else -1.)*(3.74+.84*cos(.21*t+sector))+.52*path(t)
+ return lerpf(x,8.35*signf(x),smoothstep(108.,119.,t))
 func ridge(t):
  if zone: return zone.ridge(t)
- return .62*smoothstep(3.,10.,t)+.48*smoothstep(16.,21.,t)+3.9*smoothstep(34.,50.,t)-4.5*smoothstep(51.,61.,t)+.55*smoothstep(72.,79.,t)
+ var h=.62*smoothstep(3.,10.,t)+.48*smoothstep(16.,21.,t)+3.9*smoothstep(34.,50.,t)-4.5*smoothstep(51.,61.,t)+.55*smoothstep(72.,79.,t)
+ return h+relief(t)+1.52*sin((t-82.)*.184)*smoothstep(79.,91.,t)*(1.-smoothstep(101.,118.,t))
 func depth(x,t):
  if zone: return zone.depth(x,t)
  return maxf(0.,ridge(t)-.265-floor_y(x,t))
 func ground(x,t):
  if zone: return zone.ground(x,t)
- var u=absf(x-brook(t))
- var side=absf(x-path(t))
+ return grove_height(x,t,path(t),ridge(t),brook(t))
+func grove_height(x,t,mid,h,stream):
+ var u=absf(x-stream)
+ var side=absf(x-mid)
  var rough=sin(.91*x+.6*t)*.045+sin(.97*t-.23*x)*.06+sin(2.46*x+2.35*t)*.017
  var bank=smoothstep(.57,1.58,u)
  var slope=smoothstep(1.6,6.0,side)*(.52+.3*sin(t*.58+x))+smoothstep(6.5,12.,absf(x))*(3.+1.2*sin(t*.39+x))
- if t>28 and t<36: slope*=smoothstep(.0,4.,absf(t-32.))
- return ridge(t)+lerpf(-.5,rough+slope,bank)
+ if sector==1 and t>28 and t<36: slope*=smoothstep(.0,4.,absf(t-32.))
+ var arena=smoothstep(110.,119.,t)*(1.-smoothstep(5.8,7.6,side))
+ return h+lerpf(-.5,rough*(1.-arena*.83)+slope*(1.-arena),bank)
 func floor_y(x,t):
- if chapter==1 and absf(t-32.)<.89 and x>-5.92 and x<-.55: return maxf(ground(x,t),ridge(t)+.15)
+ if chapter==1 and sector==1 and absf(t-32.)<.89 and x>-5.92 and x<-.55: return maxf(ground(x,t),ridge(t)+.15)
  return ground(x,t)
 func at(x,t,dy=0.):
  return Vector3(x,floor_y(x,t)+dy,-t)
+func free_site(x,t,rad):
+ if t>=118.-rad and absf(x)<5.56+rad: return false
+ if chapter==1 and sector==1 and absf(t-32.)<rad+1.14 and x<0.: return false
+ if absf(x-path(t))>2.+2.*rad: return true
+ for n in 9:
+  var dt=(rad+.24)*(n*.25-1.)
+  if absf(x-path(t+dt))<1.09+sqrt(maxf(0.,(rad+.24)*(rad+.24)-dt*dt)): return false
+ return true
 func block(p,rad,h=3.0):
- blockers.append(Vector4(p.x,p.z,rad,p.y+h))
+ if decorating and not free_site(p.x,-p.z,rad): return
+ var item=Vector4(p.x,p.z,rad,p.y+h)
+ blockers.append(item)
+ # Le rayon de recherche couvre aussi la caméra du planeur et ses marges.
+ for band in range(floori((p.z-rad-6.)/7.),floori((p.z+rad+6.)/7.)+1):
+  if not local_blocks.has(band): local_blocks[band]=[]
+  local_blocks[band].append(item)
+func nearby(z):
+ return local_blocks.get(floori(z/7.),[])
 func resolve(p:Vector3,rad:float)->Vector3:
- for b in blockers:
+ for b in nearby(p.z):
   if absf(p.z-b.y)>b.z+rad or p.y>b.w: continue
   var v=Vector2(p.x-b.x,p.z-b.y)
   if v.length_squared()<pow(rad+b.z,2):
@@ -61,7 +124,7 @@ func resolve(p:Vector3,rad:float)->Vector3:
    p.x=b.x+v.x
    p.z=b.y+v.y
  p.x=clampf(p.x,-8.6,8.6)
- p.z=clampf(p.z,-83.,4.)
+ p.z=clampf(p.z,-149.,4.)
  return p
 func geom(mesh,mat,p=Vector3.ZERO,parent=self):
  var m=MeshInstance3D.new()
@@ -86,10 +149,16 @@ func prop(code,p,k=1.,yaw=0.,clip="",dist=33.):
  for m in obj.find_children("*","MeshInstance3D",true,false):
   m.visibility_range_end=dist
   m.visibility_range_end_margin=1.
+  if decorating:
+   m.lod_bias=.72
+   if dist<17.: m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
  var a=obj.find_children("*","AnimationPlayer",true,false)
  if a.size():
   obj.set_meta("anim",a[0])
   if clip!="": play(obj,clip)
+  if decorating:
+   distant.append([a[0],p.z,dist+1.5])
+   a[0].active=absf(p.z)<dist+1.5
  return obj
 func play(obj,clip,loop=true,rate=1.):
  var a=obj.get_meta("anim")
@@ -98,7 +167,13 @@ func play(obj,clip,loop=true,rate=1.):
   a.get_animation(clip).loop_mode=Animation.LOOP_LINEAR if loop else Animation.LOOP_NONE
   a.play(clip,.115,rate)
 func setup():
- rng.seed=289501
+ decorating=true
+ profile=(sector-1+3*(chapter-1))%8
+ atmosphere=(sector-1+chapter*2-2)%8
+ stops=[13.+profile*1.14,42.-profile*.88,76.+profile*.71,101.-profile*.65]
+ if chapter==1 and sector==1: stops=[91.,109.]
+ if chapter==9: stops=[16.,47.72,79.53,95.43]
+ rng.seed=289501+(sector-1)*8324
  var f=FastNoiseLite.new()
  f.frequency=.047
  f.fractal_octaves=4
@@ -115,6 +190,9 @@ func setup():
   m.set_shader_parameter("detail",load(BASED+name_tex+"_nor.jpg"))
   m.set_shader_parameter("clouds",noises)
   m.set_shader_parameter("kind",i)
+  var leaf_tints=["ffffff","9fdcc9","b1dcff","ffa33e","96b6a7","ece767","fd907c","86a9ff"]
+  m.set_shader_parameter("foliage",Color(leaf_tints[atmosphere]))
+  m.set_shader_parameter("wind",WEATHER_SCALE[atmosphere])
   mats.append(m)
  ambient=Environment.new()
  ambient.background_mode=Environment.BG_COLOR
@@ -149,38 +227,73 @@ func setup():
  if chapter>1:
   zone=preload("res://biomes.gd").new()
   zone.setup(self,chapter)
-  return
- terrain()
- flora()
- ruins()
- ambience()
+ else:
+  apply_atmosphere()
+  terrain()
+  flora()
+  ruins()
+  ambience()
+ camps()
+ creatures()
+ if sector==8:
+  prop("E028",at(0.,145.,-.15),1.27)
+  glint(at(0.,145.,1.61),Vector2.ONE*4.,Color("ffd678") if not zone else Color(zone.cfg[11]),.76)
+ decorating=false
+func apply_atmosphere():
+ if atmosphere==0: return
+ var shade=Color(FOG_TINT[atmosphere])
+ var cold=chapter in [4,7,8,10]
+ var amount=.22 if cold else (.68 if atmosphere==7 else .47)
+ ambient.fog_light_color=ambient.fog_light_color.lerp(shade,amount)
+ ambient.ambient_light_color=ambient.ambient_light_color.lerp(shade,amount*.58)
+ ambient.background_color=ambient.background_color.lerp(shade,amount)
+ ambient.fog_depth_end*=FOG_SPAN[atmosphere]
+ sun.light_color=sun.light_color.lerp(Color(SKY_TINT[atmosphere]),amount)
+ sun.light_energy*=lerpf(1.,EXPOSURE[atmosphere],.58 if cold else .91)
+ sun.rotation_degrees=Vector3(-SUN_DOWN[atmosphere],SUN_ANGLE[atmosphere],0.)
+ if atmosphere in [4,7]:
+  ambient.ambient_light_energy*=1.13
+  ambient.fog_sun_scatter*=.32
 
 func terrain():
  var river=ShaderMaterial.new()
  river.shader=load(BASED+"water.gdshader")
  river.set_shader_parameter("ripples",noises)
  for wet in [false,true]:
-  var st=SurfaceTool.new()
-  st.begin(Mesh.PRIMITIVE_TRIANGLES)
-  var w=8 if wet else 116
-  for j in 441:
-   var t=j*.25-14.
-   for i in w+1:
-    var x=brook(t)+(i-4.)*.29 if wet else i*.25-14.5
-    var u=absf(x-path(t))
-    var edge=minf(u,absf(t-32.)+maxf(0.,absf(x+3.)-3.))
-    var side=smoothstep(.46,1.31,edge+sin(3.*t+x)*.1+r(-.16,.16))
-    if t>64: side*=smoothstep(2.,5.,absf(x))*0.74+.24
-    st.set_uv(Vector2(i/8.,t*.6) if wet else Vector2(x,-t)*.48)
-    st.set_color(Color(side,1.,1.))
-    st.add_vertex(Vector3(x,ridge(t)-.265 if wet else ground(x,t),-t))
-    if i and j:
-     var a=j*(w+1)+i
-     for k in [a-w-2,a-1,a,a-w-2,a,a-w-1]: st.add_index(k)
-  st.generate_normals()
-  st.generate_tangents()
-  var m=geom(st.commit(),river if wet else mats[0])
-  m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+  for part in 7:
+   var st=start()
+   var width=8 if wet else 116
+   for j in 97:
+    var t=(part*96+j)*.25-10.
+    var mid=path(t)
+    var h=ridge(t)
+    var stream=brook(t)
+    for i in width+1:
+     var x=stream+(i-4.)*.29 if wet else i*.25-14.5
+     var u=absf(x-mid)
+     var edge=minf(u,absf(t-32.)+maxf(0.,absf(x+3.)-3.)) if sector==1 else u
+     var side=smoothstep(.46,1.31,edge+sin(3.*t+x)*.1+.14*sin(x*18.+t*57.))
+     if t>114: side*=lerpf(1.,smoothstep(2.,5.,absf(x))*.74+.24,smoothstep(114.,120.,t))
+     st.set_uv(Vector2(i/8.,t*.6) if wet else Vector2(x,-t)*.48)
+     st.set_color(Color(side,1.,1.))
+     st.add_vertex(Vector3(x,h-.265 if wet else grove_height(x,t,mid,h,stream),-t))
+     if i and j:
+      var a=j*(width+1)+i
+      for k in [a-width-2,a-1,a,a-width-2,a,a-width-1]: st.add_index(k)
+   land_piece(st,river if wet else mats[0])
+ if sector==1:
+  # Conserve le tirage d'origine du groupe d'arbres de l'entrée.
+  var initial=RandomNumberGenerator.new()
+  initial.seed=289501
+  for i in 55566: initial.randf()
+  rng.state=initial.state
+func land_piece(st,material):
+ st.generate_normals()
+ st.generate_tangents()
+ var m=geom(st.commit(),material)
+ m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ m.visibility_range_end=ambient.fog_depth_end+16.
+ m.visibility_range_end_margin=3.
 func glint(p,sz,tint,power,ray=false,parent=self):
  var q=QuadMesh.new()
  q.size=sz
@@ -325,31 +438,37 @@ func green(kind):
  return st.commit()
 func flora():
  var blooms=[]
- for j in 100:
+ for j in 170:
   for s in [-1.,1.]:
    var t=j-10.+r(-.45,.45)
    var x=s*r(7.7,13.3)
    if j%3==0 and absf(t-32.)>1.8: x=r(3.2,6.6) if s>0 else r(-7.3,-5.7)
    var k=r(.59,1.57)
    var p=at(x,t,-.16)
-   if t>64 and t<82 and absf(x)<5.3: continue
+   if not free_site(x,t,k*.76): continue
+   if absf(x-path(t))<7.2 and in_camp(t,signf(x-path(t))): continue
+   if sector>1 and j%5==1 and absf(x)<8.6:
+    prop("V005",p,k*.82,r(0.,TAU),"Breeze",23.)
+    block(p,k*.42,5.)
+    continue
    trunks.append(xf(p,Vector3.ONE*k,r(0.,TAU)))
    block(p,k*.76,12.)
    for b in 3:
     crowns.append(xf(p+Vector3(r(-2.,2.),r(4.5,7.3)*k,r(-2.,2.)),Vector3(r(1.35,2.9),r(.7,1.92),r(1.7,2.6)),r(0.,6.)))
  for pair in [[2.78,1.6,1.28],[-4.7,2.,1.38],[3.56,6.4,1.33],[-5.8,9.,1.09],[-2.2,8.5,.74],[-3.4,15.,.74],[4.4,25.,1.35],[-1.9,39.,.86],[2.65,60.,.87]]:
+  if not free_site(pair[0],pair[1],.74*pair[2]): continue
   var p=at(pair[0],pair[1])
   trunks.append(xf(p,Vector3.ONE*pair[2],r(0.,TAU)))
   block(p,.74*pair[2],12.)
   for b in 7: crowns.append(xf(p+Vector3(r(-2.,2.),r(4.,6.),r(-1.5,1.5)),Vector3(1.6,1.,1.45),r(0.,TAU)))
- for i in 4900:
-  var t=r(-6.,90.)
+ for i in 7370:
+  var t=r(-6.,155.)
   var x=r(-9.,9.)
   var gap=absf(path(t)-x)
   var u=absf(x-brook(t))
-  if u<.95 or (absf(t-32.)<1.1 and x<0.): continue
+  if u<.95 or (sector==1 and absf(t-32.)<1.1 and x<0.): continue
   var p=at(x,t,-.032)
-  if gap<.84 or (t>64. and absf(x)<3.6):
+  if gap<1.03 or (t>117. and absf(x)<5.86):
    if i%2: rocks.append(xf(p,Vector3(r(.03,.145),r(.03,.065),r(.04,.13)),r(0.,TAU)))
    continue
   var k=r(.42,1.46)
@@ -358,11 +477,12 @@ func flora():
   if i%12==0 or (t<6. and i%3==0): blooms.append(xf(p,Vector3.ONE*k,r(0.,TAU)))
   if i%7==0 or u<1.36:
    var rad=clampf(gap*.22,.15,1.15)*r(.23,1.33)
-   if gap<1.5 or absf(x)<6.: rad=minf(rad,.59)
+   if gap<1.5 or absf(x)<6.: rad=minf(rad,maxf(.08,minf(.59,gap-.99)))
+   if rad>.26 and in_camp(t,signf(x-path(t))): rad=.19
    rocks.append(xf(p,Vector3(rad,rad*r(.55,1.1),rad*r(.8,1.5)),r(0.,TAU)))
    if rad>.47: block(p,rad*.66,rad*.79)
- for i in 80:
-  var t=r(-2.,84.)
+ for i in 126:
+  var t=r(-2.,144.)
   var x=brook(t)+r(-1.,1.)
   rocks.append(xf(at(x,t),Vector3(r(.1,.45),r(.17,.48),r(.15,.46)),r(0.,TAU)))
  scatter(tree(),mats[2],trunks,33.)
@@ -372,7 +492,7 @@ func flora():
  scatter(green(2),mats[3],blooms,12.,false)
  scatter(green(3),mats[3],fronds,13.,false)
 func ruins():
- for t in [10.,46.,76.]:
+ for t in ([10.,46.,76.,105.] if sector==1 else [16.+profile,81.+profile*1.73]):
   var x=path(t)
   var k=1.48 if t<70 else 1.82
   var p=at(x,t,-.18)
@@ -381,44 +501,44 @@ func ruins():
    block(p+Vector3.RIGHT*s*1.42*k,.43*k,3.8)
    prop("A007",p+Vector3.RIGHT*s*1.24*k+UP*1.6+Vector3.BACK*.55,.69)
    glint(p+Vector3.RIGHT*s*1.24*k+UP*1.86+Vector3.BACK*.69,Vector2.ONE*1.25,"ffc55c",.62)
-   prop("E013",at(x+s*2.35,t-2.31,-.23),r(.7,1.12),s*.32)
-   block(at(x+s*2.35,t-2.31),.37)
- for a in [[4.8,13.],[-5.7,23.],[5.3,36.],[4.6,61.],[-6.3,72.],[4.7,75.]]:
-  prop("E012",at(a[0],a[1],-.28),1.3,-1.23)
-  block(at(a[0],a[1]),1.)
- for t in [17.,23.,28.]:
-  prop("E020",at(5.4,t,-.32),1.36,-1.17)
-  block(at(5.4,t),2.17)
- for t in [5.,18.,39.,43.,65.,69.,72.,80.]:
-  prop("E014",at(6.6,t,-.41),1.52,PI/2.)
- prop("E028",at(path(79.),79.,-.15),1.27)
- block(at(path(79.),79.),.98)
- prop("E019",at(-5.96,34.,-.16),1.1,1.1)
- block(at(-5.96,34.),1.3)
- var boards=BoxMesh.new()
- boards.size=Vector3(.34,.18,1.78)
- var wood=flat("75462a")
- wood.albedo_texture=load(BASED+"bark_brown_02.jpg")
- for i in 15:
-  var ob=geom(boards,wood,Vector3(-5.8+i*.36,ridge(32.)+.065,-32.))
-  ob.rotation.x=r(-.03,.03)
- for i in 22:
-  var t=r(0.,76.)
-  var x=path(t)+(1. if i%2 else -1.)*r(1.05,1.95)
+   var post=at(path(t-2.31)+s*2.35,t-2.31,-.23)
+   prop("E013",post,r(.7,1.12),s*.32)
+   block(post,.37)
+ if sector==1:
+  for a in [[4.8,13.],[-5.7,23.],[5.3,36.],[4.6,61.],[-6.3,72.],[4.7,75.]]:
+   prop("E012",at(a[0],a[1],-.28),1.3,-1.23)
+   block(at(a[0],a[1]),1.)
+  for t in [17.,23.,28.]:
+   prop("E020",at(5.4,t,-.32),1.36,-1.17)
+   block(at(5.4,t),2.17)
+  for t in [5.,18.,39.,43.,65.,69.,72.,80.]:
+   prop("E014",at(6.6,t,-.41),1.52,PI/2.)
+  prop("E019",at(-5.96,34.,-.16),1.1,1.1)
+  block(at(-5.96,34.),1.3)
+  var boards=BoxMesh.new()
+  boards.size=Vector3(.34,.18,1.78)
+  var wood=flat("75462a")
+  wood.albedo_texture=load(BASED+"bark_brown_02.jpg")
+  for i in 15:
+   var ob=geom(boards,wood,Vector3(-5.8+i*.36,ridge(32.)+.065,-32.))
+   ob.rotation.x=r(-.03,.03)
+ for i in 34:
+  var t=r(0.,116.)
+  var x=path(t)+(1. if i%2 else -1.)*r(1.41,2.13)
   prop(["V009","V022","V028"][i%3],at(x,t,-.05),r(.7,1.25),r(0.,TAU),"Breeze",10.)
  prop("V022",at(-1.07,-.32),.68,.7,"Breeze",9.)
  prop("V009",at(1.28,-.38),1.15,.42,"Breeze",12.)
  prop("F044",at(1.82,4.),.48,-1.26,"Investigate",13.)
- for j in 6:
+ for j in 11:
   var home=at(path(2.+j*11.),2.+j*11.,.92)
   wings.append([prop("I006" if j%2==0 else "I003",home,1.04,0.,"Flight",9.),home])
 func ambience():
- for t in [4.,11.,22.,33.,42.,53.,63.,74.,81.]:
-  for j in 5:
+ for t in [4.,11.,22.,33.,42.,53.,63.,74.,81.,95.,103.,116.,126.,138.,146.]:
+  for j in (2 if t>115. else 5):
    var p=Vector3(path(t)+r(-1.,4.),ridge(t)+4.,-t+r(-1.3,1.2))
-   var ray=glint(p,Vector2(r(.47,2.4),13.),"ffdf9a",r(.065,.19),true)
+   var ray=glint(p,Vector2(r(.47,2.4),13.),"ffdf9a" if atmosphere==0 else SKY_TINT[atmosphere],r(.065,.19),true)
    ray.rotation.z=-.61
-  glint(at(path(t)+2.5,t,6.1),Vector2.ONE*13.,"ffd490",.55)
+  glint(at(path(t)+2.5,t,6.1),Vector2.ONE*13.,"ffd490" if atmosphere==0 else SKY_TINT[atmosphere],.21 if t>115. else .55)
  var m=SphereMesh.new()
  m.radius=.012
  m.height=.024
@@ -437,6 +557,20 @@ func ambience():
  add_child(motes)
 func living(p,dt):
  clock+=dt
+ if absf(lod_z-p.z)>1.65:
+  lod_z=p.z
+  for entry in distant:
+   entry[0].active=absf(p.z-entry[1])<entry[2]
+ for animal in roamers:
+  if absf(p.z+animal[1])>18.: continue
+  var phase=clock*animal[4]+animal[1]
+  var t=animal[1]+1.54*sin(phase)
+  var x=path(t)+animal[2]*(animal[3]+.36*cos(phase))
+  var obj=animal[0]
+  obj.position=at(x,t)
+  if animal[5]: obj.position.y=-.16
+  obj.rotation.y=atan2(-animal[2]*.36*sin(phase),-1.54*cos(phase))
+
  if zone:
   zone.living(p,dt)
   return
@@ -448,3 +582,95 @@ func living(p,dt):
   a.position=b+Vector3(1.16*sin(t),.27*sin(2.4*t),.68*cos(t))
   a.rotation.y=t+PI*.5
   a.rotation.z=.21*cos(1.46*t)
+# Les haltes ont chacune une composition, des silhouettes et une fonction.
+# Les coordonnées s'expriment en mètres le long du passage.
+const LAYOUTS=[
+ [["E020",0.,4.7,1.],["E021",5.,4.3,.96],["E024",2.4,2.77,.84]],
+ [["E027",0.,4.43,1.08],["E024",-3.,2.83,1.],["E024",3.,2.83,1.]],
+ [["E012",-2.8,4.32,.93],["E033",.3,3.8,1.12],["E013",3.1,2.9,1.35]],
+ [["E034",0.,4.92,1.04],["E025",3.5,3.25,.84],["E022",6.4,4.73,.91]],
+ [["E014",0.,4.67,1.31],["E013",-3.63,3.12,1.42],["E013",3.62,3.18,1.39]],
+ [["E022",0.,4.53,1.],["E024",-2.5,2.74,.81],["E021",-5.1,4.63,.88]],
+ [["E011",0.,4.48,1.11],["E033",3.32,3.16,1.02],["E033",-3.32,3.16,1.02]],
+ [["E027",-3.21,4.3,.95],["E027",3.21,4.3,.95],["E025",0.,3.34,1.27]]
+]
+func in_camp(t,side):
+ for j in stops.size():
+  if absf(t-stops[j])<6.4 and side==camp_side(j): return true
+ return false
+func camp_side(j):
+ return 1. if (j+profile)%2==0 else -1.
+func camps():
+ for j in stops.size():
+  var t=stops[j]
+  var side=camp_side(j)
+  var group=(profile+j*3+chapter-1)%8
+  if chapter in [2,7] and j%2==0: group=1
+  if chapter in [4,8] and j%2: group=4
+  for item in LAYOUTS[group]:
+   var z=t+item[1]
+   var offset=item[2]
+   if chapter==9 and absf(item[1])>2.8: continue
+   if chapter==8: offset+=1.83
+   var x=path(t)+side*offset
+   var gap=side*(x-path(z))
+   if gap<offset-.82: x=path(z)+side*(offset-.48)
+   var k=item[3]
+   var base=at(x,z,-.19)
+   if chapter in [2,7]: base.y=-.09
+   if chapter==9: base.y=ridge(z)-.17
+   if chapter==8 and depth(x,z)>.25: continue
+   var yaw=side*(-1.45+r(-.18,.18))
+   prop(item[0],base,k,yaw,"",29.)
+   var radius=.43 if item[0] in ["E013","E024","E025"] else 1.22*k
+   block(base,radius,3.16*k)
+  var x=path(t)+side*2.15
+  var foot=at(x,t,-.06)
+  if chapter in [2,7]: foot.y=.02
+  if chapter==8: foot.y=ridge(t)
+  if depth(x,t)<.1 or chapter in [2,7]:
+   prop("A007",foot,.89,side,"",21.)
+   glint(foot+UP*.5,Vector2.ONE*1.75,"ffb457",.86)
+  if chapter in [1,2,3,7,10] and j%2==0:
+   var p=at(path(t)-side*4.54,t,-.21)
+   prop("V005",p,.86,t,"Wind_Gust" if atmosphere in [2,4] else "Breeze",22.)
+   block(p,.63,6.)
+ # Les deux lignes de repères bordent l'arène sans réduire sa surface libre.
+ for side in [-1.,1.]:
+  for j in 3:
+   var t=120.+j*11.
+   var p=at(side*6.43,t,-.23)
+   var k=r(.85,1.23)
+   prop("E013" if j!=1 else "E033",p,k,side*-PI*.5,"",32.)
+   block(p,.48,3.*k)
+   glint(p+UP*(2.14*k),Vector2.ONE*2.53,Color("ffe881") if not zone else Color(zone.cfg[11]),.72)
+ # Le fond du vallon masque la limite technique, même à proximité de la sortie.
+ var far_mat=mats[1] if not zone else zone.cliff
+ var cliffs=[]
+ for j in 11:
+  var x=float(j-5)*2.76
+  var h=(2.91+absf(x)*.39)*r(.74,1.37)
+  var p=Vector3(x,ridge(118.)-.67,-155.+r(-.88,.81))
+  cliffs.append(xf(p,Vector3(r(2.4,4.2),h,r(2.21,3.54)),r(0.,TAU)))
+  if j%2==0 and chapter in [1,2,3,6,7,9,10]:
+   var treecode="V004" if chapter in [3,6,9] else ("V006" if chapter in [2,7] else "V005")
+   prop(treecode,p+UP*(h*.59),.78,j*1.78,"",28.)
+ batch(stone(),far_mat,cliffs,35.)
+ if sector==8:
+  prop("E011",at(0.,151.,-.31),1.87,0.,"",36.)
+  for side in [-1.,1.]:
+   glint(at(2.57*side,149.,2.15),Vector2.ONE*3.47,Color("ffcc75") if not zone else Color(zone.cfg[11]),.72)
+func creatures():
+ for j in 5:
+  var t=9.+j*24.+r(-1.,1.)
+  var side=-1. if (j+profile)%2 else 1.
+  var swimming=chapter in [2,7]
+  var code="F035" if swimming else ["F044","F043","F034"][(j+chapter+sector)%3]
+  var radius=3.68 if swimming else 2.21
+  if in_camp(t,side): side*=-1.
+  if chapter in [8,9]: continue
+  var point=at(path(t)+side*radius,t)
+  if swimming: point.y=-.16
+  var agent=prop(code,point,.51 if not swimming else .69,0.,"Swim" if swimming else "Walk",16.)
+  agent.get_meta("anim").speed_scale=r(.69,1.17)
+  roamers.append([agent,t,side,radius,r(.39,.75),swimming])

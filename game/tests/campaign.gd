@@ -2,7 +2,16 @@ extends SceneTree
 # Partie continue, depuis l'accueil jusqu'à l'épilogue.
 # godot --headless --path game --fixed-fps 60 --script res://tests/campaign.gd -- --test
 # Les seules entrées de jeu sont les boutons et le joystick du HUD.
-const CHAPTER_LIMIT=8100
+const CHAPTER_LIMIT=5200
+var sectors=0
+var sec_id=0
+var distance=0.
+var talks=0
+var fights=0
+var human_choices=0
+var taken={}
+var journey=0.
+var step_time=0.06
 const MAX_RETRIES=2
 var g
 var closing=false
@@ -28,7 +37,21 @@ func _initialize():
  root.add_child(g)
  g.testing=true
 
-func _physics_process(_dt):
+func _process(_dt):
+ if not is_instance_valid(g.hero) or closing: return false
+ g.set_physics_process(false)
+ for frame in 112:
+  if closing: break
+  var previous=g.player
+  var was_travel=g.mode=="transition"
+  simulate()
+  if not closing:
+   g.step(step_time)
+   if not was_travel: distance+=g.player.distance_to(previous)
+   journey+=step_time
+   if was_travel and g.mode=="game": break
+ return false
+func simulate():
  if closing: return false
  tick+=1
  if tick-last_transition>CHAPTER_LIMIT:
@@ -56,6 +79,24 @@ func _physics_process(_dt):
   retries=0
   last_progress=""
   print("START ",entered," ",g.title," pos ",g.player)
+ if g.mode=="transition": return false
+ if sec_id!=(g.chapter-1)*8+g.sector:
+  sec_id=(g.chapter-1)*8+g.sector
+  sectors+=1
+  if sectors!=sec_id: fail("Secteur sauté")
+  print("SECTOR ",sec_id," ",g.sector_name," ",g.kinds)
+  last_transition=tick
+  chapter_start=tick
+  jump_start=-1
+  if g.points>0:
+   g.action("bag")
+   g.action("skills")
+   for upgrade in [0,2,1]:
+    if g.skills[upgrade]<5:
+     g.action("upgrade"+str(upgrade))
+     break
+   g.action("bag")
+   g.action("resume")
  if g.mode=="dead":
   if retries>=MAX_RETRIES:
    fail("Deux reprises déjà utilisées")
@@ -69,7 +110,11 @@ func _physics_process(_dt):
   return false
  if g.mode=="dialogue":
   g.hud.stick=Vector2.ZERO
-  g.action("continue")
+  if g.line==0: talks+=1
+  if not g.choices().is_empty():
+   human_choices+=1
+   g.action("choose_a" if g.chapter%2==1 else "choose_b")
+  else: g.action("continue")
   return false
  if g.mode!="game": return false
  if tick-chapter_start>CHAPTER_LIMIT:
@@ -90,10 +135,10 @@ func walk():
    last_progress=progress
    if task!="": seen[task]=int(seen.get(task,0))+1
   print(tick," ",progress," pos ",g.player," goal ",p," hp ",g.hp," boss ",g.enemies.back().hp)
- if g.chapter==1 and g.stage==1 and absf(t-32.)<.95:
+ if g.bridge() and g.stage==1 and absf(t-32.)<.95:
   if g.count==1 and g.player.x< -3.4: bridge_out=true
   if g.count==2 and g.player.x> -1.65: bridge_back=true
- if g.chapter==5 and g.stage==1 and g.count==1 and t<16.: desert_return=true
+ if g.chapter==5 and g.sector==1 and g.stage==1 and g.count==1 and t<27.: desert_return=true
 
  # Freiner avant l'objectif et conserver de l'endurance pour l'esquive.
  if g.sprint and (d<4.2 or g.stamina<34.):
@@ -102,8 +147,8 @@ func walk():
   g.action("sprint")
  g.hud.stick=Vector2.ZERO
  if g.stage>0 and defend(): return
- if task=="guard" and g.enemies[1].hp>0 and d<4.:
-  steer(g.enemies[1].obj.position)
+ if task=="guard" and g.guard() and d<5.:
+  steer(g.guard().obj.position)
   return
 
  if g.stage!=2 and d<interaction_range(task):
@@ -113,7 +158,7 @@ func walk():
      if g.stamina>=10.:
       g.action("jump")
       if not g.ground: jump_start=tick
-    elif jump_start>=0 and tick-jump_start>=10:
+    elif not g.ground and tick-jump_start>=2:
      if task=="fly" and not g.glide:
       g.action("jump")
       if g.glide:
@@ -123,7 +168,7 @@ func walk():
    "hit2","hit3":
     if g.hits>=int(task.right(1)): g.action("interact")
     elif g.attack_time<=0. and g.lock<=0.: g.action("attack")
-   "take","dive","guard","":
+   "take","dive","guard","escort","key","letter","":
     g.action("interact")
    _: fail("Épreuve inconnue "+str(task))
   return
@@ -136,7 +181,7 @@ func interaction_range(task):
 
 func route(goal,t):
  # Au premier chapitre l'aller et le retour passent par le tablier du pont.
- if g.chapter==1 and g.stage==1:
+ if g.bridge() and g.stage==1:
   if g.count==1 and t<31.65:
    var ahead=minf(32.,t+1.9)
    return g.world.at(g.world.path(ahead),ahead)
@@ -158,7 +203,7 @@ func defend():
  for e in g.enemies:
   if e.hp<=0 or (e.boss and g.stage!=2): continue
   var d=g.horizontal(g.player,e.obj.position)
-  var range_limit=(1.8 if g.chapter==1 else 2.4) if e.boss else 1.2
+  var range_limit=(g.boss_range()-.23) if e.boss else 1.29
   if d<range_limit+.55 and e.wind>0. and e.wind<=.255 and g.ground and g.stamina>=8.:
    g.action("jump")
   if d>range_limit: continue
@@ -191,11 +236,15 @@ func chapter_won():
  if glides<1:
   fail("La voile n'a jamais été déployée")
   return
+ if talks!=80 or sectors!=80 or human_choices!=20 or g.phase!=3:
+  fail("Campagne incomplète")
+  return
+ print("BILAN ",sectors," secteurs ",talks," dialogues ",human_choices," décisions ",g.saved_kills," ennemis vaincus ",distance," m, ",journey," s, talents ",g.skills)
  print("CAMPAIGN OK 10/10 frames ",tick," retries ",deaths," glides ",glides," tasks ",seen)
  finish(0)
 
 func fail(reason):
- printerr("CAMPAIGN FAIL ",reason," tick ",tick," mode ",g.mode," chapter ",g.chapter,
+ printerr("CAMPAIGN FAIL ",reason," tick ",tick," mode ",g.mode," chapter ",g.chapter," sector ",g.sector,
   " stage ",g.stage," count ",g.count," pos ",g.player," hp ",g.hp," stamina ",g.stamina)
  if not g.enemies.is_empty():
   for e in g.enemies:

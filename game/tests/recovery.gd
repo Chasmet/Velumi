@@ -75,10 +75,11 @@ func run():
  for number in [1,2,3]: save_fixture(number)
  for number in [3,2,1]: restore_fixture(number)
  if failures==0: print("SAVE RELOAD OK 3/3 & CRAFT OK")
+ g.enter_region(1,false,true,8)
  g.hp=1
  g.stage=2
  g.count=3
- g.player=g.world.at(.01,68.7)
+ g.player=g.world.at(.01,132.05)
  g.invul=0.
  for j in 220:
   g.step(1./60.)
@@ -87,6 +88,46 @@ func run():
  g.action("retry")
  check(g.mode=="game" and g.hp==100 and g.player==g.checkpoint,"Retour au refuge")
  if failures==0: print("DEFEAT RETRY OK")
+ g.enter_region(3,false,true,3)
+ g.points=2
+ g.action("bag")
+ g.action("skills")
+ g.action("upgrade1")
+ g.action("bag")
+ g.action("resume")
+ g.player=g.sage.position
+ g.action("interact")
+ for i in 2: g.action("continue")
+ g.action("choose_b")
+ g.player=g.chests[0].p
+ g.action("interact")
+ g.action("pause")
+ g.action("home")
+ g.action("slot1")
+ check(g.chapter==3 and g.sector==3 and g.blessing==2,"Choix")
+ check(g.points==1 and g.skills[1]==1,"Talents")
+ check(g.loot==1 and not g.chests[0].node.visible,"Coffre")
+ if not failures: print("SKILLS CHOICE LOOT RELOAD OK")
+ for i in [1,2,3]:
+  var cfg=ConfigFile.new()
+  var stage=[1,2,4][i-1]
+  var fields={"chapter":[5,8,10][i-1],"format":1,"stage":stage,"seeds":2 if i==1 else 3,"xp":392*i,"hp":72,"resources":7,"sound":true,"checkpoint":Vector3(1.,0.,-37.),"mob3":45 if stage<4 else 0}
+  for k in fields: cfg.set_value("game",k,fields[k])
+  var path=g.save_name(i)
+  cfg.save(path)
+  var hashcode=FileAccess.get_sha256(path)
+  g.select_slot(i)
+  check(g.chapter==fields.chapter and g.stage==stage and g.xp==392*i and g.hp==72 and g.resources==7,"Reprise de la 0.2.0")
+  check(g.sector==(1 if i==1 else 8),"Secteur affecté")
+  if i==2: check(g.enemies.back().hp==roundi(g.enemies.back().maxhp*.45),"Vie du boss")
+  if i==3: check(g.mode=="victory","Épilogue")
+  g.persist(true)
+  check(FileAccess.get_sha256(path+".v2.bak")==hashcode,"Copie de sécurité d’origine")
+  var copy=ConfigFile.new()
+  check(copy.load(path)==OK and copy.get_value("game","format",0)==2,"Conversion")
+  g.select_slot(i)
+  check(g.stage==stage and g.chapter==fields.chapter and g.xp==fields.xp,"Relecture après conversion")
+ if not failures: print("MIGRATION V2 TO V3 AND BACKUP 3/3 OK")
  g.snd.shutdown()
  for i in 10:
   OS.delay_msec(20)

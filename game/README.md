@@ -1,14 +1,16 @@
 # VELUMI · Le Souffle des Bois
 
-Version Android ARM64 0.2.0 de Sync 30 Numérique. Cette édition est une campagne courte en dix chapitres. Elle tourne hors ligne. Seules les mises à jour utilisent Internet.
+Version Android ARM64 0.3.0 de Sync 30 Numérique. Les dix chapitres comportent chacun huit secteurs de 145 mètres, soit 11,6 km de progression sur leur axe longitudinal. Elle tourne hors ligne. Seules les mises à jour utilisent Internet.
 
 ## Jouer
 
-Installer l’APK signé depuis la rubrique Releases de Chasmet/Velumi, en conservant la version précédente et ses données. Ouvrir le premier emplacement pour reprendre la sauvegarde de la préversion 0.1.0, ou choisir l’un des deux autres. Sélectionner la difficulté depuis l’accueil.
+Installer l’APK signé depuis la rubrique Releases de Chasmet/Velumi, en conservant la version précédente et ses données. Ouvrir son emplacement habituel. Le premier chargement du format précédent garde une copie .v2.bak dans le répertoire privé du jeu. Une partie en cours reprend au secteur 1 du chapitre, ou directement au secteur 8 si le boss était déjà atteint. Un épilogue acquis reste accessible. Sélectionner la difficulté depuis l’accueil.
 
 Faire glisser le doigt sur le paysage pour orienter la caméra. Le bouton Vue recentre la caméra vers l’objectif. Approcher le losange et utiliser Agir. Saut devient Planer en l’air. Interrompre la voile avec Replier. Esquiver une onde en sautant juste avant l’impact. Le sac indique les quêtes annexes et permet de transformer deux baies en élixir.
 
-Sur ordinateur, importer le fichier project.godot dans Godot 4.8. Se déplacer avec ZQSD, WASD ou les flèches. Utiliser E pour interagir, F pour attaquer, espace pour sauter et ouvrir la voile, Maj pour courir, C pour recentrer, M pour la carte, B pour le sac et Échap pour la pause.
+Deux coffres par secteur donnent de la vie, des baies et de l’expérience. Les secteurs 3 et 5 permettent de choisir une bénédiction pour la fin de la région puis une approche discrète ou offensive pour le passage des patrouilles. La course chronométrée du secteur 6 reste facultative pour le bonus. Les gardiens des secteurs 4 et 8 donnent un point pour le menu Talents jusqu’à quinze points au total. Le dernier épilogue permet de repartir avec les compétences et l’expérience acquises après confirmation.
+
+Sur ordinateur, importer le fichier project.godot dans Godot 4.8. Se déplacer avec ZQSD, WASD ou les flèches. Utiliser E pour interagir, F pour attaquer, espace pour sauter et ouvrir la voile, Maj pour courir, C pour recentrer, M pour la carte, B pour le sac et Échap pour la pause. Utiliser les touches 1 et 2 pour les réponses.
 
 ## Contrôles de développement
 

@@ -21,6 +21,7 @@ var _font: Font
 var _em: Font
 var _skin: Dictionary = {}
 var _signature := 0
+var _transition_time := 0.
 const SAND := Color("efdbad")
 const GOLD := Color("bf9d62")
 const DULL := Color("736044")
@@ -37,6 +38,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	set_process(_mode=="transition")
 	_font = ThemeDB.fallback_font
 	var strong := FontVariation.new()
 	strong.base_font = _font
@@ -85,6 +87,8 @@ func sync(state: Dictionary) -> void:
 	var next := str(state.get("mode","game"))
 	if next != _mode:
 		_mode = next
+		_transition_time = 0.
+		set_process(next=="transition")
 		_confirm = false
 		_buttons.clear()
 		_reset_touch()
@@ -94,7 +98,11 @@ func sync(state: Dictionary) -> void:
 		state.get("objective"),int(float(state.get("distance",0.0))*10),int(float(state.get("angle",0.0))*80),
 		state.get("essence"),state.get("air"),state.get("sprint"),state.get("speaker"),state.get("speech"),state.get("boss_hp"),
 		state.get("sound"),state.get("toast"),state.get("title"),state.get("player_uv") if next=="map" else null,
-		state.get("goal_uv") if next=="map" else null, state.get("chapter"),state.get("mission"),state.get("boss"),
+		state.get("goal_uv") if next=="map" else null, state.get("chapter"),state.get("boss"),
+		state.get("sector"),state.get("sector_name"),state.get("subgoal"),state.get("points"),
+		state.get("skills") if next=="skills" else null,state.get("choices") if next=="dialogue" else null,
+		state.get("route") if next=="map" else null,state.get("opponents") if next=="map" else null,
+		state.get("chests") if next=="map" else null,
 		state.get("slots") if next=="home" else null,state.get("difficulty"),state.get("resources"),
 		state.get("optional") if next=="bag" else null,state.get("ending"),
 		state.get("auto_update"),state.get("version"),state.get("can_update"),state.get("downloading"),
@@ -102,6 +110,23 @@ func sync(state: Dictionary) -> void:
 	if _signature != sig:
 		_signature = sig
 		queue_redraw()
+
+func _process(delta: float) -> void:
+	# Seul l'écran de transition anime son décor en continu.
+	var old := floori(_transition_time*24.)
+	_transition_time += delta
+	if old!=floori(_transition_time*24.):
+		queue_redraw()
+
+func _sector() -> int:
+	return clampi(int(_state.get("sector",1)),1,8)
+
+func _place() -> String:
+	var location := str(_state.get("sector_name","")).strip_edges()
+	return "Secteur %d/8" % _sector()+("  ·  "+location if not location.is_empty() else "")
+
+func _subgoal() -> int:
+	return clampi(int(_state.get("subgoal",1)),1,3)
 
 func _reset_touch() -> void:
 	_stick_id = -100
@@ -272,8 +297,10 @@ func _draw() -> void:
 		heading = 132.+(_h-484.)*.28
 	if _mode=="bag":
 		heading = 133.+(_h-484.)*.195
-	if _mode=="settings":
+	if _mode in ["settings","skills","map"]:
 		heading = 76.
+	if _mode=="transition":
+		heading = 1.
 	draw_texture_rect(_skin.top,Rect2(0,0,720,heading),false)
 	# Mirrored inlaid twigs define the panel boundary and avoid labels.
 	for side in [-1,1]:
@@ -336,6 +363,8 @@ func _status() -> void:
 	_line(Vector2(440,26),Vector2(440,96),Color("485344"),1.3)
 	for j in 3:
 		_medallion(["bag","map","pause"][j],Vector2(489.+j*87,63.),33.)
+	if int(_state.get("points",0))>0:
+		_badge(Vector2(514.,38.))
 	_line(Vector2(16,117),Vector2(704,117),DULL,1.3)
 	_line(Vector2(40,174),Vector2(680,174),EDGE,1.5)
 	var at := Vector2(47,145)
@@ -345,17 +374,32 @@ func _status() -> void:
 	_shape([at+up*15,at-up*9+up.orthogonal()*8,at-up*5,at-up*9-up.orthogonal()*8],TEAL)
 	var message := str(_state.get("toast",""))
 	var boss := int(_state.get("boss_hp",-1))
-	if message!="":
-		_txt(message,82,145,602,23,TEAL,LEFT,true)
-	elif boss>=0:
-		_txt(str(_state.get("boss",_state.get("objective","Bramor"))),82,145,342,22,WHITE,LEFT,true)
-		_bar(452,145,180,boss,Color("d57554"),11.)
-		_txt(str(boss)+" %",642,145,64,16,WHITE)
+	var y := 145.
+	if boss>=0 and not message.is_empty():
+		_txt(message,82,132,603,18,TEAL,LEFT,true)
+		y = 156.
+	elif _state.has("sector"):
+		_txt(_place(),82,132,484,18,TEAL,LEFT,true)
+		if _state.has("subgoal"):
+			_txt("Objectif %d/3" % _subgoal(),565,132,118,17,DIM,RIGHT,true)
+		y = 156.
+	if boss>=0:
+		_txt(str(_state.get("boss",_state.get("objective","Bramor"))),82,y,342,22,WHITE,LEFT,true)
+		_bar(452,y,180,boss,Color("d57554"),11.)
+		_txt(str(boss)+" %",642,y,64,16,WHITE)
+	elif message!="":
+		_txt(message,82,y,602,22,WHITE if y>145. else TEAL,LEFT,true)
 	else:
-		_txt(str(_state.get("objective","")),82,145,494,23,WHITE,LEFT,true)
+		_txt(str(_state.get("objective","")),82,y,494,22,WHITE,LEFT,true)
 		var d := float(_state.get("distance",-1))
 		if d>=0:
-			_txt(("%.1f m" % d if d<10 else "%d m" % roundi(d)).replace(".",","),584,145,99,21,SAND,RIGHT,true)
+			_txt(("%.1f m" % d if d<10 else "%d m" % roundi(d)).replace(".",","),584,y,99,21,SAND,RIGHT,true)
+
+func _badge(p: Vector2) -> void:
+	draw_circle(p,12.,INK,true,-1,true)
+	draw_circle(p,9.,TEAL,true,-1,true)
+	_line(p-Vector2(5,0),p+Vector2(5,0),INK,2.1)
+	_line(p-Vector2(0,5),p+Vector2(0,5),INK,2.1)
 
 func _controller() -> void:
 	var c := _joy
@@ -678,16 +722,17 @@ func _track(y: float,ch: int) -> void:
 
 func _journal(ch: int,title: String,info: String,notice: String) -> void:
 	var extra := _h-484.
-	var mission := clampi(int(_state.get("mission",1)),1,6)
 	var quests := Array(_state.get("optional",[]))
 	var hp := clampi(int(_state.get("hp",100)),0,100)
 	var count := int(_state.get("resources",0))
 	var allow := count>=2 and hp<100
 	_txt("Journal",53,43.+extra*.06,141,29,SAND,LEFT,true)
 	_txt("Chapitre %d  ·  %s" % [ch,title],195,44.+extra*.06,470,22,WHITE,RIGHT,true)
-	_track(76.+extra*.105,ch)
+	var place_y := 77.+extra*.125
+	_txt("Secteur %d/8" % _sector(),53,place_y,161,22,TEAL,LEFT,true)
+	_txt(str(_state.get("sector_name","")),224,place_y,441,22,SAND,LEFT,true)
 	var primary := 110.+extra*.195
-	_txt("Mission %d/6" % mission,53,primary,161,22,TEAL,LEFT,true)
+	_txt("Objectif %d/3" % _subgoal(),53,primary,161,22,TEAL,LEFT,true)
 	_txt(info,224,primary,441,23,WHITE,LEFT,true)
 	_line(Vector2(54,primary+23),Vector2(666,primary+23),DULL,1.)
 	_txt("Quêtes annexes",54,158.+extra*.27,615,21,SAND,LEFT,true)
@@ -714,8 +759,11 @@ func _journal(ch: int,title: String,info: String,notice: String) -> void:
 	_txt("Vie  %d / 100" % hp,497,seam+26,171,21,WHITE,LEFT,true)
 	var hint := "Fabrique un soin avec 2 ressources." if allow else ("Ta vie est au maximum." if hp==100 else "Il te faut 2 ressources pour te soigner.")
 	_txt(notice if notice else hint,50,361.+extra*.835,620,19,TEAL if notice else DIM)
-	_option("craft","Fabriquer un soin",61,_h-75.,319,allow,allow)
-	_option("resume","Retour",390,_h-75.,269,not allow)
+	_option("craft","Créer un soin",49,_h-75.,232,allow,allow)
+	_option("skills","Talents",287,_h-75.,188)
+	if int(_state.get("points",0))>0:
+		_badge(Vector2(461.,_h-99.))
+	_option("resume","Retour",481,_h-75.,190,not allow)
 
 func _panel() -> void:
 	var cx := 360.
@@ -735,8 +783,17 @@ func _panel() -> void:
 	if _mode=="bag":
 		_journal(ch,title,info,notice)
 		return
+	if _mode=="skills":
+		_talents()
+		return
+	if _mode=="transition":
+		_transition(ch,title)
+		return
+	if _mode=="map":
+		_map(info)
+		return
 	var finish := "Le Souffle des Bois" if ch==10 else "Chapitre %d terminé" % ch
-	var label := {"dialogue":str(_state.get("speaker","Maelor")),"pause":"Pause","map":"Carte","credits":"Crédits","dead":"Souffle épuisé","victory":finish}
+	var label := {"dialogue":str(_state.get("speaker","Maelor")),"pause":"Pause","credits":"Crédits","dead":"Souffle épuisé","victory":finish}
 	_txt(str(label.get(_mode,"VELUMI")),68,56,584,34,SAND,CENTRE,true)
 	if _mode in ["pause","victory"]:
 		_track(97.,ch)
@@ -748,7 +805,12 @@ func _panel() -> void:
 	match _mode:
 		"dialogue":
 			_paragraph(str(_state.get("speech","")), (bottom+88.)*.5,bottom-179.,29,590)
-			_option("continue","Continuer",208,bottom,304,true)
+			var choices := Array(_state.get("choices",[]))
+			if choices.size()==2:
+				_option("choose_a",str(choices[0]),43,bottom,311,true)
+				_option("choose_b",str(choices[1]),366,bottom,311,true)
+			else:
+				_option("continue","Continuer",208,bottom,304,true)
 		"pause":
 			if _confirm:
 				_paragraph("Repartir du début et remplacer ta sauvegarde ?",(bottom+90.)*.5,bottom-188.,27,525)
@@ -773,66 +835,260 @@ func _panel() -> void:
 			_txt("Moteur Godot   ·   Textures Poly Haven",48,302.+extra*.58,624,20,DIM)
 			_txt("Merci d’avoir fait ce chemin avec Veloluni.",48,340.+extra*.695,624,21,SAND)
 			_option("home","Accueil",208,_h-77.,304,true)
-		"map":
-			_map(Rect2(61,142.,295.,_h-205.))
-			_txt(title,384,164,293,23,WHITE,LEFT,true)
-			_gem(Vector2(397,217),10.,13.,SAND)
-			_txt("Objectif",426,217,235,21,SAND,LEFT,true)
-			draw_circle(Vector2(397,261),9.,TEAL,true,-1,true)
-			_txt("Veloluni",426,261,236,21,TEAL,LEFT,true)
-			_txt(info,386,302,280,18,WHITE,LEFT)
-			var d := float(_state.get("distance",-1))
-			if d>=0:
-				_txt("%d m" % roundi(d),386,336,280,20,DIM,LEFT)
-			_option("resume","Retour",380,bottom,287,true)
 		"dead":
 			_paragraph("La brume t’a surpris. Retrouve ton souffle et retourne dans la clairière.",cy-15,bottom-180.,27,545)
 			_option("retry","Réessayer",208,bottom,304,true)
 		"victory":
+			if _confirm and ch==10:
+				_paragraph("Revenir au premier chapitre avec tes talents et ton expérience ? La nouvelle aventure remplacera cet épilogue.",cy-15,bottom-182.,26,595)
+				_option("_cancel","Annuler",61,bottom,290,true)
+				_option("replay","Rejouer",369,bottom,290)
+				return
 			var ending := str(_state.get("ending",""))
 			if ending.is_empty():
 				ending = "La lumière traverse de nouveau la canopée. Le chemin s’ouvre devant Veloluni."
 			_txt("Épilogue" if ch==10 else title,48,136.+extra*.115,624,25,TEAL,CENTRE,true)
 			_paragraph(ending,233.+extra*.45,143.+extra*.59,26,595)
 			if ch==10:
-				_txt("Au creux des arbres, ton pas résonne encore.",45,_h-148.,630,22,SAND)
-				_option("home","Accueil",61,_h-79.,290)
-				_option("credits","Crédits",369,_h-79.,290,true)
+				_txt(str(_state.get("results","Épilogue")),45,_h-148.,630,22,SAND)
+				_option("home","Accueil",35,_h-79.,202)
+				_option("credits","Crédits",258,_h-79.,202)
+				_option("_ask","Rejouer +",481,_h-79.,202,true)
 			else:
 				_txt("Chapitre %d sur 10" % ch,42,_h-148.,636,21,DIM)
 				_option("next","Chapitre suivant",162,_h-79.,396,true)
 		_:
 			_option("resume","Retour",208,bottom,304,true)
 
-func _map(a: Rect2) -> void:
-	var origin := a.position
-	var sz := a.size
-	draw_rect(a,Color("19322b"))
+func _talents() -> void:
+	var ranks := Array(_state.get("skills",[]))
+	var points := maxi(0,int(_state.get("points",0)))
+	var extra := _h-484.
+	var names := ["Puissance","Souffle","Cœur"]
+	var details := ["+2 dégâts par rang","Récupération d’endurance +15 % par rang","−8 % de dégâts reçus par rang"]
+	var colors := [Color("f9d690"),Color("70d3e2"),Color("f39885")]
+	var icons := ["attack","spark","heart"]
+	_txt("Talents",54,44,217,31,SAND,LEFT,true)
+	var count_text := "%d points disponibles" % points if points>1 else ("1 point disponible" if points==1 else "Aucun point disponible")
+	_txt(count_text,262,46,403,22,TEAL if points>0 else DIM,RIGHT,true)
+	_line(Vector2(54,76),Vector2(666,76),DULL,1.4)
+	for i in 3:
+		var y := 123.+extra*.13+i*(87.+extra*.265)
+		var level := clampi(int(ranks[i]),0,5) if i<ranks.size() else 0
+		var ready_to_raise := level<5 and points>0
+		var at := Vector2(83.,y)
+		var tint: Color = colors[i]
+		_disc(at,32.,_skin.rim)
+		draw_circle(at,30.,INK,true,-1,true)
+		_disc(at,27.,_skin.disc)
+		_icon(icons[i],at,17.,tint)
+		_txt(names[i],133,y-15.,161,25,WHITE,LEFT,true)
+		for j in 5:
+			var pin := Vector2(307.+j*23,y-15.)
+			_gem(pin,8.,10.,tint if level>j else DULL)
+			_gem(pin,5.,7.,tint.lightened(.38) if level>j else INK)
+		_txt("%d/5" % level,423,y-15.,58,20,SAND,CENTRE,true)
+		_txt(details[i],134,y+16.,355,19,DIM,LEFT)
+		_option("upgrade%d" % i,"Améliorer" if level<5 else "Rang max.",498,y,173,ready_to_raise,ready_to_raise)
+		_line(Vector2(55,y+43.+extra*.13),Vector2(665,y+43.+extra*.13),EDGE,1.2)
+	_txt("Chaque rang coûte 1 point.",50,_h-123.-extra*.085,620,19,DIM)
+	_option("bag","Journal",206,_h-76.,308,true)
+
+func _transition(ch: int,title: String) -> void:
+	var t := _transition_time
+	var c := Vector2(360.,_h*.31)
+	var radius := clampf(_h*.109,52.,78.)
+	var pulse := .5+.5*sin(t*3.)
+	_txt("CHAPITRE  %02d" % ch,150,_h*.114,420,21,SAND,CENTRE,true)
+	for side in [-1,1]:
+		var inner := c+Vector2(side*(radius+17.),0.)
+		_sprig(inner,Vector2(side*148.,-17.),side,Color("79a77b"))
+		_sprig(inner,Vector2(side*97.,31.),-side,Color("4a8165"))
+		_line(inner+Vector2(side*5.,0.),c+Vector2(side*288.,0.),DULL,1.3)
+		_gem(c+Vector2(side*288.,0.),8.,5.,GOLD)
+		_gem(c+Vector2(side*306.,0.),3.,3.,TEAL)
+		for j in 6:
+			var rise := fmod(t*.32+float(j)*.42,1.)
+			var mote := inner+Vector2(side*(14.+float(j)*34.+sin(t+j)*3.),22.-rise*83.)
+			_gem(mote,2.,4.,Color(SAND,sin(PI*rise)*.86))
+	_disc(c,radius,_skin.lit)
+	_ring(c,radius,Color("846839"),2.6)
+	_ring(c,radius-6.,Color("81be9f"),1.1)
+	for i in 8:
+		var a := i*PI*.25
+		var dir := Vector2.from_angle(a)
+		var cross := dir.orthogonal()
+		var end := dir*(radius*(.75 if i%2==0 else .5))
+		var arm := (dir*.25+cross*.13)*radius
+		var folded := (dir*.25-cross*.13)*radius
+		_shape([c,c+arm,c+end,c+folded],Color("c68941") if i%2==0 else Color("769f79"))
+		_shape([c,c+arm,c+end],SAND if i%2==0 else Color("ace3b3"))
+		var begin := a+t*.45
+		_ring(c,radius+6.,TEAL if i%2==0 else GOLD,2.,begin,begin+.53)
+		_gem(c+Vector2.from_angle(begin+.66)*(radius+6.),2.,3.,SAND)
+	_gem(c,13.,18.,INK)
+	_gem(c,10.,15.,TEAL.lerp(WHITE,pulse))
+	_gem(c,6.,10.,Color("218965"))
+	_gem(c,3.,6.,TEAL)
+	_txt(title,47,_h*.531,626,36,WHITE,CENTRE,true)
+	_txt(_place(),52,_h*.631,616,25,TEAL,CENTRE,true)
+	var y := _h*.748
+	_line(Vector2(192,y),Vector2(528,y),DULL,1.8)
+	for i in 8:
+		var p := Vector2(192.+i*48.,y)
+		var selected := _sector()==i+1
+		var tone := SAND.lerp(TEAL,pulse) if selected else (TEAL if i<_sector() else DULL)
+		_gem(p,10.,13.,INK)
+		_gem(p,9. if selected else 6.,11. if selected else 7.,tone)
+		if selected:
+			_gem(p,5.,7.,INK)
+			_gem(p,2.5,4.,tone)
+	_txt("Chargement…",80,_h*.852,560,21,DIM.lerp(WHITE,pulse),CENTRE,true)
+
+# Les points et les repères empruntent la même projection locale, y compris
+# les coins de la carte. La marge conserve les pictogrammes dans leur cadre.
+func _uv_point(area: Rect2,uv: Vector2) -> Vector2:
+	return area.position+area.size*uv.clamp(Vector2.ZERO,Vector2.ONE)
+
+# Lorsqu'un coffre, un ennemi et la cible sont au même endroit, un filet
+# relie chaque pictogramme décalé à sa position exacte sur le chemin.
+func _marker_slot(at: Vector2,occupied: PackedVector2Array,bounds: Rect2) -> Vector2:
+	for step in range(5):
+		var directions := 1 if step==0 else 12
+		for i in directions:
+			var q := at+Vector2.from_angle(TAU*i/directions)*step*34.
+			if not bounds.has_point(q):
+				continue
+			var clear := true
+			for previous in occupied:
+				if q.distance_squared_to(previous)<27.*27.:
+					clear = false
+					break
+			if clear:
+				return q
+	return at
+
+func _marker(kind: String,p: Vector2,close := false) -> void:
+	match kind:
+		"hero":
+			draw_circle(p,12.,INK,true,-1,true)
+			draw_circle(p,8.5,TEAL,true,-1,true)
+			draw_circle(p,4.,Color("35716b"),true,-1,true)
+			draw_circle(p,2.5,WHITE,true,-1,true)
+		"goal":
+			var r := 19. if close else 11.
+			_gem(p,r+3.,r+6.,INK)
+			_gem(p,r,r+3.,Color("ffda7b"))
+			_gem(p,r-4.,r-1.,Color("794b23"))
+			_gem(p,r-6.,r-3.,WHITE)
+		"opponent":
+			_shape([p+Vector2(0,-12),p+Vector2(-13,10),p+Vector2(13,10)],INK)
+			_shape([p+Vector2(0,-10),p+Vector2(-10,8),p+Vector2(10,8)],Color("fe886d"))
+			_line(p+Vector2(0,-4),p+Vector2(0,2),INK,2.6)
+			draw_circle(p+Vector2(0,5),1.25,INK,true,-1,true)
+		"chest":
+			draw_rect(Rect2(p-Vector2(13,10),Vector2(26.,20.)),INK)
+			draw_rect(Rect2(p-Vector2(11,8),Vector2(22.,16.)),Color("edb976"))
+			draw_rect(Rect2(p-Vector2(8,5),Vector2(16.,11.)),Color("7d4628"))
+			_line(p-Vector2(11,1),p+Vector2(11,-1),Color("edb976"),2.2)
+			draw_rect(Rect2(p-Vector2(2,2),Vector2(4,6)),WHITE)
+		"path":
+			_stroke([p+Vector2(-11,6),p+Vector2(-4,-2),p+Vector2(3,2),p+Vector2(11,-7)],Color("c2be8b"),4.)
+
+func _map(info: String) -> void:
+	var extra := _h-484.
+	var opponents := Array(_state.get("opponents",[]))
+	var chests := Array(_state.get("chests",[]))
+	var route := Array(_state.get("route",[]))
+	_txt("Carte",54,44,130,31,SAND,LEFT,true)
+	_txt(_place(),184,46,481,22,TEAL,RIGHT,true)
+	_line(Vector2(54,76),Vector2(666,76),DULL,1.4)
+	var a := Rect2(53,99.+extra*.061,310.,_h-155.-extra*.061)
+	var area := a.grow(-16.)
+	draw_rect(a,Color("112924"))
+	draw_rect(a.grow(-5.),Color("1b382e"))
 	for j in range(1,6):
-		var t := j/6.
-		_line(origin+Vector2(sz.x*t,0),origin+Vector2(sz.x*t,sz.y),EDGE,1.)
-		_line(origin+Vector2(0,sz.y*t),origin+Vector2(sz.x,sz.y*t),EDGE,1.)
-	var river := PackedVector2Array()
-	for i in 41:
-		var t := i/40.
-		river.append(origin+Vector2(sz.x*(.23+.08*sin(t*8.)+.04*sin(t*18.)),6.+(sz.y-12.)*t))
-	draw_polyline(river,Color("315d55"),16,true)
-	draw_polyline(river,Color("428279"),8,true)
-	for j in 30:
-		var uv := Vector2(.51+.42*cos(j*2.52),.5+.43*sin(j*4.68))
-		if absf(uv.x-(.23+.08*sin(uv.y*8.)+.04*sin(uv.y*18.))) < .06:
-			continue
-		var at := origin+sz*uv
-		_shape([at+Vector2(0,-11),at+Vector2(-6,4),at+Vector2(6,4)],Color("396043"))
-		_line(at+Vector2(0,2),at+Vector2(0,7),Color("60704d"),1.5)
+		var r := j/6.
+		_line(a.position+Vector2(a.size.x*r,0),a.position+Vector2(a.size.x*r,a.size.y),Color("2e4a3e"),1.)
+		_line(a.position+Vector2(0,a.size.y*r),a.position+Vector2(a.size.x,a.size.y*r),Color("2e4a3e"),1.)
+	# Les bordures végétales sont purement décoratives.
+	for j in 2:
+		var start := a.position+Vector2(12.,16.) if j==0 else a.end-Vector2(12.,16.)
+		var orientation := 1. if j==0 else -1.
+		_sprig(start,Vector2(15.,73.)*orientation,1.,Color("3b5943"))
+		_sprig(start,Vector2(62.,12.)*orientation,-1.,Color("3b5943"))
 	draw_rect(a,GOLD,false,1.6,true)
+	for x in [a.position.x,a.end.x]:
+		for y in [a.position.y,a.end.y]:
+			_gem(Vector2(x,y),5.,6.,SAND)
+	var path := PackedVector2Array()
+	for uv in route:
+		var p := _uv_point(area,uv)
+		if path.is_empty() or path[-1].distance_squared_to(p)>.01:
+			path.append(p)
+	if path.size()>=2:
+		draw_polyline(path,Color("28493a"),23.,true)
+		draw_polyline(path,Color("514f37"),10.,true)
+		draw_polyline(path,Color("c2be8b"),4.,true)
 	var goal: Vector2 = _state.get("goal_uv",Vector2(.5,.2))
 	var player: Vector2 = _state.get("player_uv",Vector2(.5,.9))
-	var here := origin+sz*player.clamp(Vector2.ZERO,Vector2.ONE)
-	var ahead := origin+sz*goal.clamp(Vector2.ZERO,Vector2.ONE)
-	if here.distance_to(ahead)>16.:
-		draw_dashed_line(here,ahead,Color("c4bd8e"),2.,7.,true,true)
-	_gem(ahead,11.,15.,INK)
-	_gem(ahead,8.,12.,SAND)
-	draw_circle(here,11.,INK,true,-1,true)
-	draw_circle(here,8.,TEAL,true,-1,true)
+	var here := _uv_point(area,player)
+	var ahead := _uv_point(area,goal)
+	var together := here.distance_to(ahead)<8. and a.grow(-25.).has_point(ahead)
+	var occupied := PackedVector2Array([here])
+	var pins := []
+	for group in [["goal",[goal]],["opponent",opponents],["chest",chests]]:
+		var kind: String = group[0]
+		for uv in group[1]:
+			var original := _uv_point(area,uv)
+			var close := kind=="goal" and together
+			var pos := original if close else _marker_slot(original,occupied,a.grow(-15.))
+			if pos!=original:
+				_line(original,pos,INK,4.)
+				_line(original,pos,SAND,1.8)
+				draw_circle(original,3.8,INK,true,-1,true)
+				draw_circle(original,2.4,SAND,true,-1,true)
+			pins.append([kind,pos,close])
+			occupied.append(pos)
+	for pin in pins:
+		_marker(pin[0],pin[1],pin[2])
+	_marker("hero",here)
+	# Légende à droite, avec pictogrammes identiques à ceux de la carte.
+	_marker("goal",Vector2(403.,113.+extra*.08))
+	_txt("Objectif %d/3" % _subgoal(),431,113.+extra*.08,232,23,SAND,LEFT,true)
+	_map_description(info,155.+extra*.175)
+	var d := float(_state.get("distance",-1))
+	if d>=0:
+		_txt(("%.1f m" % d if d<10 else "%d m" % roundi(d)).replace(".",","),390,194.+extra*.278,276,20,TEAL,LEFT,true)
+	_line(Vector2(389,213.+extra*.335),Vector2(664,213.+extra*.335),DULL,1.)
+	var labels := ["Veloluni","Ennemis  ·  %d" % opponents.size(),"Coffres  ·  %d" % chests.size(),"Sentier"]
+	var markers := ["hero","opponent","chest","path"]
+	for i in 4:
+		if i==3 and path.size()<2:
+			break
+		var y := 235.+extra*.41+i*(36.+extra*.127)
+		_marker(markers[i],Vector2(403.,y))
+		_txt(labels[i],431,y,232,21,WHITE,LEFT,true)
+	_option("resume","Retour",386,_h-77.,285,true)
+
+func _map_description(info: String,y: float) -> void:
+	# La consigne locale tient sur deux lignes et garde la distance distincte.
+	var fs := 20
+	var lines := PackedStringArray()
+	while fs>=13:
+		lines.clear()
+		var part := ""
+		for word in info.split(" ",false):
+			var item := part+" "+word if not part.is_empty() else word
+			if not part.is_empty() and _font.get_string_size(item,LEFT,-1,fs).x>273.:
+				lines.append(part)
+				part = word
+			else:
+				part = item
+		lines.append(part)
+		if lines.size()<=2 or fs==13:
+			break
+		fs -= 1
+	_txt(lines[0],390,y-9. if lines.size()>1 else y,274,fs,WHITE,LEFT)
+	if lines.size()>1:
+		_txt(lines[1]+("…" if lines.size()>2 else ""),390,y+13.,274,fs,WHITE,LEFT)
