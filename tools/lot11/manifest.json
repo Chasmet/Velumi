@@ -1,0 +1,1191 @@
+[
+  {
+    "file": "VEL_B011_Orvane.glb",
+    "bytes": 3210368,
+    "sha256": "858f6ccda61de10c57204fad56bca6654da49158e7d6770c3df7539a555c4c4b",
+    "git_blob": "904e6e98df5a4f190bda94e8376f4408d183d60b",
+    "bones": 30,
+    "clips": [
+      "Idle_Guard",
+      "Walk",
+      "Fly",
+      "Glide",
+      "Takeoff",
+      "Wind_Breath",
+      "Vine_Lash",
+      "Roar",
+      "Stagger"
+    ],
+    "godot": {
+      "animated_clips": 9,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Fly",
+          "duration": 1.55,
+          "end_gap": 0.0,
+          "max_sample_displacement": 3.06442,
+          "moving_bones": 30,
+          "sample_max": [
+            3.18289,
+            4.47723,
+            2.13618
+          ],
+          "sample_min": [
+            -3.09644,
+            -0.06568,
+            -3.75115
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Glide",
+          "duration": 3.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.25292,
+          "moving_bones": 30,
+          "sample_max": [
+            3.21543,
+            3.27159,
+            2.16248
+          ],
+          "sample_min": [
+            -3.14976,
+            0.04321,
+            -3.73655
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Idle_Guard",
+          "duration": 4.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.25306,
+          "moving_bones": 30,
+          "sample_max": [
+            3.21602,
+            3.2716,
+            2.16248
+          ],
+          "sample_min": [
+            -3.14433,
+            0.00418,
+            -3.73657
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Roar",
+          "duration": 2.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.25239,
+          "moving_bones": 30,
+          "sample_max": [
+            3.21597,
+            3.18401,
+            2.19614
+          ],
+          "sample_min": [
+            -3.14431,
+            0.00424,
+            -3.73657
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Stagger",
+          "duration": 1.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.63062,
+          "moving_bones": 30,
+          "sample_max": [
+            3.08378,
+            3.34167,
+            2.34055
+          ],
+          "sample_min": [
+            -3.16463,
+            -0.22339,
+            -3.73657
+          ],
+          "tracks": 31
+        },
+        {
+          "advanced": true,
+          "clip": "Takeoff",
+          "duration": 2.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.7422,
+          "moving_bones": 30,
+          "sample_max": [
+            3.15599,
+            3.87085,
+            2.12077
+          ],
+          "sample_min": [
+            -3.1634,
+            0.05275,
+            -3.73653
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Vine_Lash",
+          "duration": 2.1,
+          "end_gap": 0.0,
+          "max_sample_displacement": 3.81037,
+          "moving_bones": 30,
+          "sample_max": [
+            3.19049,
+            3.30526,
+            2.12736
+          ],
+          "sample_min": [
+            -3.17571,
+            0.0445,
+            -3.78993
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Walk",
+          "duration": 2.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.25218,
+          "moving_bones": 30,
+          "sample_max": [
+            3.21603,
+            3.27153,
+            2.16249
+          ],
+          "sample_min": [
+            -3.14428,
+            0.02466,
+            -3.73657
+          ],
+          "tracks": 30
+        },
+        {
+          "advanced": true,
+          "clip": "Wind_Breath",
+          "duration": 2.8,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.25295,
+          "moving_bones": 30,
+          "sample_max": [
+            3.21599,
+            3.1786,
+            2.1563
+          ],
+          "sample_min": [
+            -3.14433,
+            0.00419,
+            -3.73657
+          ],
+          "tracks": 30
+        }
+      ],
+      "bones": 30,
+      "center": [
+        0.0,
+        1.62392,
+        -0.79329
+      ],
+      "errors": [],
+      "file": "VEL_B011_Orvane.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Peau végétale",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Fibre végétale",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Écorce veinée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Lumière du vent",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        3.12308,
+        3.17284,
+        2.10943
+      ],
+      "meshes": 1,
+      "min": [
+        -3.12308,
+        0.075,
+        -3.696
+      ],
+      "ok": true,
+      "probes": 1664,
+      "size": [
+        6.24615,
+        3.09784,
+        5.80543
+      ],
+      "skeletons": 1,
+      "surfaces": 8,
+      "triangles": 62204,
+      "vertices": 37028,
+      "warnings": [],
+      "weighted_vertices": 37028
+    }
+  },
+  {
+    "file": "VEL_E009_Hameau_suspendu.glb",
+    "bytes": 1939556,
+    "sha256": "e94bc2b4dc16bd55c13cbd62aa08d7bf7b161d214666bfe64fa0750be2dcb02f",
+    "git_blob": "376c75357d1a8163b9bc18d74360b3dd4c754be4",
+    "bones": 20,
+    "clips": [
+      "Idle_Wind",
+      "Wind_Gust",
+      "Float_Up"
+    ],
+    "godot": {
+      "animated_clips": 3,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Float_Up",
+          "duration": 3.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.2579,
+          "moving_bones": 19,
+          "sample_max": [
+            2.34312,
+            2.72029,
+            0.87975
+          ],
+          "sample_min": [
+            -2.11459,
+            -0.63,
+            -1.05166
+          ],
+          "tracks": 24
+        },
+        {
+          "advanced": true,
+          "clip": "Idle_Wind",
+          "duration": 4.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.14383,
+          "moving_bones": 19,
+          "sample_max": [
+            2.34312,
+            2.59922,
+            0.87975
+          ],
+          "sample_min": [
+            -2.11459,
+            -0.65497,
+            -1.05166
+          ],
+          "tracks": 24
+        },
+        {
+          "advanced": true,
+          "clip": "Wind_Gust",
+          "duration": 2.8,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.15222,
+          "moving_bones": 19,
+          "sample_max": [
+            2.34312,
+            2.59311,
+            0.87975
+          ],
+          "sample_min": [
+            -2.11459,
+            -0.65496,
+            -1.05166
+          ],
+          "tracks": 24
+        }
+      ],
+      "bones": 20,
+      "center": [
+        0.12,
+        0.97591,
+        -0.08826
+      ],
+      "errors": [],
+      "file": "VEL_E009_Hameau_suspendu.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Ardoise minérale",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Feuillage",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Quartz nuageux",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Bois doré ancien",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Écorce veinée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Lumière du vent",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Fibre végétale",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Laiton céleste",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Toile de graines",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        2.37,
+        2.58182,
+        0.87513
+      ],
+      "meshes": 1,
+      "min": [
+        -2.13,
+        -0.63,
+        -1.05166
+      ],
+      "ok": true,
+      "probes": 2453,
+      "size": [
+        4.5,
+        3.21182,
+        1.92679
+      ],
+      "skeletons": 1,
+      "surfaces": 11,
+      "triangles": 34062,
+      "vertices": 21235,
+      "warnings": [],
+      "weighted_vertices": 21235
+    }
+  },
+  {
+    "file": "VEL_F028_Plumegraine.glb",
+    "bytes": 955188,
+    "sha256": "3dd97b5f267d8490819e750baea8608ccb248ac2caa783543fae468f9ece7c13",
+    "git_blob": "7b69fe5d6ecbf776e812649213d94d80248774df",
+    "bones": 21,
+    "clips": [
+      "Idle_Float",
+      "Drift",
+      "Spiral",
+      "Close",
+      "Pulse"
+    ],
+    "godot": {
+      "animated_clips": 5,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Close",
+          "duration": 2.1,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.39807,
+          "moving_bones": 21,
+          "sample_max": [
+            0.64609,
+            1.28016,
+            0.52147
+          ],
+          "sample_min": [
+            -0.56983,
+            -0.33725,
+            -0.60095
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Drift",
+          "duration": 3.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.50035,
+          "moving_bones": 21,
+          "sample_max": [
+            0.82752,
+            1.25395,
+            0.57685
+          ],
+          "sample_min": [
+            -0.84197,
+            -0.38166,
+            -0.65675
+          ],
+          "tracks": 21
+        },
+        {
+          "advanced": true,
+          "clip": "Idle_Float",
+          "duration": 3.7,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.34172,
+          "moving_bones": 21,
+          "sample_max": [
+            0.64686,
+            1.25384,
+            0.5738
+          ],
+          "sample_min": [
+            -0.6216,
+            -0.3374,
+            -0.65508
+          ],
+          "tracks": 21
+        },
+        {
+          "advanced": true,
+          "clip": "Pulse",
+          "duration": 2.8,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.36253,
+          "moving_bones": 21,
+          "sample_max": [
+            0.64745,
+            1.28721,
+            0.64841
+          ],
+          "sample_min": [
+            -0.67656,
+            -0.33731,
+            -0.74025
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Spiral",
+          "duration": 2.7,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.27798,
+          "moving_bones": 21,
+          "sample_max": [
+            0.66413,
+            1.30945,
+            0.65507
+          ],
+          "sample_min": [
+            -0.59625,
+            -0.39722,
+            -0.61052
+          ],
+          "tracks": 22
+        }
+      ],
+      "bones": 21,
+      "center": [
+        0.01809,
+        0.44357,
+        -0.04
+      ],
+      "errors": [],
+      "file": "VEL_F028_Plumegraine.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Feuillage",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Fibre végétale",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Lumière du vent",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Toile de graines",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.6,
+        1.07515,
+        0.55088
+      ],
+      "meshes": 1,
+      "min": [
+        -0.56382,
+        -0.188,
+        -0.63088
+      ],
+      "ok": true,
+      "probes": 1614,
+      "size": [
+        1.16382,
+        1.26315,
+        1.18177
+      ],
+      "skeletons": 1,
+      "surfaces": 8,
+      "triangles": 13932,
+      "vertices": 8419,
+      "warnings": [],
+      "weighted_vertices": 8419
+    }
+  },
+  {
+    "file": "VEL_F029_Aerelys.glb",
+    "bytes": 1068344,
+    "sha256": "811bd3fcfc051f92d7ecba641e562d58a240f21a61c9c4de41af08a4052121b4",
+    "git_blob": "ff1ef568eda98f785ae54be6f7cf8d266e36694b",
+    "bones": 16,
+    "clips": [
+      "Idle",
+      "Glide",
+      "Leap",
+      "Climb",
+      "Forage"
+    ],
+    "godot": {
+      "animated_clips": 5,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Climb",
+          "duration": 2.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.65662,
+          "moving_bones": 16,
+          "sample_max": [
+            0.58277,
+            1.47679,
+            0.71078
+          ],
+          "sample_min": [
+            -0.6047,
+            0.25,
+            -1.28041
+          ],
+          "tracks": 16
+        },
+        {
+          "advanced": true,
+          "clip": "Forage",
+          "duration": 2.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.36989,
+          "moving_bones": 15,
+          "sample_max": [
+            0.58277,
+            1.49183,
+            0.71078
+          ],
+          "sample_min": [
+            -0.6047,
+            0.22504,
+            -1.11968
+          ],
+          "tracks": 15
+        },
+        {
+          "advanced": true,
+          "clip": "Glide",
+          "duration": 3.0,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.55185,
+          "moving_bones": 16,
+          "sample_max": [
+            0.58748,
+            1.64132,
+            0.93332
+          ],
+          "sample_min": [
+            -0.61221,
+            0.05916,
+            -1.11487
+          ],
+          "tracks": 16
+        },
+        {
+          "advanced": true,
+          "clip": "Idle",
+          "duration": 3.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.36999,
+          "moving_bones": 15,
+          "sample_max": [
+            0.58748,
+            1.49184,
+            0.71276
+          ],
+          "sample_min": [
+            -0.61221,
+            0.22503,
+            -1.11973
+          ],
+          "tracks": 15
+        },
+        {
+          "advanced": true,
+          "clip": "Leap",
+          "duration": 1.7,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.56262,
+          "moving_bones": 16,
+          "sample_max": [
+            0.58747,
+            1.82163,
+            0.95055
+          ],
+          "sample_min": [
+            -0.6122,
+            0.24668,
+            -0.99303
+          ],
+          "tracks": 16
+        }
+      ],
+      "bones": 16,
+      "center": [
+        0.00055,
+        0.85091,
+        -0.18959
+      ],
+      "errors": [],
+      "file": "VEL_F029_Aerelys.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Pelage fin",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Toile de graines",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Lumière du vent",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.61434,
+        1.45182,
+        0.71078
+      ],
+      "meshes": 1,
+      "min": [
+        -0.61324,
+        0.25,
+        -1.08995
+      ],
+      "ok": true,
+      "probes": 1273,
+      "size": [
+        1.22758,
+        1.20182,
+        1.80073
+      ],
+      "skeletons": 1,
+      "surfaces": 7,
+      "triangles": 17970,
+      "vertices": 10421,
+      "warnings": [],
+      "weighted_vertices": 10421
+    }
+  },
+  {
+    "file": "VEL_F030_Nueber.glb",
+    "bytes": 1516316,
+    "sha256": "4f028d03f2dad331a2804b5ad875d8714264a4d6d9c93536f20254b26ee2fb14",
+    "git_blob": "d97c715bacab964951a04a5e3b2a25335a25cf4b",
+    "bones": 20,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Bounce",
+      "Graze",
+      "Shake"
+    ],
+    "godot": {
+      "animated_clips": 5,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Bounce",
+          "duration": 1.7,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.41705,
+          "moving_bones": 20,
+          "sample_max": [
+            0.40394,
+            1.4291,
+            0.93885
+          ],
+          "sample_min": [
+            -0.40074,
+            0.0058,
+            -0.64624
+          ],
+          "tracks": 20
+        },
+        {
+          "advanced": true,
+          "clip": "Graze",
+          "duration": 2.7,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.20715,
+          "moving_bones": 20,
+          "sample_max": [
+            0.36781,
+            1.13508,
+            0.78301
+          ],
+          "sample_min": [
+            -0.3984,
+            -0.01358,
+            -0.64671
+          ],
+          "tracks": 21
+        },
+        {
+          "advanced": true,
+          "clip": "Idle",
+          "duration": 3.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.09343,
+          "moving_bones": 20,
+          "sample_max": [
+            0.40399,
+            1.13817,
+            0.77919
+          ],
+          "sample_min": [
+            -0.40075,
+            -0.01358,
+            -0.64671
+          ],
+          "tracks": 20
+        },
+        {
+          "advanced": true,
+          "clip": "Shake",
+          "duration": 1.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.17718,
+          "moving_bones": 20,
+          "sample_max": [
+            0.48487,
+            1.17286,
+            0.779
+          ],
+          "sample_min": [
+            -0.44673,
+            -0.03974,
+            -0.64624
+          ],
+          "tracks": 20
+        },
+        {
+          "advanced": true,
+          "clip": "Walk",
+          "duration": 1.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.20611,
+          "moving_bones": 20,
+          "sample_max": [
+            0.40398,
+            1.13814,
+            0.7792
+          ],
+          "sample_min": [
+            -0.40071,
+            -0.01334,
+            -0.64671
+          ],
+          "tracks": 20
+        }
+      ],
+      "bones": 20,
+      "center": [
+        0.00585,
+        0.56794,
+        0.0645
+      ],
+      "errors": [],
+      "file": "VEL_F030_Nueber.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Laine brumeuse",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Pelage fin",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Quartz nuageux",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Lumière du vent",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.41009,
+        1.11889,
+        0.779
+      ],
+      "meshes": 1,
+      "min": [
+        -0.3984,
+        0.017,
+        -0.65
+      ],
+      "ok": true,
+      "probes": 1496,
+      "size": [
+        0.80849,
+        1.10189,
+        1.429
+      ],
+      "skeletons": 1,
+      "surfaces": 8,
+      "triangles": 27760,
+      "vertices": 17086,
+      "warnings": [],
+      "weighted_vertices": 17086
+    }
+  }
+]
