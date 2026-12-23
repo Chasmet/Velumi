@@ -1,0 +1,1448 @@
+[
+  {
+    "file": "VEL_F034_Ecaillebois.glb",
+    "bytes": 1201024,
+    "sha256": "3a1df5ca574ea47cea02d0219943eebfb3f50a55864546839e1f61d18091356a",
+    "git_blob": "cea5bbb02564e3e1870e6e9b204a619418b582ed",
+    "bones": 20,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Curl",
+      "Dig",
+      "Sniff"
+    ],
+    "godot": {
+      "animated_clips": 6,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Curl",
+          "duration": 2.6,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.9915,
+          "moving_bones": 20,
+          "sample_max": [
+            0.36774,
+            0.94619,
+            0.84377
+          ],
+          "sample_min": [
+            -0.35428,
+            -0.43551,
+            -1.38041
+          ],
+          "tracks": 21
+        },
+        {
+          "advanced": true,
+          "clip": "Dig",
+          "duration": 2.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.37822,
+          "moving_bones": 20,
+          "sample_max": [
+            0.36774,
+            0.91428,
+            0.84409
+          ],
+          "sample_min": [
+            -0.35428,
+            -0.10242,
+            -1.4395
+          ],
+          "tracks": 20
+        },
+        {
+          "advanced": true,
+          "clip": "Idle",
+          "duration": 3.6,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.41996,
+          "moving_bones": 20,
+          "sample_max": [
+            0.36774,
+            0.94619,
+            0.84898
+          ],
+          "sample_min": [
+            -0.35428,
+            -0.06736,
+            -1.4395
+          ],
+          "tracks": 20
+        },
+        {
+          "advanced": true,
+          "clip": "Run",
+          "duration": 1.15,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.41831,
+          "moving_bones": 20,
+          "sample_max": [
+            0.36774,
+            0.94603,
+            0.84897
+          ],
+          "sample_min": [
+            -0.35428,
+            -0.06642,
+            -1.43951
+          ],
+          "tracks": 20
+        },
+        {
+          "advanced": true,
+          "clip": "Sniff",
+          "duration": 2.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.41984,
+          "moving_bones": 20,
+          "sample_max": [
+            0.36774,
+            0.94617,
+            0.88463
+          ],
+          "sample_min": [
+            -0.35428,
+            -0.06731,
+            -1.4395
+          ],
+          "tracks": 21
+        },
+        {
+          "advanced": true,
+          "clip": "Walk",
+          "duration": 1.8,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.41973,
+          "moving_bones": 20,
+          "sample_max": [
+            0.36774,
+            0.94614,
+            0.84898
+          ],
+          "sample_min": [
+            -0.35428,
+            -0.06729,
+            -1.4395
+          ],
+          "tracks": 20
+        }
+      ],
+      "bones": 20,
+      "center": [
+        0.00039,
+        0.47799,
+        -0.26837
+      ],
+      "errors": [],
+      "file": "VEL_F034_Ecaillebois.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Pelage fin",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Corne polie",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Carapace striée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Sève lumineuse",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.3788,
+        0.93799,
+        0.84374
+      ],
+      "meshes": 1,
+      "min": [
+        -0.37803,
+        0.018,
+        -1.38048
+      ],
+      "ok": true,
+      "probes": 1376,
+      "size": [
+        0.75683,
+        0.91999,
+        2.22422
+      ],
+      "skeletons": 1,
+      "surfaces": 7,
+      "triangles": 16762,
+      "vertices": 10965,
+      "warnings": [],
+      "weighted_vertices": 10965
+    }
+  },
+  {
+    "file": "VEL_F035_Rivellou.glb",
+    "bytes": 919748,
+    "sha256": "3d2cad82370e4851005b2664d7f0a8014fd11792b9a71309dcca4a5cfc630bcc",
+    "git_blob": "624cb2b6b90095a7238bfd497c3ca786e70e1930",
+    "bones": 21,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Swim",
+      "Dive",
+      "Play_Roll",
+      "Forage"
+    ],
+    "godot": {
+      "animated_clips": 6,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Dive",
+          "duration": 2.1,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.60417,
+          "moving_bones": 21,
+          "sample_max": [
+            0.37029,
+            0.84913,
+            1.19375
+          ],
+          "sample_min": [
+            -0.37253,
+            -0.28826,
+            -1.28698
+          ],
+          "tracks": 21
+        },
+        {
+          "advanced": true,
+          "clip": "Forage",
+          "duration": 2.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.39902,
+          "moving_bones": 21,
+          "sample_max": [
+            0.40409,
+            0.85026,
+            0.89032
+          ],
+          "sample_min": [
+            -0.39792,
+            -0.00662,
+            -1.33457
+          ],
+          "tracks": 21
+        },
+        {
+          "advanced": true,
+          "clip": "Idle",
+          "duration": 3.7,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.39914,
+          "moving_bones": 21,
+          "sample_max": [
+            0.40423,
+            0.85235,
+            0.88941
+          ],
+          "sample_min": [
+            -0.40007,
+            -0.00666,
+            -1.33457
+          ],
+          "tracks": 21
+        },
+        {
+          "advanced": true,
+          "clip": "Play_Roll",
+          "duration": 2.8,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.45998,
+          "moving_bones": 21,
+          "sample_max": [
+            0.85482,
+            0.87336,
+            0.88941
+          ],
+          "sample_min": [
+            -0.87188,
+            -0.57207,
+            -1.33457
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Swim",
+          "duration": 1.55,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.68345,
+          "moving_bones": 21,
+          "sample_max": [
+            0.54133,
+            0.86814,
+            0.89678
+          ],
+          "sample_min": [
+            -0.37253,
+            -0.04681,
+            -1.34311
+          ],
+          "tracks": 21
+        },
+        {
+          "advanced": true,
+          "clip": "Walk",
+          "duration": 1.6,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.39908,
+          "moving_bones": 21,
+          "sample_max": [
+            0.40377,
+            0.85235,
+            0.88941
+          ],
+          "sample_min": [
+            -0.40016,
+            -0.00703,
+            -1.33457
+          ],
+          "tracks": 21
+        }
+      ],
+      "bones": 21,
+      "center": [
+        0.00123,
+        0.4365,
+        -0.21909
+      ],
+      "errors": [],
+      "file": "VEL_F035_Rivellou.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Pelage fin",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Membrane irisée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Sève lumineuse",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.375,
+        0.852,
+        0.88313
+      ],
+      "meshes": 1,
+      "min": [
+        -0.37253,
+        0.021,
+        -1.32132
+      ],
+      "ok": true,
+      "probes": 1513,
+      "size": [
+        0.74753,
+        0.831,
+        2.20444
+      ],
+      "skeletons": 1,
+      "surfaces": 7,
+      "triangles": 11804,
+      "vertices": 7464,
+      "warnings": [],
+      "weighted_vertices": 7464
+    }
+  },
+  {
+    "file": "VEL_F036_Colilume.glb",
+    "bytes": 1012168,
+    "sha256": "f71251fbb6c1aac6841b183b2d261ee70d2bf463d24810f2f5dbf99acfdad928",
+    "git_blob": "0f55f0ba40b467212fd895e5a256c184c7672c02",
+    "bones": 10,
+    "clips": [
+      "Hover",
+      "Fly",
+      "Nectar",
+      "Perch",
+      "Look_Around"
+    ],
+    "godot": {
+      "animated_clips": 5,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Fly",
+          "duration": 1.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.91227,
+          "moving_bones": 10,
+          "sample_max": [
+            0.86104,
+            1.36705,
+            1.13008
+          ],
+          "sample_min": [
+            -0.9933,
+            -0.18743,
+            -0.6124
+          ],
+          "tracks": 10
+        },
+        {
+          "advanced": true,
+          "clip": "Hover",
+          "duration": 1.7,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.74775,
+          "moving_bones": 10,
+          "sample_max": [
+            0.8861,
+            1.27221,
+            0.83008
+          ],
+          "sample_min": [
+            -0.86245,
+            -0.09687,
+            -0.6244
+          ],
+          "tracks": 10
+        },
+        {
+          "advanced": true,
+          "clip": "Look_Around",
+          "duration": 3.0,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.33503,
+          "moving_bones": 10,
+          "sample_max": [
+            0.87787,
+            0.81295,
+            0.83008
+          ],
+          "sample_min": [
+            -0.86477,
+            -0.06339,
+            -0.6244
+          ],
+          "tracks": 10
+        },
+        {
+          "advanced": true,
+          "clip": "Nectar",
+          "duration": 2.7,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.40139,
+          "moving_bones": 10,
+          "sample_max": [
+            0.87965,
+            0.93733,
+            0.95854
+          ],
+          "sample_min": [
+            -0.86171,
+            -0.01344,
+            -0.6124
+          ],
+          "tracks": 10
+        },
+        {
+          "advanced": true,
+          "clip": "Perch",
+          "duration": 2.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.61653,
+          "moving_bones": 10,
+          "sample_max": [
+            0.89817,
+            0.72237,
+            0.83008
+          ],
+          "sample_min": [
+            -0.89925,
+            -0.05283,
+            -0.6244
+          ],
+          "tracks": 10
+        }
+      ],
+      "bones": 10,
+      "center": [
+        0.0,
+        0.36645,
+        0.09004
+      ],
+      "errors": [],
+      "file": "VEL_F036_Colilume.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Plume fine",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Corne polie",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Sève lumineuse",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.88,
+        0.72,
+        0.83008
+      ],
+      "meshes": 1,
+      "min": [
+        -0.88,
+        0.01291,
+        -0.65
+      ],
+      "ok": true,
+      "probes": 1137,
+      "size": [
+        1.76,
+        0.70709,
+        1.48008
+      ],
+      "skeletons": 1,
+      "surfaces": 6,
+      "triangles": 18552,
+      "vertices": 11231,
+      "warnings": [],
+      "weighted_vertices": 11231
+    }
+  },
+  {
+    "file": "VEL_P001_Maelor.glb",
+    "bytes": 1743616,
+    "sha256": "0c7fc272d00bc02beec08e8a3433bdddfd2c231d54e558b75a4ddaf3a73f61e8",
+    "git_blob": "cbc34e28bb4af0c51b4f8c1004605e08e6476bfb",
+    "bones": 22,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Talk",
+      "Wave",
+      "Point",
+      "Give",
+      "Work",
+      "Rest",
+      "Look_Around",
+      "Celebrate"
+    ],
+    "godot": {
+      "animated_clips": 11,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Celebrate",
+          "duration": 2.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.69314,
+          "moving_bones": 22,
+          "sample_max": [
+            0.42694,
+            2.11994,
+            0.48996
+          ],
+          "sample_min": [
+            -0.46512,
+            -0.00028,
+            -0.37445
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Give",
+          "duration": 2.6,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.5262,
+          "moving_bones": 22,
+          "sample_max": [
+            0.4312,
+            1.98092,
+            0.48245
+          ],
+          "sample_min": [
+            -0.46512,
+            -0.01085,
+            -0.37449
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Idle",
+          "duration": 4.0,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.1806,
+          "moving_bones": 22,
+          "sample_max": [
+            0.44634,
+            1.98092,
+            0.36194
+          ],
+          "sample_min": [
+            -0.46512,
+            -0.01085,
+            -0.37448
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Look_Around",
+          "duration": 3.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.29025,
+          "moving_bones": 22,
+          "sample_max": [
+            0.43042,
+            1.98473,
+            0.3341
+          ],
+          "sample_min": [
+            -0.46563,
+            -0.01085,
+            -0.36768
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Point",
+          "duration": 2.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.55489,
+          "moving_bones": 22,
+          "sample_max": [
+            0.42694,
+            1.98,
+            0.5321
+          ],
+          "sample_min": [
+            -0.46512,
+            -0.01084,
+            -0.36525
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Rest",
+          "duration": 3.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.24884,
+          "moving_bones": 22,
+          "sample_max": [
+            0.44173,
+            1.98064,
+            0.39505
+          ],
+          "sample_min": [
+            -0.4786,
+            -0.18011,
+            -0.32325
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Run",
+          "duration": 1.15,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.52578,
+          "moving_bones": 22,
+          "sample_max": [
+            0.44589,
+            1.98093,
+            0.46843
+          ],
+          "sample_min": [
+            -0.46525,
+            -0.01638,
+            -0.37408
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Talk",
+          "duration": 3.1,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.3254,
+          "moving_bones": 22,
+          "sample_max": [
+            0.46715,
+            1.98197,
+            0.38085
+          ],
+          "sample_min": [
+            -0.46512,
+            -0.01085,
+            -0.39266
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Walk",
+          "duration": 1.7,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.38571,
+          "moving_bones": 22,
+          "sample_max": [
+            0.44607,
+            1.98092,
+            0.40707
+          ],
+          "sample_min": [
+            -0.46521,
+            -0.01453,
+            -0.37437
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Wave",
+          "duration": 2.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.53222,
+          "moving_bones": 22,
+          "sample_max": [
+            0.42694,
+            1.98092,
+            0.44528
+          ],
+          "sample_min": [
+            -0.46512,
+            -0.01084,
+            -0.37443
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Work",
+          "duration": 3.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.35674,
+          "moving_bones": 22,
+          "sample_max": [
+            0.42694,
+            1.98069,
+            0.47432
+          ],
+          "sample_min": [
+            -0.4786,
+            -0.01085,
+            -0.30777
+          ],
+          "tracks": 22
+        }
+      ],
+      "bones": 22,
+      "center": [
+        -0.013,
+        0.9905,
+        0.0
+      ],
+      "errors": [],
+      "file": "VEL_P001_Maelor.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Tissu tissé",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Cuir",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Bronze patiné",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Sève lumineuse",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Pelage fin",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Feuillage",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Bois doré ancien",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.439,
+        1.98,
+        0.31964
+      ],
+      "meshes": 1,
+      "min": [
+        -0.465,
+        0.001,
+        -0.31964
+      ],
+      "ok": true,
+      "probes": 2177,
+      "size": [
+        0.904,
+        1.979,
+        0.63928
+      ],
+      "skeletons": 1,
+      "surfaces": 11,
+      "triangles": 20925,
+      "vertices": 13086,
+      "warnings": [],
+      "weighted_vertices": 13086
+    }
+  },
+  {
+    "file": "VEL_P002_Teralyne.glb",
+    "bytes": 1622696,
+    "sha256": "187d3e260e41316d09e684728bab14c91d3ab415ccbcc5101679e3efac328f3f",
+    "git_blob": "12b2a54c24df107d76a06714226bea6ac75a4248",
+    "bones": 22,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Talk",
+      "Wave",
+      "Point",
+      "Give",
+      "Work",
+      "Rest",
+      "Look_Around",
+      "Celebrate"
+    ],
+    "godot": {
+      "animated_clips": 11,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Celebrate",
+          "duration": 2.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.76087,
+          "moving_bones": 22,
+          "sample_max": [
+            0.46768,
+            2.09513,
+            0.53159
+          ],
+          "sample_min": [
+            -0.4762,
+            -0.0003,
+            -0.42241
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Give",
+          "duration": 2.6,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.57726,
+          "moving_bones": 22,
+          "sample_max": [
+            0.47481,
+            1.95766,
+            0.52805
+          ],
+          "sample_min": [
+            -0.47621,
+            -0.01172,
+            -0.42242
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Idle",
+          "duration": 4.0,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.17283,
+          "moving_bones": 22,
+          "sample_max": [
+            0.49118,
+            1.95766,
+            0.44741
+          ],
+          "sample_min": [
+            -0.47621,
+            -0.01172,
+            -0.42242
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Look_Around",
+          "duration": 3.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.33074,
+          "moving_bones": 22,
+          "sample_max": [
+            0.47266,
+            1.95798,
+            0.42137
+          ],
+          "sample_min": [
+            -0.4973,
+            -0.01172,
+            -0.4586
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Point",
+          "duration": 2.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.60679,
+          "moving_bones": 22,
+          "sample_max": [
+            0.46768,
+            1.95685,
+            0.57789
+          ],
+          "sample_min": [
+            -0.4762,
+            -0.01171,
+            -0.42241
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Rest",
+          "duration": 3.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.26371,
+          "moving_bones": 22,
+          "sample_max": [
+            0.48734,
+            1.944,
+            0.47717
+          ],
+          "sample_min": [
+            -0.48126,
+            -0.18227,
+            -0.41592
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Run",
+          "duration": 1.15,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.55913,
+          "moving_bones": 22,
+          "sample_max": [
+            0.49071,
+            1.9576,
+            0.51622
+          ],
+          "sample_min": [
+            -0.47579,
+            -0.01157,
+            -0.42233
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Talk",
+          "duration": 3.1,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.35697,
+          "moving_bones": 22,
+          "sample_max": [
+            0.50935,
+            1.95774,
+            0.43959
+          ],
+          "sample_min": [
+            -0.4762,
+            -0.01171,
+            -0.42242
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Walk",
+          "duration": 1.7,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.41095,
+          "moving_bones": 22,
+          "sample_max": [
+            0.4909,
+            1.95765,
+            0.45657
+          ],
+          "sample_min": [
+            -0.47595,
+            -0.01211,
+            -0.42239
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Wave",
+          "duration": 2.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.58685,
+          "moving_bones": 22,
+          "sample_max": [
+            0.46768,
+            1.95766,
+            0.48369
+          ],
+          "sample_min": [
+            -0.47619,
+            -0.01171,
+            -0.42241
+          ],
+          "tracks": 22
+        },
+        {
+          "advanced": true,
+          "clip": "Work",
+          "duration": 3.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.39056,
+          "moving_bones": 22,
+          "sample_max": [
+            0.46768,
+            1.95536,
+            0.47281
+          ],
+          "sample_min": [
+            -0.48127,
+            -0.01172,
+            -0.41354
+          ],
+          "tracks": 22
+        }
+      ],
+      "bones": 22,
+      "center": [
+        0.00081,
+        0.97254,
+        0.00608
+      ],
+      "errors": [],
+      "file": "VEL_P002_Teralyne.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Tissu tissé",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Cuir",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Bronze patiné",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Sève lumineuse",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Pelage fin",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Corne polie",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Plume fine",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Écailles nacrées",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.47412,
+        1.944,
+        0.42137
+      ],
+      "meshes": 1,
+      "min": [
+        -0.47249,
+        0.00108,
+        -0.40922
+      ],
+      "ok": true,
+      "probes": 2269,
+      "size": [
+        0.94661,
+        1.94292,
+        0.8306
+      ],
+      "skeletons": 1,
+      "surfaces": 12,
+      "triangles": 18858,
+      "vertices": 11616,
+      "warnings": [],
+      "weighted_vertices": 11616
+    }
+  }
+]
