@@ -1,0 +1,752 @@
+[
+  {
+    "file": "VEL_F043_Bourrune.glb",
+    "bytes": 1256772,
+    "sha256": "0838e4387697e7600e96437e1ec4626a1f4c0694309e94663888b0e99ddaebde",
+    "git_blob": "84aae904342d3a01af22daccc2ee2ffa4628b07a",
+    "triangles": 20820,
+    "bones": 20,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Forage",
+      "Snort",
+      "Rest",
+      "Alert"
+    ],
+    "godot": {
+      "animated_clips": 7,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Alert",
+          "duration": 2.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.23887,
+          "moving_bones": 19,
+          "sample_max": [
+            0.3959,
+            1.14936,
+            1.13251
+          ],
+          "sample_min": [
+            -0.37463,
+            -0.01493,
+            -0.9564
+          ],
+          "tracks": 19
+        },
+        {
+          "advanced": true,
+          "clip": "Forage",
+          "duration": 3.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.40502,
+          "moving_bones": 20,
+          "sample_max": [
+            0.39589,
+            1.16452,
+            1.11657
+          ],
+          "sample_min": [
+            -0.37463,
+            -0.01495,
+            -0.95641
+          ],
+          "tracks": 20
+        },
+        {
+          "advanced": true,
+          "clip": "Idle",
+          "duration": 3.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.15741,
+          "moving_bones": 19,
+          "sample_max": [
+            0.39589,
+            1.14937,
+            1.12325
+          ],
+          "sample_min": [
+            -0.37463,
+            -0.01496,
+            -0.95641
+          ],
+          "tracks": 19
+        },
+        {
+          "advanced": true,
+          "clip": "Rest",
+          "duration": 3.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.22486,
+          "moving_bones": 19,
+          "sample_max": [
+            0.3959,
+            1.14769,
+            1.12325
+          ],
+          "sample_min": [
+            -0.37463,
+            -0.14689,
+            -0.95641
+          ],
+          "tracks": 19
+        },
+        {
+          "advanced": true,
+          "clip": "Run",
+          "duration": 1.1,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.45904,
+          "moving_bones": 19,
+          "sample_max": [
+            0.39586,
+            1.2017,
+            1.12325
+          ],
+          "sample_min": [
+            -0.37561,
+            -0.04213,
+            -0.95641
+          ],
+          "tracks": 19
+        },
+        {
+          "advanced": true,
+          "clip": "Snort",
+          "duration": 1.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.14431,
+          "moving_bones": 20,
+          "sample_max": [
+            0.39587,
+            1.14932,
+            1.13037
+          ],
+          "sample_min": [
+            -0.37463,
+            -0.01495,
+            -0.98874
+          ],
+          "tracks": 20
+        },
+        {
+          "advanced": true,
+          "clip": "Walk",
+          "duration": 1.8,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.31022,
+          "moving_bones": 19,
+          "sample_max": [
+            0.3959,
+            1.14933,
+            1.12325
+          ],
+          "sample_min": [
+            -0.37525,
+            -0.01473,
+            -0.9564
+          ],
+          "tracks": 19
+        }
+      ],
+      "bones": 20,
+      "center": [
+        0.00108,
+        0.58137,
+        0.0848
+      ],
+      "errors": [],
+      "file": "VEL_F043_Bourrune.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Pelage fin",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Ivoire patiné",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Sève enchantée",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.38805,
+        1.14,
+        1.11787
+      ],
+      "meshes": 1,
+      "min": [
+        -0.3859,
+        0.02275,
+        -0.94826
+      ],
+      "ok": true,
+      "probes": 1294,
+      "size": [
+        0.77395,
+        1.11725,
+        2.06613
+      ],
+      "skeletons": 1,
+      "surfaces": 6,
+      "triangles": 20820,
+      "vertices": 12555,
+      "warnings": [],
+      "weighted_vertices": 12555
+    }
+  },
+  {
+    "file": "VEL_F044_Racelune.glb",
+    "bytes": 1257596,
+    "sha256": "3d473bcfd40c18985910ff8adad840e1df876108c902b2c3cb845da1226a105b",
+    "git_blob": "029ac8901cfca8a4b0dde74c70c4550a7db36d0f",
+    "triangles": 20590,
+    "bones": 21,
+    "clips": [
+      "Idle",
+      "Walk",
+      "Run",
+      "Investigate",
+      "Wash",
+      "Jump",
+      "Sleep"
+    ],
+    "godot": {
+      "animated_clips": 7,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Idle",
+          "duration": 3.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.52676,
+          "moving_bones": 21,
+          "sample_max": [
+            0.3944,
+            1.00888,
+            0.9022
+          ],
+          "sample_min": [
+            -0.39656,
+            -0.01426,
+            -1.38517
+          ],
+          "tracks": 21
+        },
+        {
+          "advanced": true,
+          "clip": "Investigate",
+          "duration": 2.9,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.52687,
+          "moving_bones": 21,
+          "sample_max": [
+            0.39444,
+            1.01032,
+            0.90173
+          ],
+          "sample_min": [
+            -0.40414,
+            -0.01425,
+            -1.38517
+          ],
+          "tracks": 21
+        },
+        {
+          "advanced": true,
+          "clip": "Jump",
+          "duration": 1.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.63258,
+          "moving_bones": 21,
+          "sample_max": [
+            0.3937,
+            1.2749,
+            0.90219
+          ],
+          "sample_min": [
+            -0.39651,
+            0.01783,
+            -1.38523
+          ],
+          "tracks": 21
+        },
+        {
+          "advanced": true,
+          "clip": "Run",
+          "duration": 0.95,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.49342,
+          "moving_bones": 21,
+          "sample_max": [
+            0.39112,
+            1.06668,
+            0.90219
+          ],
+          "sample_min": [
+            -0.39639,
+            -0.05467,
+            -1.38543
+          ],
+          "tracks": 21
+        },
+        {
+          "advanced": true,
+          "clip": "Sleep",
+          "duration": 4.0,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.51722,
+          "moving_bones": 21,
+          "sample_max": [
+            0.36815,
+            1.00897,
+            0.90259
+          ],
+          "sample_min": [
+            -0.39439,
+            -0.12486,
+            -1.38897
+          ],
+          "tracks": 21
+        },
+        {
+          "advanced": true,
+          "clip": "Walk",
+          "duration": 1.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.52691,
+          "moving_bones": 21,
+          "sample_max": [
+            0.39436,
+            1.00888,
+            0.9022
+          ],
+          "sample_min": [
+            -0.39652,
+            -0.01444,
+            -1.3852
+          ],
+          "tracks": 21
+        },
+        {
+          "advanced": true,
+          "clip": "Wash",
+          "duration": 3.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.52682,
+          "moving_bones": 21,
+          "sample_max": [
+            0.39439,
+            1.01458,
+            0.90309
+          ],
+          "sample_min": [
+            -0.39303,
+            -0.01425,
+            -1.38517
+          ],
+          "tracks": 21
+        }
+      ],
+      "bones": 21,
+      "center": [
+        0.0,
+        0.51192,
+        -0.24505
+      ],
+      "errors": [],
+      "file": "VEL_F044_Racelune.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Pelage fin",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Ivoire patiné",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Sève enchantée",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.38064,
+        1.007,
+        0.90038
+      ],
+      "meshes": 1,
+      "min": [
+        -0.38063,
+        0.01684,
+        -1.39049
+      ],
+      "ok": true,
+      "probes": 1113,
+      "size": [
+        0.76128,
+        0.99016,
+        2.29087
+      ],
+      "skeletons": 1,
+      "surfaces": 6,
+      "triangles": 20590,
+      "vertices": 12259,
+      "warnings": [],
+      "weighted_vertices": 12259
+    }
+  },
+  {
+    "file": "VEL_F045_Chouelune.glb",
+    "bytes": 1427652,
+    "sha256": "d627c7a4bf2a7438cfee1e83f4deeccf0e42e2c9808aec4aeac91349c984c963",
+    "git_blob": "9947f48a128768471c084f79fbb7a27a73eb7d0a",
+    "triangles": 22692,
+    "bones": 17,
+    "clips": [
+      "Idle_Perch",
+      "Fly",
+      "Take_Off",
+      "Land",
+      "Look_Around",
+      "Hoot",
+      "Hop"
+    ],
+    "godot": {
+      "animated_clips": 7,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Fly",
+          "duration": 1.6,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.86743,
+          "moving_bones": 15,
+          "sample_max": [
+            1.08102,
+            1.60815,
+            0.54906
+          ],
+          "sample_min": [
+            -1.05714,
+            0.11289,
+            -0.52068
+          ],
+          "tracks": 17
+        },
+        {
+          "advanced": true,
+          "clip": "Hoot",
+          "duration": 2.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.11089,
+          "moving_bones": 15,
+          "sample_max": [
+            0.51053,
+            1.3876,
+            0.56504
+          ],
+          "sample_min": [
+            -0.4887,
+            -0.08658,
+            -0.54435
+          ],
+          "tracks": 18
+        },
+        {
+          "advanced": true,
+          "clip": "Hop",
+          "duration": 1.1,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.17546,
+          "moving_bones": 15,
+          "sample_max": [
+            0.46864,
+            1.49782,
+            0.54896
+          ],
+          "sample_min": [
+            -0.48456,
+            -0.05155,
+            -0.52063
+          ],
+          "tracks": 17
+        },
+        {
+          "advanced": true,
+          "clip": "Idle_Perch",
+          "duration": 3.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.15311,
+          "moving_bones": 15,
+          "sample_max": [
+            0.46873,
+            1.38686,
+            0.54911
+          ],
+          "sample_min": [
+            -0.4846,
+            -0.07726,
+            -0.5207
+          ],
+          "tracks": 17
+        },
+        {
+          "advanced": true,
+          "clip": "Land",
+          "duration": 2.1,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.41941,
+          "moving_bones": 17,
+          "sample_max": [
+            1.07726,
+            1.5891,
+            0.57543
+          ],
+          "sample_min": [
+            -1.05634,
+            -0.05957,
+            -0.53774
+          ],
+          "tracks": 17
+        },
+        {
+          "advanced": true,
+          "clip": "Look_Around",
+          "duration": 3.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.43675,
+          "moving_bones": 15,
+          "sample_max": [
+            0.46873,
+            1.39979,
+            0.53958
+          ],
+          "sample_min": [
+            -0.48461,
+            -0.07726,
+            -0.52071
+          ],
+          "tracks": 17
+        },
+        {
+          "advanced": true,
+          "clip": "Take_Off",
+          "duration": 2.0,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.51806,
+          "moving_bones": 17,
+          "sample_max": [
+            1.07692,
+            1.76813,
+            0.54908
+          ],
+          "sample_min": [
+            -1.05605,
+            -0.05957,
+            -0.52069
+          ],
+          "tracks": 17
+        }
+      ],
+      "bones": 17,
+      "center": [
+        0.00035,
+        0.70194,
+        0.00401
+      ],
+      "errors": [],
+      "file": "VEL_F045_Chouelune.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Plumes fines",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Pelage fin",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Sève enchantée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Ivoire patiné",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.94192,
+        1.38,
+        0.51802
+      ],
+      "meshes": 1,
+      "min": [
+        -0.94122,
+        0.02388,
+        -0.51
+      ],
+      "ok": true,
+      "probes": 1474,
+      "size": [
+        1.88314,
+        1.35612,
+        1.02802
+      ],
+      "skeletons": 1,
+      "surfaces": 7,
+      "triangles": 22692,
+      "vertices": 13715,
+      "warnings": [],
+      "weighted_vertices": 13715
+    }
+  }
+]

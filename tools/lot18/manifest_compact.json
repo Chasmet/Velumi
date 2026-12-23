@@ -1,0 +1,652 @@
+[
+  {
+    "file": "VEL_A001_Coffre_ancien.glb",
+    "bytes": 312512,
+    "sha256": "2ac7a1913dd4ff24833b035ed810972244110adbc299c2d3440cdb2ff3e761a2",
+    "git_blob": "1bb9256e1a05a11737471d65d37d02de1a18529c",
+    "triangles": 2134,
+    "size": [
+      0.965,
+      0.75098,
+      0.68231
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A002_Caisse_marchand.glb",
+    "bytes": 244128,
+    "sha256": "9fa6e452ac4f1ad38180c737a44696338f622cee7a69474843805f7b2b46f025",
+    "git_blob": "fbc5d2bca65cc57c91c06deed346f3f7564c26fe",
+    "triangles": 2060,
+    "size": [
+      0.83,
+      0.7625,
+      0.894
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A003_Tonneau.glb",
+    "bytes": 212440,
+    "sha256": "ad8035687e710c40ae50123c9e0a17d363b30d920e64d02ae1751cf778149bbb",
+    "git_blob": "f5aac386c82c2b118ce3169ce9016555d2e7abaa",
+    "triangles": 1200,
+    "size": [
+      0.736,
+      0.8,
+      0.736
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A004_Panier_tresse.glb",
+    "bytes": 298264,
+    "sha256": "10552843c627da268edac1dfbfdee9ae3b000d29679f0d8e90b4534a63d30182",
+    "git_blob": "8412b66b514763dcafff5fa576a7065ac8d6fab7",
+    "triangles": 7112,
+    "size": [
+      0.65195,
+      0.676,
+      0.61095
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A005_Bourse_cuir.glb",
+    "bytes": 176028,
+    "sha256": "ad361c97d04c89616742d4872e584a4bb1fce24a6f477abe7ae023385c22ea52",
+    "git_blob": "a8576e600518852c7da899417765f1a237aeeaa3",
+    "triangles": 1260,
+    "size": [
+      0.39256,
+      0.42,
+      0.26611
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A006_Sac_exploration.glb",
+    "bytes": 151076,
+    "sha256": "5cea230b06adef4359b459eb40538676a4a6cdfcd0269c3d4672948fe484b482",
+    "git_blob": "5d51e5e24ff2fdd021427642a7d9c99489ab0ab0",
+    "triangles": 1868,
+    "size": [
+      0.51033,
+      0.58,
+      0.5795
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A007_Lanterne.glb",
+    "bytes": 136376,
+    "sha256": "6ed4d61e3d6aa6f8e5ba777dca9c1a3e09fb096978c8e42b5fee4b4f55681a5d",
+    "git_blob": "69ed470c4c0c4366480b4d54f80a05ad93efeb02",
+    "triangles": 1720,
+    "size": [
+      0.34,
+      0.568,
+      0.34
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A008_Torche.glb",
+    "bytes": 165840,
+    "sha256": "b366ffe81e4c95e85aa8cb4b45ada78ebae369ffdd3fafc1ce7c605bef1bfbba",
+    "git_blob": "ab16a57e788a670b0c40706afa800f05f510c934",
+    "triangles": 464,
+    "size": [
+      0.16,
+      0.7463,
+      0.16
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A009_Bougie.glb",
+    "bytes": 103836,
+    "sha256": "65b249e8d339ece0ffb2e1feb4ff4ee7fe3e2fcbb9a87cd1ae0d4b082ced4909",
+    "git_blob": "092fae90cddc7b861306ef8ff533c885b5312f65",
+    "triangles": 648,
+    "size": [
+      0.182,
+      0.372,
+      0.182
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A010_Feu_camp.glb",
+    "bytes": 273584,
+    "sha256": "81188214687230aa918127d5822cfbaa0a42404a200543287f012fd5ce2d410c",
+    "git_blob": "04057f960021a8dfd9c25ef855515b582737142a",
+    "triangles": 3050,
+    "size": [
+      0.54269,
+      0.40054,
+      0.5442
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A011_Elixir_soin.glb",
+    "bytes": 249368,
+    "sha256": "7a318df05ee9d59ec810ff0c95056a2689606a779b3fef81b419ecead299aaf5",
+    "git_blob": "91ca4ae99cbb17d3a63a50cf2a27692aa1cf57d9",
+    "triangles": 1368,
+    "size": [
+      0.32,
+      0.468,
+      0.32
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A012_Elixir_vigueur.glb",
+    "bytes": 236964,
+    "sha256": "ec187a5fa9fdc10f30834327dbd728d30033146bd7ff76faee3a17ea6ec4bc9f",
+    "git_blob": "78ed61ec098d76aa751f1467c1f2494609544e05",
+    "triangles": 3136,
+    "size": [
+      0.188,
+      0.549,
+      0.188
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A013_Elixir_energie.glb",
+    "bytes": 198616,
+    "sha256": "7383cd509b55077f1f14bc0b8108db3d8514811b37c75f9f52208625270c026c",
+    "git_blob": "90a784892c5b5dc7a4d4ccea0bff754961793c7e",
+    "triangles": 1412,
+    "size": [
+      0.44,
+      0.44,
+      0.44
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A014_Jarre.glb",
+    "bytes": 101264,
+    "sha256": "bb4dbfb8a672655e15d5a32191b7cbf1d7bb173cab6b29f6c4254dccfe6a9c05",
+    "git_blob": "d0941a7fce96c77ff4813e762f595dc67ac4b6ca",
+    "triangles": 1336,
+    "size": [
+      0.454,
+      0.4,
+      0.454
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A015_Cruche.glb",
+    "bytes": 99316,
+    "sha256": "e64946f5022fe55016151cd147d8cae34205c4520339d7ac9a84eda31d0084ea",
+    "git_blob": "5402ee4803b9777c61915be52cf0b7c265212764",
+    "triangles": 1208,
+    "size": [
+      0.495,
+      0.45,
+      0.36
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A016_Bol_bois.glb",
+    "bytes": 122288,
+    "sha256": "57003a1c2e6809fb6444e2ca0edf0476e74bed0216d68005a979269b42e09174",
+    "git_blob": "2eb930ac450ef8fb4c2271f0a2b50aca5ce7e21a",
+    "triangles": 1064,
+    "size": [
+      0.62,
+      0.19182,
+      0.62
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A017_Chaudron.glb",
+    "bytes": 133456,
+    "sha256": "3e7bb2128b3b3a51862b10b58984dd49fdbef38fea65d74a16add6d43eea6093",
+    "git_blob": "10b59998dadb423fa45b0905a81daefbd2d6832e",
+    "triangles": 1724,
+    "size": [
+      0.704,
+      0.59148,
+      0.56
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A018_Parchemin.glb",
+    "bytes": 175384,
+    "sha256": "8997363f3abaaad2148694186527ed955409a189430ba6c24e8785cacfbf342e",
+    "git_blob": "e02b1b67a6eeada7d21aa9f8c743e30804cbf748",
+    "triangles": 2088,
+    "size": [
+      0.596,
+      0.172,
+      0.172
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A019_Livre_runes.glb",
+    "bytes": 174276,
+    "sha256": "a2e82ec44e2f81ab41ce6737d29199e95b6ee02398bef0be67d07fd957b2b3e9",
+    "git_blob": "51cb4d2a263ed6fb38e470c52306812374d030a8",
+    "triangles": 908,
+    "size": [
+      0.434,
+      0.179,
+      0.51
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A020_Registre_quete.glb",
+    "bytes": 323756,
+    "sha256": "d76876c569d388cab8e2528bc9b7122fd669a81caa45c8562b53f8c681a68d66",
+    "git_blob": "f09be97f83a7a8181d24744e41a0d40697b1e43d",
+    "triangles": 1360,
+    "size": [
+      0.85,
+      0.0885,
+      0.556
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A021_Carte_foret.glb",
+    "bytes": 240712,
+    "sha256": "35b40086d51e23ed5b038721cc06a89104a901cbaffe811feea3efb11046d983",
+    "git_blob": "2beeb90194474f21f3b01565db85379ce54c69b8",
+    "triangles": 1274,
+    "size": [
+      0.62,
+      0.04451,
+      0.44356
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A022_Boussole.glb",
+    "bytes": 338348,
+    "sha256": "215c306efdf82a641f19216f6cd6538dd5799108e219a18d92079745692b0e74",
+    "git_blob": "afcda6a9780b905f0146b44efbf34d866e60ff1c",
+    "triangles": 4092,
+    "size": [
+      0.29,
+      0.1,
+      0.33285
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A023_Cle_ancienne.glb",
+    "bytes": 26756,
+    "sha256": "aca801a54db17a15257c0aebbf05aefad52109327703043dff8e16eed299fee5",
+    "git_blob": "06acfe1d5662b664845a2cc4ffdec867ee73cbd2",
+    "triangles": 784,
+    "size": [
+      0.236,
+      0.05062,
+      0.531
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A024_Piece_or.glb",
+    "bytes": 65600,
+    "sha256": "2005f394b9398a23e6fe6b13513dfb7231ed0346cdcb72bf1fa7208c09559c8b",
+    "git_blob": "0b561484e74824959be556ba20d5fbe139ef1318",
+    "triangles": 2104,
+    "size": [
+      0.22,
+      0.037,
+      0.22
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A025_Tas_pieces.glb",
+    "bytes": 72696,
+    "sha256": "8e740ff5c81feea652ba1aafc5548321f5815bda3bf1a6026ee0f9262342b1e3",
+    "git_blob": "6abe4db04233fb5df296cd7763349c487c2db9b8",
+    "triangles": 2304,
+    "size": [
+      0.39607,
+      0.144,
+      0.39377
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A026_Cristal_souffle.glb",
+    "bytes": 4256,
+    "sha256": "a55e6601d3942381c3a89912ed4b05cd18bfbe36c31c54b9a5dc6530a4b0459f",
+    "git_blob": "d0d7f246a6e21702815bf5bca5953a1110112528",
+    "triangles": 44,
+    "size": [
+      0.21,
+      0.31,
+      0.13856
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A027_Amas_cristaux.glb",
+    "bytes": 109740,
+    "sha256": "c692b10eb335c2536a63693b9d88fd5413248ec10390c909f8307c08a11eadbf",
+    "git_blob": "7118ea7373bd5a67568cb77e3a4fe69cefe72828",
+    "triangles": 524,
+    "size": [
+      0.54401,
+      0.37767,
+      0.44122
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A028_Minerai_dore.glb",
+    "bytes": 106804,
+    "sha256": "d5076538d18a45168f1f74357b65db86c3041c80788af1e0eb038c20a34df189",
+    "git_blob": "88d8fdb4a3d940afd18b9f8295c2293cfc91b406",
+    "triangles": 480,
+    "size": [
+      0.46132,
+      0.34778,
+      0.41565
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A029_Charbon.glb",
+    "bytes": 100244,
+    "sha256": "874bf52bea64cda356f8ae36dd7fa6f739a77e8c3048d24a0d6f44a1c89a7f6b",
+    "git_blob": "c729b0f4f1e46b5217411eb0b02426ff9db7d135",
+    "triangles": 576,
+    "size": [
+      0.42109,
+      0.22812,
+      0.39757
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A030_Fagot.glb",
+    "bytes": 197664,
+    "sha256": "b0b233d77f5eb5fdd45cd1ece7f2ffade24b50f11df4c1725143d8eed37a1202",
+    "git_blob": "1720fb63c42fc1371ddc88d818d37b939dd4c98b",
+    "triangles": 1384,
+    "size": [
+      0.34,
+      0.442,
+      0.72
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A031_Corde_enroulee.glb",
+    "bytes": 178260,
+    "sha256": "5578d95fe82982c8fb325cc718f42ec471f8b201a2c54caa873ff775ba144a72",
+    "git_blob": "830fad80f82db3490fe8991067eb2e43787fc64a",
+    "triangles": 4128,
+    "size": [
+      0.45639,
+      0.14213,
+      0.32014
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A032_Pomme.glb",
+    "bytes": 155920,
+    "sha256": "8fb6a1327717b56b29e04b2fe73351f39e1b2d4f275ee0f548b34bdf9b1ff516",
+    "git_blob": "cd8bb992e083c6fd5f966b8b14d65c59268a93c5",
+    "triangles": 540,
+    "size": [
+      0.20716,
+      0.29209,
+      0.19318
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A033_Pain.glb",
+    "bytes": 72816,
+    "sha256": "e546d6131aedfd5626586ab9003cb8f7cb53b4f596b50f913342e4f60bb8ab92",
+    "git_blob": "bec9b2d99b1a87261e33ec3bd45f339def1cbefd",
+    "triangles": 886,
+    "size": [
+      0.39781,
+      0.158,
+      0.20672
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A034_Baies_lune.glb",
+    "bytes": 199484,
+    "sha256": "a2a2c7003c2f06f3e495fcc596f16960530be063f7bbd69644973d6bf471804f",
+    "git_blob": "24d1abb18b3c1f9279b60cf20663019db4787f7a",
+    "triangles": 1840,
+    "size": [
+      0.18079,
+      0.19593,
+      0.1669
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A035_Champignon_comestible.glb",
+    "bytes": 89680,
+    "sha256": "85d02a42024b72388b44cec88929c3fd9d2d86f936f7a6732e816fb745f0265c",
+    "git_blob": "7dbe6c45baefb70485c28811574f4609abbc1f90",
+    "triangles": 1248,
+    "size": [
+      0.34,
+      0.28,
+      0.34
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A036_Graine_rare.glb",
+    "bytes": 70404,
+    "sha256": "1697a9704ef50ab6da45c5b97fbf4ea1952ae8a09156229be1207d7b4092a35d",
+    "git_blob": "550a20558b1a14bef24adbc44d93c058982d4be5",
+    "triangles": 640,
+    "size": [
+      0.28,
+      0.28,
+      0.24249
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A037_Lame_entrainement.glb",
+    "bytes": 187612,
+    "sha256": "138de5664164b930b76a25ffaf7e0d4cbe4f33404b3061bdee96900f6d2cfb90",
+    "git_blob": "71a014abc38a2baa6cd09ce6c35f1096b89af487",
+    "triangles": 492,
+    "size": [
+      0.25,
+      0.074,
+      0.769
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A038_Bouclier_foret.glb",
+    "bytes": 241556,
+    "sha256": "532c95391c3c6e099c8e01d1bc2fdb794325c962be256a516c298df5f3664218",
+    "git_blob": "6e4ac922aca7b54f790fdb03c0f750ca7638aadc",
+    "triangles": 2344,
+    "size": [
+      0.614,
+      0.1665,
+      0.614
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A039_Baton_voyage.glb",
+    "bytes": 271000,
+    "sha256": "b4cc8ab29856a4905992a0c02bd5cbbf144b2a80a95b54f20a589f980bfa23cd",
+    "git_blob": "d65afff2787a0dd2f6bfda29b780c8d6fd9c4a0c",
+    "triangles": 3516,
+    "size": [
+      0.2494,
+      1.33558,
+      0.11393
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A040_Maillet.glb",
+    "bytes": 193180,
+    "sha256": "d5d122bed4f90897637713b77efccb17d65c6cca57fab8c9f93c45c4eef53229",
+    "git_blob": "11268f38d88b81cf772b364d0c85f4773a79f5ce",
+    "triangles": 340,
+    "size": [
+      0.345,
+      0.6604,
+      0.14
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A041_Pioche.glb",
+    "bytes": 185812,
+    "sha256": "881fef4fc84f7bfd7cf3c83a5a761b6e190a20aa8fc633b923f7ccff3ec73060",
+    "git_blob": "33ce645cfb9329dca622ed9cd32a4909d4150845",
+    "triangles": 400,
+    "size": [
+      0.53894,
+      0.76658,
+      0.11603
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A042_Marteau_forge.glb",
+    "bytes": 188320,
+    "sha256": "4e35dab6b9b630ac58e9e04ae09c6571f10f3081f5c9647fd5e6c31a28e01432",
+    "git_blob": "ce264db041aebe392545e81b15b445e33c9e9844",
+    "triangles": 280,
+    "size": [
+      0.25,
+      0.7245,
+      0.19
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A043_Arrosoir.glb",
+    "bytes": 130404,
+    "sha256": "c4cb41b9e256203d53a5e92fea8eaf14066813c00a19d9a9df342dd57a53eff0",
+    "git_blob": "a0d93870923b9e695ebbe52dc52ffd31f865ddda",
+    "triangles": 1596,
+    "size": [
+      0.80536,
+      0.393,
+      0.42
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A044_Panneau_direction.glb",
+    "bytes": 190564,
+    "sha256": "0e784327e7bc09a1c462d7cbcfebf41d17f40c1d6df523c11e14d8b1533722ec",
+    "git_blob": "3701c18ae96c6eae3b045653f84cecb0da0399c4",
+    "triangles": 413,
+    "size": [
+      0.745,
+      1.28268,
+      0.1396
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A045_Table_rustique.glb",
+    "bytes": 139424,
+    "sha256": "954c2cdf4d95f5a6cf0c3a5d6c25e0c07834fa3034e67dab00c872acd85edc37",
+    "git_blob": "5b9e06c028e454045fcae3c440563e75bd0a38c9",
+    "triangles": 600,
+    "size": [
+      0.87,
+      0.585,
+      0.553
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A046_Banc_village.glb",
+    "bytes": 144260,
+    "sha256": "3bd47b523ddeeeef53b1b286d36ea01eb490d0551d6f790a915252b8972cd94c",
+    "git_blob": "0f3574935beb34e40f7b7b2c1277953c11ab4459",
+    "triangles": 660,
+    "size": [
+      0.91,
+      0.925,
+      0.385
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A047_Charrette.glb",
+    "bytes": 316456,
+    "sha256": "99826d5ee39539fd42bc63e70db5f9d14d899498fb5e2bbfa61e6ce41e8fd9fb",
+    "git_blob": "5608a99daae2bda5560a6027c6ef4a629e9123eb",
+    "triangles": 4068,
+    "size": [
+      0.93091,
+      0.606,
+      1.118
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A048_Barque.glb",
+    "bytes": 161224,
+    "sha256": "5f63d05fbeceac345fedaaa966a511344ed023d1114c6b506938d08a73f42f4a",
+    "git_blob": "012cb042bfcbf7432c59e8cd95ee7e8562b3f814",
+    "triangles": 2148,
+    "size": [
+      1.332,
+      0.36242,
+      2.61818
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A049_Rouleau_couchage.glb",
+    "bytes": 263752,
+    "sha256": "a190035337237791502c5739a5bc3ea7e8b480496cc60c5791c0a738d9a16436",
+    "git_blob": "0526ab026543f7013ad0c6c8d1639f9405199cb7",
+    "triangles": 4384,
+    "size": [
+      0.96,
+      0.378,
+      0.378
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_A050_Balise_quete.glb",
+    "bytes": 200416,
+    "sha256": "620ef3b7f12006271aea55330e8c1c9c8388381c7103e5c0e959ef4511423132",
+    "git_blob": "820fcee71f4764adcce493265f666d14412e3830",
+    "triangles": 816,
+    "size": [
+      0.53062,
+      1.23,
+      0.47223
+    ],
+    "clips": []
+  }
+]
