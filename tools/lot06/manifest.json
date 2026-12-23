@@ -1,0 +1,1080 @@
+[
+  {
+    "file": "VEL_B006_Abysmare.glb",
+    "bytes": 3388052,
+    "sha256": "711b21c90101bc4df0e0b0192e6ff2e79173a7ae61beab294bce9f6f95d8bffa",
+    "qa": {
+      "animated_clips": 7,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Idle_Guard",
+          "duration": 4.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.45373,
+          "moving_bones": 45,
+          "sample_max": [
+            2.88589,
+            3.43815,
+            2.94214
+          ],
+          "sample_min": [
+            -2.85751,
+            -0.3181,
+            -2.91469
+          ],
+          "tracks": 45
+        },
+        {
+          "advanced": true,
+          "clip": "Ink_Burst",
+          "duration": 2.6,
+          "end_gap": 0.0,
+          "max_sample_displacement": 2.58681,
+          "moving_bones": 45,
+          "sample_max": [
+            2.89791,
+            3.55271,
+            3.16438
+          ],
+          "sample_min": [
+            -2.86897,
+            -1.20335,
+            -3.0302
+          ],
+          "tracks": 46
+        },
+        {
+          "advanced": true,
+          "clip": "Maelstrom",
+          "duration": 3.3,
+          "end_gap": 0.0,
+          "max_sample_displacement": 3.6836,
+          "moving_bones": 45,
+          "sample_max": [
+            3.0549,
+            3.69864,
+            3.09649
+          ],
+          "sample_min": [
+            -2.81599,
+            -1.10499,
+            -2.85131
+          ],
+          "tracks": 46
+        },
+        {
+          "advanced": true,
+          "clip": "Patrol_Swim",
+          "duration": 2.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 2.81053,
+          "moving_bones": 45,
+          "sample_max": [
+            2.99597,
+            3.58784,
+            3.21424
+          ],
+          "sample_min": [
+            -3.05848,
+            -0.85586,
+            -3.09814
+          ],
+          "tracks": 45
+        },
+        {
+          "advanced": true,
+          "clip": "Roar",
+          "duration": 2.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.4531,
+          "moving_bones": 45,
+          "sample_max": [
+            2.88589,
+            3.43815,
+            2.94194
+          ],
+          "sample_min": [
+            -2.8573,
+            -0.31793,
+            -2.91467
+          ],
+          "tracks": 45
+        },
+        {
+          "advanced": true,
+          "clip": "Stagger",
+          "duration": 1.45,
+          "end_gap": 0.0,
+          "max_sample_displacement": 2.38485,
+          "moving_bones": 45,
+          "sample_max": [
+            2.61361,
+            3.3801,
+            2.86078
+          ],
+          "sample_min": [
+            -2.82005,
+            -0.45192,
+            -2.81926
+          ],
+          "tracks": 46
+        },
+        {
+          "advanced": true,
+          "clip": "Tentacle_Slam",
+          "duration": 2.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 2.3815,
+          "moving_bones": 45,
+          "sample_max": [
+            2.44736,
+            3.49781,
+            2.47932
+          ],
+          "sample_min": [
+            -2.85724,
+            -0.24734,
+            -2.91453
+          ],
+          "tracks": 45
+        }
+      ],
+      "bones": 45,
+      "center": [
+        0.0,
+        1.73964,
+        -0.06999
+      ],
+      "errors": [],
+      "file": "VEL_B006_Abysmare.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Peau marine satinée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Nacre polie",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Lueur abyssale",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Or marin ancien",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        2.58407,
+        3.38039,
+        2.52409
+      ],
+      "meshes": 1,
+      "min": [
+        -2.58407,
+        0.09889,
+        -2.66407
+      ],
+      "ok": true,
+      "probes": 1522,
+      "size": [
+        5.16814,
+        3.28151,
+        5.18816
+      ],
+      "skeletons": 1,
+      "surfaces": 7,
+      "triangles": 62966,
+      "vertices": 39800,
+      "warnings": [],
+      "weighted_vertices": 39800
+    }
+  },
+  {
+    "file": "VEL_E004_Portail_des_Nacres.glb",
+    "bytes": 1973524,
+    "sha256": "0ec3f845708114a1655e18017579b999ff1030489a2085fd440696f7ed10853c",
+    "qa": {
+      "animated_clips": 3,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Activate",
+          "duration": 3.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.74905,
+          "moving_bones": 16,
+          "sample_max": [
+            2.27168,
+            3.48,
+            0.77605
+          ],
+          "sample_min": [
+            -2.27168,
+            -0.04,
+            -0.61636
+          ],
+          "tracks": 24
+        },
+        {
+          "advanced": true,
+          "clip": "Current",
+          "duration": 3.1,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.3737,
+          "moving_bones": 16,
+          "sample_max": [
+            2.27166,
+            3.48,
+            0.77605
+          ],
+          "sample_min": [
+            -2.27166,
+            -0.04,
+            -0.61636
+          ],
+          "tracks": 24
+        },
+        {
+          "advanced": true,
+          "clip": "Idle_Glow",
+          "duration": 4.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.37376,
+          "moving_bones": 16,
+          "sample_max": [
+            2.27168,
+            3.48,
+            0.77605
+          ],
+          "sample_min": [
+            -2.27168,
+            -0.04,
+            -0.61636
+          ],
+          "tracks": 24
+        }
+      ],
+      "bones": 17,
+      "center": [
+        0.0,
+        1.72013,
+        0.00469
+      ],
+      "errors": [],
+      "file": "VEL_E004_Portail_des_Nacres.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Ardoise minérale",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Or marin ancien",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Lueur abyssale",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Corail poreux",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Nacre polie",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Feuillage",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        2.20852,
+        3.48026,
+        0.77605
+      ],
+      "meshes": 1,
+      "min": [
+        -2.20852,
+        -0.04,
+        -0.76668
+      ],
+      "ok": true,
+      "probes": 1586,
+      "size": [
+        4.41703,
+        3.52026,
+        1.54273
+      ],
+      "skeletons": 1,
+      "surfaces": 7,
+      "triangles": 38092,
+      "vertices": 23263,
+      "warnings": [],
+      "weighted_vertices": 23263
+    }
+  },
+  {
+    "file": "VEL_F013_Nacraya.glb",
+    "bytes": 1166000,
+    "sha256": "58b1cb22460ee7b80177318c1515720b332adc85dda253f75dec025b916bbddb",
+    "qa": {
+      "animated_clips": 5,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Dive",
+          "duration": 2.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.6066,
+          "moving_bones": 13,
+          "sample_max": [
+            2.15031,
+            1.86701,
+            1.1079
+          ],
+          "sample_min": [
+            -2.15896,
+            -0.38814,
+            -2.32511
+          ],
+          "tracks": 14
+        },
+        {
+          "advanced": true,
+          "clip": "Glide",
+          "duration": 3.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.82061,
+          "moving_bones": 13,
+          "sample_max": [
+            2.15359,
+            1.64015,
+            1.13713
+          ],
+          "sample_min": [
+            -2.1613,
+            0.5787,
+            -2.06547
+          ],
+          "tracks": 13
+        },
+        {
+          "advanced": true,
+          "clip": "Idle_Float",
+          "duration": 4.0,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.12872,
+          "moving_bones": 13,
+          "sample_max": [
+            2.15032,
+            1.88403,
+            1.13713
+          ],
+          "sample_min": [
+            -2.15895,
+            0.43402,
+            -2.06547
+          ],
+          "tracks": 13
+        },
+        {
+          "advanced": true,
+          "clip": "Swim",
+          "duration": 1.8,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.53004,
+          "moving_bones": 13,
+          "sample_max": [
+            2.15399,
+            2.11689,
+            1.13711
+          ],
+          "sample_min": [
+            -2.15293,
+            0.10934,
+            -2.06547
+          ],
+          "tracks": 13
+        },
+        {
+          "advanced": true,
+          "clip": "Turn",
+          "duration": 2.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 1.93408,
+          "moving_bones": 13,
+          "sample_max": [
+            2.15032,
+            1.88404,
+            1.22034
+          ],
+          "sample_min": [
+            -2.15895,
+            0.43466,
+            -2.06547
+          ],
+          "tracks": 14
+        }
+      ],
+      "bones": 13,
+      "center": [
+        0.0,
+        0.96,
+        -0.50041
+      ],
+      "errors": [],
+      "file": "VEL_F013_Nacraya.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Peau marine satinée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Nacre polie",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Lueur abyssale",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Membrane irisée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        2.12,
+        1.245,
+        1.09934
+      ],
+      "meshes": 1,
+      "min": [
+        -2.12,
+        0.675,
+        -2.10016
+      ],
+      "ok": true,
+      "probes": 1656,
+      "size": [
+        4.24,
+        0.57,
+        3.1995
+      ],
+      "skeletons": 1,
+      "surfaces": 8,
+      "triangles": 20722,
+      "vertices": 12134,
+      "warnings": [],
+      "weighted_vertices": 12134
+    }
+  },
+  {
+    "file": "VEL_F014_Coralin.glb",
+    "bytes": 1073228,
+    "sha256": "67c41192ab276eac34c3675cc8c847a3d782114dfd72759e860894097b2eb84b",
+    "qa": {
+      "animated_clips": 5,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Curious",
+          "duration": 2.4,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.27503,
+          "moving_bones": 12,
+          "sample_max": [
+            0.47759,
+            1.96455,
+            0.71183
+          ],
+          "sample_min": [
+            -0.52942,
+            -0.14312,
+            -0.6318
+          ],
+          "tracks": 12
+        },
+        {
+          "advanced": true,
+          "clip": "Dash",
+          "duration": 1.2,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.68818,
+          "moving_bones": 12,
+          "sample_max": [
+            0.49512,
+            1.98759,
+            0.8581
+          ],
+          "sample_min": [
+            -0.49512,
+            -0.08728,
+            -0.62593
+          ],
+          "tracks": 12
+        },
+        {
+          "advanced": true,
+          "clip": "Hide",
+          "duration": 2.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.253,
+          "moving_bones": 12,
+          "sample_max": [
+            0.47874,
+            1.99416,
+            0.71778
+          ],
+          "sample_min": [
+            -0.53457,
+            -0.14624,
+            -0.6318
+          ],
+          "tracks": 12
+        },
+        {
+          "advanced": true,
+          "clip": "Idle_Float",
+          "duration": 3.6,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.27515,
+          "moving_bones": 12,
+          "sample_max": [
+            0.4776,
+            1.99471,
+            0.6952
+          ],
+          "sample_min": [
+            -0.52954,
+            -0.14315,
+            -0.63181
+          ],
+          "tracks": 12
+        },
+        {
+          "advanced": true,
+          "clip": "Swim",
+          "duration": 1.6,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.31965,
+          "moving_bones": 12,
+          "sample_max": [
+            0.49833,
+            1.99458,
+            0.69518
+          ],
+          "sample_min": [
+            -0.5454,
+            -0.14306,
+            -0.6318
+          ],
+          "tracks": 12
+        }
+      ],
+      "bones": 12,
+      "center": [
+        0.0,
+        0.89211,
+        0.02143
+      ],
+      "errors": [],
+      "file": "VEL_F014_Coralin.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Peau marine satinée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Nacre polie",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Or marin ancien",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Membrane irisée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Lueur abyssale",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.45382,
+        1.88575,
+        0.6716
+      ],
+      "meshes": 1,
+      "min": [
+        -0.45382,
+        -0.10153,
+        -0.62875
+      ],
+      "ok": true,
+      "probes": 1694,
+      "size": [
+        0.90765,
+        1.98728,
+        1.30036
+      ],
+      "skeletons": 1,
+      "surfaces": 9,
+      "triangles": 16728,
+      "vertices": 9784,
+      "warnings": [],
+      "weighted_vertices": 9784
+    }
+  },
+  {
+    "file": "VEL_F015_Lanterelle.glb",
+    "bytes": 1236308,
+    "sha256": "5e3ccdb5d1f3eba5b46fadab1ff82563f17734f436fcf0e087324cb52ff5d7e9",
+    "qa": {
+      "animated_clips": 5,
+      "animations": [
+        {
+          "advanced": true,
+          "clip": "Dash",
+          "duration": 1.25,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.85161,
+          "moving_bones": 10,
+          "sample_max": [
+            0.69966,
+            1.48094,
+            1.16257
+          ],
+          "sample_min": [
+            -0.71489,
+            0.21728,
+            -1.18903
+          ],
+          "tracks": 11
+        },
+        {
+          "advanced": true,
+          "clip": "Idle_Float",
+          "duration": 3.8,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.56577,
+          "moving_bones": 10,
+          "sample_max": [
+            0.70001,
+            1.4054,
+            0.83941
+          ],
+          "sample_min": [
+            -0.7153,
+            0.10514,
+            -1.20194
+          ],
+          "tracks": 11
+        },
+        {
+          "advanced": true,
+          "clip": "Lure_Pulse",
+          "duration": 2.7,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.56573,
+          "moving_bones": 10,
+          "sample_max": [
+            0.69999,
+            1.45204,
+            0.86062
+          ],
+          "sample_min": [
+            -0.71529,
+            0.10512,
+            -1.20196
+          ],
+          "tracks": 11
+        },
+        {
+          "advanced": true,
+          "clip": "Nibble",
+          "duration": 1.6,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.56568,
+          "moving_bones": 10,
+          "sample_max": [
+            0.69997,
+            1.40537,
+            0.83932
+          ],
+          "sample_min": [
+            -0.71525,
+            0.10529,
+            -1.20194
+          ],
+          "tracks": 11
+        },
+        {
+          "advanced": true,
+          "clip": "Swim",
+          "duration": 1.5,
+          "end_gap": 0.0,
+          "max_sample_displacement": 0.5659,
+          "moving_bones": 10,
+          "sample_max": [
+            0.69986,
+            1.40529,
+            0.8393
+          ],
+          "sample_min": [
+            -0.71513,
+            0.10526,
+            -1.202
+          ],
+          "tracks": 11
+        }
+      ],
+      "bones": 10,
+      "center": [
+        -0.00052,
+        0.76645,
+        -0.21799
+      ],
+      "errors": [],
+      "file": "VEL_F015_Lanterelle.glb",
+      "materials": [
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Peau marine satinée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Nacre polie",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Obsidienne",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Iris vivant",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Reflet humide",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {
+            "albedo": [
+              512,
+              512
+            ]
+          },
+          "name": "Membrane irisée",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": false,
+          "maps": {},
+          "name": "Veines dorées",
+          "vertex_color": true
+        },
+        {
+          "class": "StandardMaterial3D",
+          "emissive": true,
+          "maps": {},
+          "name": "Lueur abyssale",
+          "vertex_color": true
+        }
+      ],
+      "max": [
+        0.65557,
+        1.34735,
+        0.78505
+      ],
+      "meshes": 1,
+      "min": [
+        -0.65661,
+        0.18554,
+        -1.22103
+      ],
+      "ok": true,
+      "probes": 1813,
+      "size": [
+        1.31218,
+        1.16181,
+        2.00607
+      ],
+      "skeletons": 1,
+      "surfaces": 8,
+      "triangles": 22558,
+      "vertices": 13776,
+      "warnings": [],
+      "weighted_vertices": 13776
+    }
+  }
+]
