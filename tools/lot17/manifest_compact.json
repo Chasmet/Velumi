@@ -1,0 +1,327 @@
+[
+  {
+    "file": "VEL_E011_Arche_moussue.glb",
+    "bytes": 271228,
+    "sha256": "f57384227e2186816c3d76ae8fb5cf820493a2076aa389cb5395800dc0749ee3",
+    "git_blob": "9419b81a6c482aa5dc6103bbb704c202c49e9081",
+    "triangles": 3092,
+    "size": [
+      3.55927,
+      3.07512,
+      1.06982
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E012_Arche_effondree.glb",
+    "bytes": 316264,
+    "sha256": "45dd769ee9aee738560403d27d20a1d3e712d6ab6ec62f6f8d194832724b890b",
+    "git_blob": "b264627d9e6148097570f90b8a0cd8b774786965",
+    "triangles": 4696,
+    "size": [
+      3.19261,
+      2.35984,
+      1.90342
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E013_Pilier_antique.glb",
+    "bytes": 189540,
+    "sha256": "6dbef44649c08be929fcfd71173f557ac5bd0e64841473f071f2a3e638dca0c3",
+    "git_blob": "c472c7805864ce4528a80a6b17298541b91d9969",
+    "triangles": 940,
+    "size": [
+      0.95652,
+      2.985,
+      0.95652
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E014_Mur_ruine.glb",
+    "bytes": 345592,
+    "sha256": "6088e9c302c6aeb09c700beb1fa670029be2c49c5594a63f4e71c8edba301a7e",
+    "git_blob": "e9a9b30e65abd5fe846c58d78d43c7c91f7fa573",
+    "triangles": 5200,
+    "size": [
+      3.50501,
+      1.69945,
+      1.05508
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E015_Escalier_pierre.glb",
+    "bytes": 328288,
+    "sha256": "a3b6c099c4373346f507361b344eec346368f8717b2603f2e894cd86f779ed39",
+    "git_blob": "f3d5514a23e6e6b8d40942e688e10f7568671965",
+    "triangles": 3480,
+    "size": [
+      2.087,
+      2.20826,
+      3.548
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E016_Pont_voute.glb",
+    "bytes": 479980,
+    "sha256": "9ed5abb723ce358bf60b29c310ddae9d7cced7ec9c1f4d756be60218d6ce47ea",
+    "git_blob": "636ee5254f83fcb3c82b1d6ecca83bcc44dfc2e1",
+    "triangles": 5352,
+    "size": [
+      5.38621,
+      2.55,
+      2.87107
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E017_Estrade_rituelle.glb",
+    "bytes": 382804,
+    "sha256": "e62dd260c9b12d2543640c7a5c044778eed3a2e0e385c186da95195408407ca4",
+    "git_blob": "08006635f70e5f51c1edb9e553c3e049ae72bd82",
+    "triangles": 3500,
+    "size": [
+      4.25424,
+      1.685,
+      3.87916
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E018_Entree_grotte.glb",
+    "bytes": 236584,
+    "sha256": "bb11059a9104c125523dc2d40a30ec8a9567cf48f1d7392393e8e833b1c838f6",
+    "git_blob": "700aa2bd0bed977898bd921b14b5c622c2c327b3",
+    "triangles": 3584,
+    "size": [
+      5.72034,
+      2.88542,
+      2.52268
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E019_Cascade_rocheuse.glb",
+    "bytes": 246688,
+    "sha256": "98ab96d0111d6c6db829ae85d44384291f2665f0cbf81f179a6aa2f574288c55",
+    "git_blob": "962939acf38323a6aaaf9ad104b3158a37b36722",
+    "triangles": 5768,
+    "size": [
+      3.43255,
+      2.62721,
+      3.53215
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E020_Maison_forestiere.glb",
+    "bytes": 817796,
+    "sha256": "0ade804dc01346e81c930af9cabc57c107888c3df80a9595c54caabc2884f4a9",
+    "git_blob": "4a5295d1ea822d71d0286fa77fcb9f4bd961e77b",
+    "triangles": 7960,
+    "size": [
+      3.19681,
+      3.49,
+      3.47
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E021_Abri_des_bois.glb",
+    "bytes": 907560,
+    "sha256": "9d4252869b6877ff81e154e763b8cb8e10d328befeb55e86a057573bac4e41cf",
+    "git_blob": "b6260f4819079843d1c346f43803076aecd492fd",
+    "triangles": 13340,
+    "size": [
+      2.74884,
+      2.93,
+      3.32
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E022_Atelier_forgeron.glb",
+    "bytes": 1031236,
+    "sha256": "1fcdcfc1f3dce737fc576dfe4c787901d05c80083a1c84c7f6fcc5c8f4800ec7",
+    "git_blob": "e538661a5bcc2ce6151878534958808e35dee78b",
+    "triangles": 11180,
+    "size": [
+      3.59464,
+      3.925,
+      4.42835
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E023_Passerelle_cordes.glb",
+    "bytes": 296428,
+    "sha256": "957c420e1a5577455beacf59aa729d01c38a10b435fd28acc67bf1345d40f409",
+    "git_blob": "dce7545c560ce4ae42566c93eba20c4660cc9f4e",
+    "triangles": 2996,
+    "size": [
+      1.9264,
+      1.26085,
+      4.40693
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E024_Cloture_village.glb",
+    "bytes": 195608,
+    "sha256": "6276648b5d2274bbff325936ed2308e87c45260843400ba185d0a47f27d17c14",
+    "git_blob": "e21c2003ab46929391fd06a200abeab99c11e61d",
+    "triangles": 1200,
+    "size": [
+      3.25,
+      1.23,
+      0.2616
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E025_Portail_bois.glb",
+    "bytes": 203504,
+    "sha256": "2336375d77ee792794e51a84587cd41edd1d2dbd9206eb0de6e919d920aa3398",
+    "git_blob": "dad4848b41543d439aa4842680d4e1b01560c6c1",
+    "triangles": 1460,
+    "size": [
+      2.69,
+      2.565,
+      0.36
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E026_Ponton_riviere.glb",
+    "bytes": 326304,
+    "sha256": "e393d5d6fdefc17023d2bcd3f772f7ae9ee638bc1c06696dab04849ae3892889",
+    "git_blob": "b7b953b3e5d01420b13768a7b151ecbb1a274615",
+    "triangles": 2820,
+    "size": [
+      2.176,
+      1.56,
+      4.775
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E027_Tour_guet.glb",
+    "bytes": 875248,
+    "sha256": "43dd14df4906426ec5f67b30013daad7f999bae2445978788598f75746aa5db3",
+    "git_blob": "4cf2ced70c83c13ce7b584eef63e34cfa1d0b7e9",
+    "triangles": 10180,
+    "size": [
+      3.04617,
+      5.87347,
+      3.952
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E028_Autel_cristal.glb",
+    "bytes": 357036,
+    "sha256": "981a3d92abb63f15ab9f9ea88272d304c25b85c1bcd855953cfb7f134d003bf2",
+    "git_blob": "faed722ea9e23e384b1d882230f53f4703c565f6",
+    "triangles": 4036,
+    "size": [
+      2.34871,
+      3.00356,
+      2.00796
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E029_Gue_pierres.glb",
+    "bytes": 209820,
+    "sha256": "5c1785900af6263cea42b7279b2f657499e5a84eed01a9c6dd345053f220d9c8",
+    "git_blob": "1cbcb82f7e3fcc134a7feb96b78b233dd1ec7367",
+    "triangles": 2632,
+    "size": [
+      1.759,
+      0.31012,
+      4.53912
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E030_Bloc_eboulis.glb",
+    "bytes": 317200,
+    "sha256": "c4e9247b4c0e6eff5e929a5201640b1622cd3566447026d3e72e15efdf60ea2d",
+    "git_blob": "911f1f96be79697cd0bc3af1f35b338dee36db0d",
+    "triangles": 5952,
+    "size": [
+      3.86127,
+      0.97522,
+      2.84813
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E031_Tronc_traversant.glb",
+    "bytes": 257596,
+    "sha256": "15dffc2f26dfa6995a79fbc6449892b334324eed7d81e3c97346ea6a032b522b",
+    "git_blob": "424ee5b81e2bf982363e6ca2c343405ed5c0365d",
+    "triangles": 3328,
+    "size": [
+      5.15,
+      0.90983,
+      1.17
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E032_Galerie_grotte.glb",
+    "bytes": 380524,
+    "sha256": "a0e181ead3110b0a726a3e8a7ea0ab9e6c9a78f4b82d2be05f966c0559888d6a",
+    "git_blob": "f10d1b2d839f5a0ae96ab206bd2715f28e28239a",
+    "triangles": 9936,
+    "size": [
+      5.06623,
+      2.80419,
+      5.00519
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E033_Fenetre_ruines.glb",
+    "bytes": 435172,
+    "sha256": "3bac8751c9e12e14b1205bbc0f62bb2cb2027aa3ff39ce78532f2b6e65f740b7",
+    "git_blob": "708826000b867d2fe815a329e127bc508a641b01",
+    "triangles": 5452,
+    "size": [
+      2.72602,
+      3.261,
+      0.72563
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E034_Maison_terrasse.glb",
+    "bytes": 1342024,
+    "sha256": "45935a264e467aef20e5859b8c502429e6355bcf0d27153cad15613ba91ba561",
+    "git_blob": "89cca4221952b1895d36635d5bfa0a8fc0aecd37",
+    "triangles": 14540,
+    "size": [
+      3.44543,
+      3.54,
+      4.77
+    ],
+    "clips": []
+  },
+  {
+    "file": "VEL_E035_Segment_riviere.glb",
+    "bytes": 680524,
+    "sha256": "d4b6fe17b3e5a6c155f431c70448e835f4e79d4b60e3908a9cb5dade5bc3489b",
+    "git_blob": "d3dad5599b19e19ff8c04035103a6c442c8049ea",
+    "triangles": 18360,
+    "size": [
+      5.48518,
+      1.27386,
+      6.80974
+    ],
+    "clips": []
+  }
+]

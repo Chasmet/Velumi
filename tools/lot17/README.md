@@ -1,0 +1,2 @@
+# Lot 17 - Décors modulaires
+25 GLB statiques originaux, IDs E011-E035. Maillage autonome, matériaux et textures inclus. Dimensions en mètres. Contrôles Godot 4.8 (runtime) et deux angles Blender. Aucune animation requise; portes, eau, collisions, shaders et navigation seront ajoutés par Godot au montage de scène. La cascade et la rivière sont des représentations stylisées sans simulation physique. Le héros officiel n'est pas modifié.
