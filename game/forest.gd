@@ -1,5 +1,7 @@
 extends Node3D
 ## La vallée est décrite en mètres. t avance vers le nord, soit -Z.
+var chapter:=1
+var zone
 var rng:=RandomNumberGenerator.new()
 var blockers:Array[Vector4]=[]
 var mats:Array[ShaderMaterial]=[]
@@ -24,12 +26,18 @@ const BASED="res://nature/"
 func r(a,b):
  return rng.randf_range(a,b)
 func path(t):
+ if zone: return zone.path(t)
  return 1.65*sin(t*.169)-.45*sin(t*.38)
 func brook(t):
  return -3.32+.77*cos(.31*t)+.64*sin(.122*t)
 func ridge(t):
+ if zone: return zone.ridge(t)
  return .62*smoothstep(3.,10.,t)+.48*smoothstep(16.,21.,t)+3.9*smoothstep(34.,50.,t)-4.5*smoothstep(51.,61.,t)+.55*smoothstep(72.,79.,t)
+func depth(x,t):
+ if zone: return zone.depth(x,t)
+ return maxf(0.,ridge(t)-.265-floor_y(x,t))
 func ground(x,t):
+ if zone: return zone.ground(x,t)
  var u=absf(x-brook(t))
  var side=absf(x-path(t))
  var rough=sin(.91*x+.6*t)*.045+sin(.97*t-.23*x)*.06+sin(2.46*x+2.35*t)*.017
@@ -38,7 +46,7 @@ func ground(x,t):
  if t>28 and t<36: slope*=smoothstep(.0,4.,absf(t-32.))
  return ridge(t)+lerpf(-.5,rough+slope,bank)
 func floor_y(x,t):
- if absf(t-32.)<.89 and x>-5.92 and x<-.55: return maxf(ground(x,t),ridge(t)+.15)
+ if chapter==1 and absf(t-32.)<.89 and x>-5.92 and x<-.55: return maxf(ground(x,t),ridge(t)+.15)
  return ground(x,t)
 func at(x,t,dy=0.):
  return Vector3(x,floor_y(x,t)+dy,-t)
@@ -138,6 +146,10 @@ func setup():
  sun.shadow_opacity=.74
  sun.shadow_normal_bias=1.1
  add_child(sun)
+ if chapter>1:
+  zone=preload("res://biomes.gd").new()
+  zone.setup(self,chapter)
+  return
  terrain()
  flora()
  ruins()
@@ -425,6 +437,9 @@ func ambience():
  add_child(motes)
 func living(p,dt):
  clock+=dt
+ if zone:
+  zone.living(p,dt)
+  return
  motes.position=Vector3(0.,p.y*.6,roundf(p.z/10.)*10.)+Vector3(.54*sin(.59*clock),.24*cos(clock),.3*sin(clock))
  for pair in wings:
   var a=pair[0]

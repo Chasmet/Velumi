@@ -94,7 +94,11 @@ func sync(state: Dictionary) -> void:
 		state.get("objective"),int(float(state.get("distance",0.0))*10),int(float(state.get("angle",0.0))*80),
 		state.get("essence"),state.get("air"),state.get("sprint"),state.get("speaker"),state.get("speech"),state.get("boss_hp"),
 		state.get("sound"),state.get("toast"),state.get("title"),state.get("player_uv") if next=="map" else null,
-		state.get("goal_uv") if next=="map" else null])
+		state.get("goal_uv") if next=="map" else null, state.get("chapter"),state.get("mission"),state.get("boss"),
+		state.get("slots") if next=="home" else null,state.get("difficulty"),state.get("resources"),
+		state.get("optional") if next=="bag" else null,state.get("ending"),
+		state.get("auto_update"),state.get("version"),state.get("can_update"),state.get("downloading"),
+		state.get("update_status"),state.get("update_notes") if next=="settings" else null])
 	if _signature != sig:
 		_signature = sig
 		queue_redraw()
@@ -208,7 +212,7 @@ func _txt(s: String, x: float,y: float, w: float, px: int, color: Color,align :=
 	draw_string(f,pt+Vector2(0,1.3),t,align,w,fs,Color("00000080"))
 	draw_string(f,pt,t,align,w,fs,color)
 
-func _paragraph(s: String,y: float,room: float,px: int,w := 600.) -> void:
+func _paragraph(s: String,y: float,room: float,px: int,w := 600.,ink := WHITE) -> void:
 	var lines := PackedStringArray()
 	var fs := px
 	while fs>=13:
@@ -227,7 +231,7 @@ func _paragraph(s: String,y: float,room: float,px: int,w := 600.) -> void:
 			break
 		fs -= 1
 	for i in lines.size():
-		_txt(lines[i],(720.-w)*.5,y+(i-(lines.size()-1)*.5)*fs*1.35,w,fs,WHITE)
+		_txt(lines[i],(720.-w)*.5,y+(i-(lines.size()-1)*.5)*fs*1.35,w,fs,ink)
 
 func _capsule(a: Vector2,b: Vector2,w: float,col: Color) -> void:
 	if a.distance_to(b)>.01:
@@ -263,7 +267,14 @@ func _draw() -> void:
 	draw_rect(Rect2(0,h0,size.x,size.y-h0),Color("081613"))
 	draw_set_transform(_origin,0.,Vector2.ONE*_zoom)
 	draw_texture_rect(_skin.pad,Rect2(0,0,720,_h),false)
-	draw_texture_rect(_skin.top,Rect2(0,0,720,119),false)
+	var heading := 119.
+	if _mode=="home":
+		heading = 132.+(_h-484.)*.28
+	if _mode=="bag":
+		heading = 133.+(_h-484.)*.195
+	if _mode=="settings":
+		heading = 76.
+	draw_texture_rect(_skin.top,Rect2(0,0,720,heading),false)
 	# Mirrored inlaid twigs define the panel boundary and avoid labels.
 	for side in [-1,1]:
 		var x: float = 360.+side*349.
@@ -273,7 +284,7 @@ func _draw() -> void:
 		_stroke([Vector2(x,198),a,b,c,Vector2(360.+side*42.,_h-17.)],Color("365147"),1.25)
 		_sprig(b,Vector2(-side*90.,21.),side,Color("36564a"))
 		_sprig(a,Vector2(-side*4.,-66.),-side,Color("27443c"))
-		_sprig(Vector2(360.+side*9.,_h-19.),Vector2(side*88.,-8.),side,Color("345a4d"))
+		_sprig(Vector2(360.+side*9.,_h-19.),Vector2(side*88.,-8. if _mode=="game" else 0.),side,Color("345a4d"))
 		_line(Vector2(360.+side*26.,7.),Vector2(360.+side*360.,7.),DULL,1.2)
 		_line(Vector2(360.+side*12.,5.),Vector2(360.+side*134.,5.),Color("86c7ac"),1.6)
 	_line(Vector2(0,2.),Vector2(720,2.),GOLD,2.4)
@@ -337,7 +348,7 @@ func _status() -> void:
 	if message!="":
 		_txt(message,82,145,602,23,TEAL,LEFT,true)
 	elif boss>=0:
-		_txt(str(_state.get("objective","Bramor")),82,145,342,22,WHITE,LEFT,true)
+		_txt(str(_state.get("boss",_state.get("objective","Bramor"))),82,145,342,22,WHITE,LEFT,true)
 		_bar(452,145,180,boss,Color("d57554"),11.)
 		_txt(str(boss)+" %",642,145,64,16,WHITE)
 	else:
@@ -470,8 +481,9 @@ func _icon(id: String,c: Vector2,r: float,col: Color) -> void:
 			_line(Vector2(-2,4),Vector2(7,0),INK,2.)
 	draw_set_transform(_origin,0.,Vector2.ONE*_zoom)
 
-func _option(id: String,word: String,x: float,y: float,w: float,accent := false) -> void:
-	_buttons[id] = Rect2(x,y-38,w,76)
+func _option(id: String,word: String,x: float,y: float,w: float,accent := false,enabled := true) -> void:
+	if enabled:
+		_buttons[id] = Rect2(x,y-37,w,74)
 	var a := Rect2(x+4,y-32,w-8,64)
 	var pressed := _held.values().has(id)
 	var active := accent or pressed
@@ -480,24 +492,259 @@ func _option(id: String,word: String,x: float,y: float,w: float,accent := false)
 	shade.set_border_width_all(2)
 	shade.bg_color = Color("214f43") if active else Color("162e29")
 	shade.border_color = Color("74c6a9") if active else Color("837a55")
+	if not enabled:
+		shade.bg_color = INK
+		shade.border_color = EDGE
 	shade.anti_aliasing = true
 	draw_style_box(shade,a)
-	_txt(word,x+12,y,w-24,24,WHITE if active else SAND,CENTRE,true)
+	var tint := (WHITE if active else SAND) if enabled else DIM
+	if id=="difficulty":
+		_txt("Difficulté",x+16,y-14,w-65,17,GOLD,CENTRE,true)
+		_txt(word,x+16,y+10,w-65,23,tint,CENTRE,true)
+		var at := Vector2(x+w-35,y)
+		_ring(at,10.5,TEAL,2.4,.48,5.95)
+		_shape([at+Vector2(4,-4),at+Vector2(15,-9),at+Vector2(12,1)],TEAL)
+	else:
+		_txt(word,x+12,y,w-24,24,tint,CENTRE,true)
+	if id=="settings" and (_state.get("can_update",false) or _state.get("downloading",false)):
+		var badge := Vector2(x+w-12.,y-25.)
+		draw_circle(badge,10.,INK,true,-1,true)
+		draw_circle(badge,7.,TEAL,true,-1,true)
+
+# Lettrage dessiné pour garder les empattements identiques sur chaque appareil.
+func _lettering(center: Vector2,k: float,ink: Color) -> void:
+	draw_set_transform(_origin+(center-Vector2(166.*k,0.))*_zoom,0.,Vector2.ONE*_zoom*k)
+	for mark in [[7,19],[46,15],[69,16],[126,19],[178,19],[217,15],[242,15],[290,19],[325,19]]:
+		var x := float(mark[0])
+		_line(Vector2(x-mark[1]*.5,-25),Vector2(x+mark[1]*.5,-25),ink,2.2)
+	for x in [242,290,325]:
+		_line(Vector2(x-10,25),Vector2(x+10,25),ink,2.2)
+	# V
+	_shape([Vector2(3,-25),Vector2(11,-25),Vector2(30,18),Vector2(26,28)],ink)
+	_line(Vector2(46,-25),Vector2(26,27),ink,3.3)
+	# E et L
+	for x in [69.,126.]:
+		_line(Vector2(x,-25),Vector2(x,25),ink,7.)
+		_line(Vector2(x-9,25),Vector2(x+31,25),ink,3.)
+		_shape([Vector2(x+25,25),Vector2(x+33,14),Vector2(x+31,26)],ink)
+	_line(Vector2(69,-25),Vector2(99,-25),ink,3.)
+	_shape([Vector2(92,-25),Vector2(99,-26),Vector2(101,-15)],ink)
+	_line(Vector2(69,-1),Vector2(93,-1),ink,3.)
+	_line(Vector2(94,-8),Vector2(94,6),ink,2.5)
+	# U
+	var curve := [Vector2(174.5,-25),Vector2(181.5,-25)]
+	for i in 25:
+		var v := Vector2.from_angle(PI*(1.-i/24.))
+		curve.append(Vector2(198.425,6.)+v*16.925)
+	curve.append(Vector2(215.35,-25))
+	curve.append(Vector2(218.65,-25))
+	for i in 25:
+		var v := Vector2.from_angle(PI*i/24.)
+		curve.append(Vector2(196.575,6.)+v*Vector2(22.075,20.7))
+	_shape(curve,ink)
+	# M et I
+	_line(Vector2(242,-25),Vector2(242,25),ink,3.3)
+	_shape([Vector2(241,-25),Vector2(249,-25),Vector2(268,17),Vector2(265,26)],ink)
+	_line(Vector2(265,24),Vector2(288,-25),ink,3.3)
+	for x in [290,325]:
+		_line(Vector2(x,-25),Vector2(x,25),ink,7.)
+	draw_set_transform(_origin,0.,Vector2.ONE*_zoom)
+
+func _brand(y: float,k: float) -> void:
+	_lettering(Vector2(360,y+3),k,Color("865328"))
+	_lettering(Vector2(360,y),k,Color("ffe5a0"))
+	for side in [-1,1]:
+		var root := Vector2(360.+side*(177.*k+8.),y+11.)
+		_sprig(root,Vector2(side*(296.-177.*k),-27.),side,Color("82aa78"))
+		_gem(root+Vector2(side*11,-17),4,7,TEAL)
+
+func _home() -> void:
+	var extra := _h-484.
+	_brand(61.+extra*.14,1.04+minf(.20,extra*.0014))
+	var sub_y := 111.+extra*.245
+	for side in [-1,1]:
+		_line(Vector2(360+side*154,sub_y),Vector2(360+side*249,sub_y),DULL,1.5)
+		_gem(Vector2(360+side*154,sub_y),4.,6.,GOLD)
+	_txt("Le Souffle des Bois",210,sub_y,300,26,WHITE,CENTRE,true)
+	var records := Array(_state.get("slots",[]))
+	var dy := 66.+extra*.125
+	var start := 165.+extra*.36
+	var first := 0
+	for i in mini(records.size(),3):
+		if str(records[i])!="Nouvelle partie":
+			first = i
+			break
+	for i in 3:
+		var y := start+dy*i
+		var id := "slot%d" % (i+1)
+		var data := str(records[i]) if records.size()>i else "Nouvelle partie"
+		var fresh := data=="Nouvelle partie"
+		var pressed := _held.values().has(id)
+		var focus := pressed or i==first
+		var h := minf(82.,dy-8.)
+		_buttons[id] = Rect2(61,y-dy*.5,598,dy)
+		var box := StyleBoxFlat.new()
+		box.bg_color = Color("326958") if pressed else (Color("1c4438") if focus else Color("132c27"))
+		box.border_color = Color("81c8a9") if focus else Color("6c704f")
+		box.set_border_width_all(2)
+		box.set_corner_radius_all(13)
+		draw_style_box(box,Rect2(65,y-h*.5,590,h))
+		var p := Vector2(102,y)
+		_gem(p,26.,26.,GOLD if focus else DULL)
+		_gem(p,23.,23.,INK)
+		_txt(str(i+1),82,y,40,22,TEAL if focus else SAND,CENTRE,true)
+		_txt(data,141,y,444,24,WHITE if focus else SAND,LEFT,true)
+		var at := Vector2(615,y)
+		if fresh:
+			_line(at-Vector2(10,0),at+Vector2(10,0),TEAL if focus else GOLD,3.)
+			_line(at-Vector2(0,10),at+Vector2(0,10),TEAL if focus else GOLD,3.)
+		else:
+			_shape([at+Vector2(-7,-12),at+Vector2(12,0),at+Vector2(-7,12)],TEAL if focus else SAND)
+	var low := 374.+extra*.795
+	_option("difficulty",str(_state.get("difficulty","Aventure")),61,low,234)
+	_option("settings","Réglages",300,low,184)
+	_option("credits","Crédits",489,low,170)
+	var footer := "Sync 30 Numérique"
+	if _state.get("downloading",false):
+		footer += "   ·   Téléchargement en cours"
+	elif _state.get("can_update",false):
+		footer += "   ·   Mise à jour disponible"
+	_txt(footer,57,_h-58.-extra*.045,606,19,TEAL if footer.contains("·") else DIM,CENTRE,true)
+
+func _settings() -> void:
+	var extra := _h-484.
+	var enabled := bool(_state.get("auto_update",false))
+	var ready_to_load := bool(_state.get("can_update",false))
+	var running := bool(_state.get("downloading",false))
+	_txt("Réglages",64,44,297,31,SAND,LEFT,true)
+	_txt("Version "+str(_state.get("version","")),359,46,297,20,DIM,RIGHT)
+	_line(Vector2(62,76),Vector2(658,76),DULL,1.4)
+	var y := 123.+extra*.12
+	_buttons["toggle_update"] = Rect2(61,y-38.,598,76)
+	_txt("Mise à jour automatique",65,y,392,25,WHITE,LEFT,true)
+	_txt("Oui" if enabled else "Non",474,y,82,20,TEAL if enabled else DIM,CENTRE,true)
+	var left := Vector2(585,y)
+	var right := Vector2(627,y)
+	_capsule(left,right,50.,TEAL if enabled else DULL)
+	_capsule(left,right,47.,Color("246454") if enabled else INK)
+	draw_circle(right if enabled else left,18.,TEAL if enabled else SAND,true,-1,true)
+	_line(Vector2(62,y+42),Vector2(658,y+42),EDGE,1.4)
+	var status := str(_state.get("update_status","")).strip_edges().replace("\n"," ")
+	if status.is_empty():
+		status = "Mise à jour disponible" if ready_to_load else "Mises à jour de Velumi"
+	if status.length()>135:
+		status = status.left(134)+"…"
+	_paragraph(status,199.+extra*.267,54.+extra*.17,23,592,TEAL)
+	var notes := str(_state.get("update_notes","")).strip_edges().replace("\n"," ")
+	if notes.length()>160:
+		notes = notes.left(159).strip_edges()+"…"
+	if notes.is_empty():
+		notes = "Tu peux aussi rechercher une nouvelle version à tout moment."
+	_paragraph(notes,255.+extra*.49,53.+extra*.22,19,590,DIM)
+	var last := _h-77.
+	var progress := -1.
+	if running and status.contains("%"):
+		var before := status.get_slice("%",0).strip_edges().replace(",",".")
+		var start := before.length()
+		while start>0 and before[start-1] in "0123456789.":
+			start -= 1
+		var value := before.substr(start)
+		if value.is_valid_float():
+			progress = clampf(float(value),0.,100.)
+	if progress>=0.:
+		_bar(84.,325.+extra*.72,459.,progress,TEAL,14.)
+		_txt("%d %%" % int(progress),553.,325.+extra*.72,104,23,WHITE,RIGHT,true)
+	else:
+		_option("check_update","Vérifier les mises à jour",61,325.+extra*.72,598,false,not running)
+	if running or ready_to_load:
+		_option("cancel_update" if running else "install_update","Annuler" if running else "Télécharger et installer",61,last,387,not running)
+		_option("back_settings","Retour",456,last,203)
+	else:
+		_option("back_settings","Retour",208,last,304,true)
+
+func _track(y: float,ch: int) -> void:
+	_line(Vector2(117,y),Vector2(603,y),DULL,1.8)
+	if ch>1:
+		_line(Vector2(117,y),Vector2(117.+(ch-1)*54.,y),TEAL,2.)
+	for i in 10:
+		var p := Vector2(117.+i*54.,y)
+		var current := ch==i+1
+		var w := 9. if current else 6.
+		_gem(p,w+3.,w+5.,INK)
+		_gem(p,w,w+2.,SAND if current else (TEAL if i<ch else DULL))
+		if current:
+			_gem(p,w-3.,w-1.,Color("197560"))
+			_gem(p,3.,5.,TEAL)
+
+func _journal(ch: int,title: String,info: String,notice: String) -> void:
+	var extra := _h-484.
+	var mission := clampi(int(_state.get("mission",1)),1,6)
+	var quests := Array(_state.get("optional",[]))
+	var hp := clampi(int(_state.get("hp",100)),0,100)
+	var count := int(_state.get("resources",0))
+	var allow := count>=2 and hp<100
+	_txt("Journal",53,43.+extra*.06,141,29,SAND,LEFT,true)
+	_txt("Chapitre %d  ·  %s" % [ch,title],195,44.+extra*.06,470,22,WHITE,RIGHT,true)
+	_track(76.+extra*.105,ch)
+	var primary := 110.+extra*.195
+	_txt("Mission %d/6" % mission,53,primary,161,22,TEAL,LEFT,true)
+	_txt(info,224,primary,441,23,WHITE,LEFT,true)
+	_line(Vector2(54,primary+23),Vector2(666,primary+23),DULL,1.)
+	_txt("Quêtes annexes",54,158.+extra*.27,615,21,SAND,LEFT,true)
+	for i in 4:
+		var p := Vector2(67.,189.+extra*.34+i*(31.+extra*.101))
+		var task := str(quests[i]) if quests.size()>i else "À découvrir"
+		var parts := task.split("·",true,1)
+		var score := parts[0].strip_edges().split("/")
+		var checked := score.size()==2 and score[0].is_valid_int() and score[1].is_valid_int() and int(score[1])>0 and int(score[0])>=int(score[1])
+		_gem(p,9,10,TEAL if checked else DULL)
+		_gem(p,7,8,INK)
+		if checked:
+			_stroke([p+Vector2(-5,0),p+Vector2(-1,4),p+Vector2(7,-6)],TEAL,2.6)
+		if parts.size()==2:
+			_txt(parts[0].strip_edges(),91,p.y,74,21,TEAL if checked else SAND,LEFT,true)
+			_txt(parts[1].strip_edges(),172,p.y,492,21,DIM if checked else WHITE,LEFT)
+		else:
+			_txt(task,91,p.y,574,21,WHITE,LEFT)
+	var seam := 307.+extra*.715
+	_line(Vector2(54,seam),Vector2(666,seam),DULL,1.)
+	_icon("seed",Vector2(66,seam+26),14.,TEAL)
+	_txt("%d ressource%s" % [count,"s" if count>1 else ""],91,seam+26,267,21,WHITE,LEFT,true)
+	_icon("heart",Vector2(475,seam+26),12.,Color("ea8071"))
+	_txt("Vie  %d / 100" % hp,497,seam+26,171,21,WHITE,LEFT,true)
+	var hint := "Fabrique un soin avec 2 ressources." if allow else ("Ta vie est au maximum." if hp==100 else "Il te faut 2 ressources pour te soigner.")
+	_txt(notice if notice else hint,50,361.+extra*.835,620,19,TEAL if notice else DIM)
+	_option("craft","Fabriquer un soin",61,_h-75.,319,allow,allow)
+	_option("resume","Retour",390,_h-75.,269,not allow)
 
 func _panel() -> void:
 	var cx := 360.
 	var cy := _h*.5
 	var bottom := _h-89.
+	var extra := _h-484.
 	var info := str(_state.get("objective",""))
-	var title := str(_state.get("title","L'Éveil des Racines"))
+	var title := str(_state.get("title","L’Éveil des Racines"))
 	var notice := str(_state.get("toast",""))
-	var n := int(_state.get("essence",0))
-	var label := {"dialogue":str(_state.get("speaker","Maelor")),"pause":"Pause","map":"Carte","bag":"Sac de voyage","dead":"Souffle épuisé","victory":"Sanctuaire restauré"}
-	_txt(str(label.get(_mode,"VELUMI")),68,63,584,34,SAND,CENTRE,true)
-	for side in [-1,1]:
-		_line(Vector2(cx+side*14.,111),Vector2(cx+side*244.,111),Color("675f43"),1.6)
-		_gem(Vector2(cx+side*244.,111),5.,4.,GOLD)
-	_gem(Vector2(cx,111),7.,11.,TEAL)
+	var ch := clampi(int(_state.get("chapter",1)),1,10)
+	if _mode=="home":
+		_home()
+		return
+	if _mode=="settings":
+		_settings()
+		return
+	if _mode=="bag":
+		_journal(ch,title,info,notice)
+		return
+	var finish := "Le Souffle des Bois" if ch==10 else "Chapitre %d terminé" % ch
+	var label := {"dialogue":str(_state.get("speaker","Maelor")),"pause":"Pause","map":"Carte","credits":"Crédits","dead":"Souffle épuisé","victory":finish}
+	_txt(str(label.get(_mode,"VELUMI")),68,56,584,34,SAND,CENTRE,true)
+	if _mode in ["pause","victory"]:
+		_track(97.,ch)
+	else:
+		for side in [-1,1]:
+			_line(Vector2(cx+side*14.,111),Vector2(cx+side*244.,111),Color("675f43"),1.6)
+			_gem(Vector2(cx+side*244.,111),5.,4.,GOLD)
+		_gem(Vector2(cx,111),7.,11.,TEAL)
 	match _mode:
 		"dialogue":
 			_paragraph(str(_state.get("speech","")), (bottom+88.)*.5,bottom-179.,29,590)
@@ -508,25 +755,24 @@ func _panel() -> void:
 				_option("_cancel","Annuler",61,bottom,290,true)
 				_option("restart","Recommencer",369,bottom,290)
 			else:
-				_txt(title,40,150,640,26,WHITE,CENTRE,true)
-				_txt(notice if notice else info,46,192,628,22,TEAL if notice else DIM)
-				var row := 242.+maxf(0.,_h-484.)*.44
-				row = maxf(row,252.)
+				_txt("Chapitre %d  ·  %s" % [ch,title],40,133.+extra*.11,640,25,WHITE,CENTRE,true)
+				_txt(notice if notice else info,46,168.+extra*.22,628,22,TEAL if notice else DIM)
+				var row := 225.+extra*.375
+				var spacing := 74.+extra*.15
 				_option("audio","Son activé" if _state.get("sound",true) else "Son coupé",61,row,290)
 				_option("save","Sauvegarder",369,row,290)
-				_option("_ask","Recommencer",61,row+82.,290)
-				_option("resume","Reprendre",369,row+82.,290,true)
-				_txt("Glisse sur le paysage pour tourner la caméra.",42,_h-64.,636,20,DIM)
-		"bag":
-			_txt("Graines de lumière    %d / 3" % n,50,154,620,26,WHITE,CENTRE,true)
-			var line_y := (bottom+85.)*.5
-			for i in 3:
-				var p := Vector2(220.+i*140,line_y)
-				_disc(p,41.,_skin.lit if n>i else _skin.disc)
-				_ring(p,42.,GOLD if n>i else EDGE,2.)
-				_icon("seed",p,24.,TEAL if n>i else Color("53695f"))
-			_txt(info,50,bottom-67.,620,20,DIM)
-			_option("resume","Retour",208,bottom,304,true)
+				_option("_ask","Recommencer",61,row+spacing,290)
+				_option("home","Accueil",369,row+spacing,290)
+				_option("settings","Réglages",61,row+spacing*2.,290)
+				_option("resume","Reprendre",369,row+spacing*2.,290,true)
+				_txt("Glisse sur le paysage pour tourner la caméra.",42,_h-55.,636,19,DIM)
+		"credits":
+			_brand(171.+extra*.14,.85)
+			_txt("Le Souffle des Bois",60,218.+extra*.27,600,24,WHITE,CENTRE,true)
+			_txt("Un jeu de Sync 30 Numérique",48,265.+extra*.44,624,24,TEAL,CENTRE,true)
+			_txt("Moteur Godot   ·   Textures Poly Haven",48,302.+extra*.58,624,20,DIM)
+			_txt("Merci d’avoir fait ce chemin avec Veloluni.",48,340.+extra*.695,624,21,SAND)
+			_option("home","Accueil",208,_h-77.,304,true)
 		"map":
 			_map(Rect2(61,142.,295.,_h-205.))
 			_txt(title,384,164,293,23,WHITE,LEFT,true)
@@ -543,9 +789,18 @@ func _panel() -> void:
 			_paragraph("La brume t’a surpris. Retrouve ton souffle et retourne dans la clairière.",cy-15,bottom-180.,27,545)
 			_option("retry","Réessayer",208,bottom,304,true)
 		"victory":
-			_paragraph("Bramor est libéré. La lumière revient dans la forêt d’Elyr.",cy-33,bottom-200.,28,535)
-			_txt("Fin de cette aventure",42,bottom-76.,636,22,TEAL)
-			_option("restart","Rejouer",208,bottom,304,true)
+			var ending := str(_state.get("ending",""))
+			if ending.is_empty():
+				ending = "La lumière traverse de nouveau la canopée. Le chemin s’ouvre devant Veloluni."
+			_txt("Épilogue" if ch==10 else title,48,136.+extra*.115,624,25,TEAL,CENTRE,true)
+			_paragraph(ending,233.+extra*.45,143.+extra*.59,26,595)
+			if ch==10:
+				_txt("Au creux des arbres, ton pas résonne encore.",45,_h-148.,630,22,SAND)
+				_option("home","Accueil",61,_h-79.,290)
+				_option("credits","Crédits",369,_h-79.,290,true)
+			else:
+				_txt("Chapitre %d sur 10" % ch,42,_h-148.,636,21,DIM)
+				_option("next","Chapitre suivant",162,_h-79.,396,true)
 		_:
 			_option("resume","Retour",208,bottom,304,true)
 

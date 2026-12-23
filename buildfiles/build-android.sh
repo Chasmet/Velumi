@@ -4,7 +4,7 @@ set -euo pipefail
 umask 077
 here=$(cd "$(dirname "$0")" && pwd)
 source_dir=$(realpath "${1:-$here/../game}")
-out=$(realpath -m "${2:-$here/.cache/dist/VELUMI-0.1.0-arm64.apk}")
+out=$(realpath -m "${2:-$here/.cache/dist/VELUMI-0.2.0-arm64.apk}")
 export ANDROID_HOME="${ANDROID_HOME:-$here/.cache/sdk}"
 export JAVA_HOME="${JAVA_HOME:-$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")}"
 export XDG_DATA_HOME="${VELUMI_GODOT_DATA:-$here/.cache/data}"
@@ -43,10 +43,23 @@ run_godot() {
     exit 1
   fi
 }
-echo 'Importing the isolated Godot game…'
+# Sign exactly once after adding the native integration to the project.
+sed -i 's/^package\/signed=true$/package\/signed=false/' "$tmp/scene/export_presets.cfg"
+android_jar="$ANDROID_HOME/platforms/android-36/android.jar"
+mkdir -p "$tmp/java" "$tmp/dex"
+if [[ -x "$JAVA_HOME/bin/javac" ]]; then
+  "$JAVA_HOME/bin/javac" --release 8 -classpath "$android_jar" -d "$tmp/java" "$here/UpdateInstaller.java"
+else
+  "$JAVA_HOME/bin/java" -jar "$here/.cache/ecj.jar" -1.8 -proc:none -classpath "$android_jar" -d "$tmp/java" "$here/UpdateInstaller.java"
+fi
+"$tools/d8" --min-api 24 --lib "$android_jar" --output "$tmp/dex" "$tmp/java/com/sync30/velumi/preview/UpdateInstaller.class"
+echo 'Importing the isolated Godot game…' 
 run_godot "$here/.cache/import-android.log" --import
 echo 'Exporting Android ARM64…'
-run_godot "$here/.cache/export-android.log" --export-release Android "$tmp/game.apk"
+run_godot "$here/.cache/export-android.log" --export-release Android "$tmp/unsigned.apk"
+python3 "$here/assemble-preview.py" "$tmp/unsigned.apk" "$tmp/dex/classes.dex" "$tmp/native.apk"
+"$tools/zipalign" -f -P 16 4 "$tmp/native.apk" "$tmp/aligned.apk"
+"$tools/apksigner" sign --ks "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH" --ks-key-alias "$GODOT_ANDROID_KEYSTORE_RELEASE_USER" --ks-pass env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD --key-pass env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD --out "$tmp/game.apk" "$tmp/aligned.apk"
 "$tools/apksigner" verify --verbose --print-certs "$tmp/game.apk" > "$tmp/cert"
 grep -q -E '^Verified using v[23] scheme .*: true' "$tmp/cert"
 if ! grep -Fxq 'Signer #1 certificate SHA-256 digest: ff93390e0302f6962380d21d5763bac5c3430e3d276aeaa9f4c85da338dde21b' "$tmp/cert"; then
@@ -58,10 +71,17 @@ fi
 grep -q "^package: name='com.sync30.velumi.preview'" "$tmp/badging"
 grep -q "^native-code: 'arm64-v8a'$" "$tmp/badging"
 grep -q "uses-feature: name='android.hardware.screen.portrait'" "$tmp/badging"
-if grep -q "^uses-permission: name='android.permission.INTERNET'" "$tmp/badging"; then
-  echo 'Unexpected network permission' >&2
-  exit 1
-fi
+for perm in INTERNET REQUEST_INSTALL_PACKAGES; do
+  grep -Fq "uses-permission: name='android.permission.$perm'" "$tmp/badging" || { echo "Missing $perm" >&2; exit 1; }
+done
+"$tools/aapt" dump xmltree "$tmp/game.apk" AndroidManifest.xml > "$tmp/manifest"
+"$tools/aapt" dump xmltree "$tmp/game.apk" res/xml/godot_provider_paths.xml > "$tmp/paths"
+grep -q 'files-path' "$tmp/paths"
+grep -A4 'androidx.core.content.FileProvider' "$tmp/manifest" | grep -q 'com.sync30.velumi.preview.fileprovider'
+grep -A4 'androidx.startup.InitializationProvider' "$tmp/manifest" | grep -q 'com.sync30.velumi.preview.startup.init'
+"$tools/dexdump" "$tmp/dex/classes.dex" > "$tmp/dexinfo"
+grep -q 'Lcom/sync30/velumi/preview/UpdateInstaller;' "$tmp/dexinfo"
+grep -q '(Landroid/app/Activity;Ljava/lang/String;)Ljava/lang/String;' "$tmp/dexinfo"
 python3 - "$tmp/game.apk" "$tmp/scene" <<'PY'
 import pathlib, sys, zipfile
 apk, game = map(pathlib.Path,sys.argv[1:])
@@ -69,7 +89,7 @@ with zipfile.ZipFile(apk) as z:
     bad = z.testzip()
     assert not bad, bad
     paths = set(z.namelist())
-    for item in ('lib/arm64-v8a/libgodot_android.so','assets/project.binary','assets/main.tscn.remap','assets/portrait.png.import'):
+    for item in ('classes2.dex','lib/arm64-v8a/libgodot_android.so','assets/project.binary','assets/main.tscn.remap','assets/portrait.png.import'):
         assert item in paths, f'Missing {item}'
     glbs = [p.relative_to(game).as_posix() for p in (game/'assets').rglob('*.glb')]
     absent = [model for model in glbs if ('assets/'+model+'.import') not in paths]

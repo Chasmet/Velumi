@@ -1,6 +1,21 @@
 name: VELUMI Android preview
-on:
+
+'on':
+  push:
+    branches: [main]
+    paths: ['release/preview.json']
   workflow_dispatch:
+    inputs:
+      publish:
+        type: boolean
+        description: Publier l’APK recompilé si la version et le code augmentent
+        required: true
+        default: false
+
+concurrency:
+  group: velumi-android-preview-main
+  cancel-in-progress: false
+
 permissions:
   contents: read
 
@@ -8,19 +23,68 @@ jobs:
   preview:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 40
+    permissions:
+      contents: write
     steps:
+      - name: Fetch signed chunks at the triggering commit
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import hashlib, json, os, pathlib, re, subprocess, time
+          repo = os.environ["GITHUB_REPOSITORY"]
+          sha = os.environ["GITHUB_SHA"]
+          def raw(path):
+              for attempt in range(4):
+                  p = subprocess.run(["gh","api","-H","Accept: application/vnd.github.raw+json",
+                                      f"repos/{repo}/{path}"], stdout=subprocess.PIPE)
+                  if p.returncode == 0:
+                      return p.stdout
+                  time.sleep(2**attempt)
+              raise SystemExit("Failed to fetch committed manifest or Git blob")
+          manifest = json.loads(raw("contents/release/preview.json?ref=" + sha))
+          chunks = manifest["chunks"]
+          if not isinstance(chunks, list) or not 1 <= len(chunks) <= 128:
+              raise SystemExit("Invalid chunk list")
+          if any(not isinstance(h, str) or not re.fullmatch(r"[a-f0-9]{40}", h) for h in chunks):
+              raise SystemExit("Invalid Git object identifier")
+          tmp = pathlib.Path(os.environ["RUNNER_TEMP"])
+          (tmp/"preview.json").write_text(json.dumps(manifest))
+          with (tmp/"candidate.apk").open("wb") as target:
+              for index, h in enumerate(chunks):
+                  data = raw("git/blobs/" + h)
+                  if not data or target.tell()+len(data) > 536870912:
+                      raise SystemExit("Invalid APK size")
+                  blob_id = hashlib.sha1(f"blob {len(data)}\0".encode()+data).hexdigest()
+                  if blob_id != h:
+                      raise SystemExit("Wrong blob data")
+                  target.write(data)
+                  print(f"Blob {index+1}/{len(chunks)} verified")
+          if hashlib.file_digest((tmp/"candidate.apk").open("rb"),"sha256").hexdigest() != str(manifest["sha256"]).lower():
+              raise SystemExit("APK checksum mismatch")
       - uses: actions/checkout@v4
+        if: github.event_name == 'workflow_dispatch'
         with:
           persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
-      - name: Install Android export tools
-        run: sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.1.0"
+      - name: Install Android verification tools
+        shell: bash
+        run: |
+          set -euo pipefail
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [[ ! -x "$ANDROID_HOME/build-tools/36.1.0/apksigner" ]]; then
+            "$sdkmanager" "build-tools;36.1.0"
+          fi
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            "$sdkmanager" "platform-tools" "platforms;android-36"
+          fi
       - name: Install and verify Godot 4.8
+        if: github.event_name == 'workflow_dispatch'
         shell: bash
         run: |
           set -euo pipefail
@@ -38,7 +102,8 @@ jobs:
           echo '1a9f118018565249d83751c9278940b08c1c00bf5c02951a55741a122cefed497fe7178832ec3818b3887f7adab03b0e4f07b0526080325292d2a08679f7e307  templates.tpz' | sha512sum -c -
           unzip -jq templates.tpz templates/android_release.apk templates/android_debug.apk templates/version.txt -d "$templates"
           rm templates.tpz editor.zip
-      - name: Export and verify offline preview
+      - name: Export and verify Android preview
+        if: github.event_name == 'workflow_dispatch'
         env:
           STORE_DATA: ${{ secrets.VELUMI_PREVIEW_KEYSTORE_BASE64 }}
           GODOT_ANDROID_KEYSTORE_RELEASE_USER: ${{ secrets.VELUMI_PREVIEW_ALIAS }}
@@ -53,14 +118,119 @@ jobs:
           trap 'rm -f -- "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"' EXIT
           printf %s "$STORE_DATA" | base64 --decode > "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"
           unset STORE_DATA
-          bash buildfiles/build-android.sh game dist/VELUMI-arm64.apk
-      - name: Keep the APK and its checksum
+          bash buildfiles/build-android.sh game "$RUNNER_TEMP/candidate.apk"
+      - name: Verify the Android package, signer and metadata
+        shell: python
+        run: |
+          import hashlib, json, os, pathlib, re, shutil, subprocess
+          tmp=pathlib.Path(os.environ["RUNNER_TEMP"])
+          apk=tmp/"candidate.apk"
+          tools=pathlib.Path(os.environ["ANDROID_HOME"])/"build-tools/36.1.0"
+          def run(tool, *args):
+              return subprocess.check_output([tools/tool,*args,apk],text=True)
+          def check(ok, message):
+              if not ok: raise SystemExit(message)
+          sign=run("apksigner","verify","--verbose","--print-certs")
+          fingerprint="ff93390e0302f6962380d21d5763bac5c3430e3d276aeaa9f4c85da338dde21b"
+          check("Number of signers: 1" in sign.splitlines(), "Unexpected signer count")
+          check("Signer #1 certificate SHA-256 digest: "+fingerprint in sign.splitlines(), "Wrong signing key")
+          check(re.search(r"^Verified using v[23] scheme .*: true$",sign,re.M), "APK needs a current signature")
+          run("zipalign","-c","-P","16","4")
+          manifest=run("aapt","dump","badging")
+          m=re.search(r"^package: name='com\.sync30\.velumi\.preview' versionCode='([0-9]+)' versionName='([^']+)'",manifest,re.M)
+          check(m,"Wrong package or Android version")
+          version=m[2]
+          code=int(m[1])
+          check(1 <= code <= 2100000000 and re.fullmatch(r"(?:0|[1-9]\d{0,8})(?:\.(?:0|[1-9]\d{0,8})){2}",version), "Invalid version")
+          check("native-code: 'arm64-v8a'" in manifest.splitlines(),"Wrong ABI")
+          for permission in ("INTERNET","REQUEST_INSTALL_PACKAGES"):
+              check(f"uses-permission: name='android.permission.{permission}'" in manifest, "Missing "+permission)
+          digest=hashlib.file_digest(apk.open("rb"), "sha256").hexdigest()
+          if os.environ["GITHUB_EVENT_NAME"]=="push":
+              expected=json.loads((tmp/"preview.json").read_text())
+              check(expected["version"]==version and type(expected["versionCode"]) is int and expected["versionCode"]==code, "Version mismatch")
+              check(expected["sha256"].lower()==digest, "SHA256 mismatch")
+          else:
+              project=pathlib.Path("game/project.godot").read_text().splitlines()
+              check(f'config/version="{version}"' in project and f"config/version_code={code}" in project, "Update the game's version and version_code")
+          check(0 < apk.stat().st_size <= 536870912, "APK too large for updater")
+          name=f"VELUMI-{version}-arm64.apk"
+          out=pathlib.Path("dist")
+          out.mkdir(exist_ok=True)
+          shutil.copyfile(apk,out/name)
+          (out/(name+".sha256")).write_text(f"{digest}  {name}\n")
+          with open(os.environ["GITHUB_ENV"],"a") as env:
+              env.write(f"VERSION={version}\nCODE={code}\nAPK_NAME={name}\nDIGEST={digest}\n")
+          print(f"Verified {name} • code {code} • SHA256 {digest}")
+      - name: Keep the checked APK and checksum
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: VELUMI-Android-arm64-${{ github.run_number }}
           path: |
-            dist/VELUMI-arm64.apk
-            dist/VELUMI-arm64.apk.sha256
+            dist/VELUMI-*-arm64.apk
+            dist/VELUMI-*-arm64.apk.sha256
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
+      - name: Publish and verify the latest release
+        if: github.event_name == 'push' || inputs.publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import hashlib, json, os, pathlib, re, subprocess, time
+          env=os.environ
+          repo=env["GITHUB_REPOSITORY"]
+          version=env["VERSION"]
+          tag="v"+version
+          code=int(env["CODE"])
+          digest=env["DIGEST"]
+          name=env["APK_NAME"]
+          target=pathlib.Path("dist")/name
+          def gh(*args):
+              return subprocess.check_output(["gh",*args],text=True)
+          def api(path):
+              return json.loads(gh("api",f"repos/{repo}/{path}"))
+          def parts(v):
+              return tuple(map(int,v.split(".")))
+          previous=api("releases?per_page=100")
+          exists=False
+          for rel in previous:
+              if rel["draft"] or rel["prerelease"]:
+                  continue
+              old=rel["tag_name"]
+              if old==tag:
+                  exists=True
+                  continue
+              if not re.fullmatch(r"v?\d+\.\d+\.\d+",old):
+                  continue
+              count=re.search(r"(?im)^versionCode:\s*(\d+)\s*$",rel.get("body") or "")
+              if parts(old.lstrip("v"))>=parts(version) or (count and int(count[1])>=code):
+                  raise SystemExit("Both version and versionCode must increase")
+          notes=f"VELUMI • Android ARM64 • Sync 30 Numérique\n\nversionCode: {code}\nSHA256: {digest}\n"
+          if not exists:
+              print(gh("release","create",tag,str(target),"--repo",repo,"--target",env["GITHUB_SHA"],
+                       "--title",f"VELUMI {version} · Android ARM64","--notes",notes,"--latest"))
+          for attempt in range(8):
+              try:
+                  current=api("releases/latest")
+              except subprocess.CalledProcessError:
+                  current={}
+              asset=next((x for x in current.get("assets",[]) if x["name"]==name),{})
+              body=(current.get("body") or "").splitlines()
+              if (current.get("tag_name")==tag and not current["draft"] and not current["prerelease"]
+                  and asset.get("state")=="uploaded" and asset.get("size")==target.stat().st_size
+                  and f"versionCode: {code}" in body and f"SHA256: {digest}" in body):
+                  break
+              time.sleep(5)
+          else:
+              raise SystemExit("Latest release does not match the verified APK")
+          if asset.get("digest") and asset["digest"]!="sha256:"+digest:
+              raise SystemExit("Release asset digest mismatch")
+          dest=pathlib.Path(env["RUNNER_TEMP"])/"redownload"
+          dest.mkdir()
+          gh("release","download",tag,"--repo",repo,"--pattern",name,"--dir",str(dest))
+          if hashlib.file_digest((dest/name).open("rb"),"sha256").hexdigest()!=digest:
+              raise SystemExit("Downloaded release does not match the local APK")
+          print("Verified latest release and downloaded asset:",asset["browser_download_url"])

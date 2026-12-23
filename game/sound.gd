@@ -103,3 +103,15 @@ func shutdown() -> void:
 	for player in _voices:
 		player.stop()
 		player.stream = null
+
+func region(chapter: int) -> void:
+	var track = FOREST if chapter==1 else load("res://audio/ch%d.ogg" % chapter)
+	if _forest.stream == track:
+		return
+	_forest.stop()
+	track.loop = true
+	_forest.stream = track
+	if _duck and _duck.is_valid():
+		_duck.kill()
+	if _enabled:
+		_start()

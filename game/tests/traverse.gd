@@ -16,6 +16,7 @@ func _physics_process(dt):
  tick+=1
  if tick==1:
   print("START ",g.player)
+  g.action("slot1")
   for m in ["map","bag","pause"]:
    g.action(m)
    assert(g.mode==m)
@@ -27,9 +28,9 @@ func _physics_process(dt):
  if g.mode=="victory":
   print("WIN at ",tick," frames / ",g.count," seeds / hp ",g.hp," xp ",g.xp," glider ",glide_started)
   assert(g.count==3 and g.enemies[3].hp==0 and glide_started>0)
-  g.action("restart")
+  g.action("next")
   assert(g.stage==0 and g.count==0 and g.hp==100 and g.mode=="game")
-  print("RESTART OK")
+  print("NEXT OK")
   closing=true
   g.snd.shutdown()
   finish()
