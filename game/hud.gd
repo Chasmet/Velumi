@@ -25,6 +25,7 @@ var _em: Font
 var _skin: Dictionary = {}
 var _signature := 0
 var _transition_time := 0.
+const L = preload("res://play/localization.gd")
 const SAND := Color("efdbad")
 const GOLD := Color("bf9d62")
 const DULL := Color("736044")
@@ -117,7 +118,7 @@ func sync(state: Dictionary) -> void:
 		state.get("slots") if next=="home" else null,state.get("resume_slot"),state.get("difficulty"),state.get("resources"),
 		state.get("optional") if next=="bag" else null,state.get("ending"),
 		state.get("auto_update"),state.get("version"),state.get("can_update"),state.get("downloading"),
-		state.get("update_status"),state.get("update_notes") if next=="settings" else null])
+		state.get("update_status"),state.get("update_notes") if next=="settings" else null, state.get("language"),state.get("voice_language"),state.get("owned"),state.get("purchase_price"),state.get("purchase_status"),state.get("can_purchase")])
 	if _signature != sig:
 		_signature = sig
 		queue_redraw()
@@ -134,7 +135,7 @@ func _sector() -> int:
 
 func _place() -> String:
 	var location := str(_state.get("sector_name","")).strip_edges()
-	return "Secteur %d/8" % _sector()+("  ·  "+location if not location.is_empty() else "")
+	return L.t("Secteur %d/8") % _sector()+("  ·  "+location if not location.is_empty() else "")
 
 func _subgoal() -> int:
 	return clampi(int(_state.get("subgoal",1)),1,3)
@@ -235,6 +236,7 @@ func _disc(c: Vector2,r: float,tex: Texture2D) -> void:
 	draw_polygon(points,PackedColorArray([Color.WHITE]),uvs,tex)
 
 func _txt(s: String, x: float,y: float, w: float, px: int, color: Color,align := CENTRE,bold := false) -> void:
+	s = L.t(s)
 	var f := _em if bold else _font
 	var fs := px
 	while fs>13 and f.get_string_size(s,LEFT,-1,fs).x>w:
@@ -249,6 +251,7 @@ func _txt(s: String, x: float,y: float, w: float, px: int, color: Color,align :=
 	draw_string(f,pt,t,align,w,fs,color)
 
 func _paragraph(s: String,y: float,room: float,px: int,w := 600.,ink := WHITE) -> void:
+	s = L.t(s)
 	var lines := PackedStringArray()
 	var fs := px
 	while fs>=13:
@@ -398,7 +401,7 @@ func _status() -> void:
 	elif _state.has("sector"):
 		_txt(_place(),82,132,484,18,TEAL,LEFT,true)
 		if _state.has("subgoal"):
-			_txt("Objectif %d/3" % _subgoal(),565,132,118,17,DIM,RIGHT,true)
+			_txt(L.t("Objectif %d/3") % _subgoal(),565,132,118,17,DIM,RIGHT,true)
 		y = 156.
 	if boss>=0:
 		_txt(str(_state.get("boss",_state.get("objective","Bramor"))),82,y,342,22,WHITE,LEFT,true)
@@ -729,7 +732,7 @@ func _home() -> void:
 		elif _face: _disc(at,rad-2.,_face)
 		else: _home_icon("seed",at,rad*.65)
 		_line(Vector2(158,row.position.y+row.size.y*.22),Vector2(158,row.end.y-row.size.y*.22),DULL,1.2)
-		_home_label("Partie %d"%(i+1),183,at.y-15*sy,400,29,warm,LEFT,true)
+		_home_label(L.t("Partie %d")%(i+1),183,at.y-15*sy,400,29,warm,LEFT,true)
 		_home_label(label,183,at.y+17*sy,408,22,SAND,LEFT)
 		if fresh:
 			_capsule(Vector2(626-10,at.y),Vector2(626+10,at.y),3.7,warm)
@@ -774,12 +777,15 @@ func _home() -> void:
 	_gem(Vector2(360,y+765*sy),4.,6.,TEAL)
 
 func _settings() -> void:
+	if _state.get("public_build",false):
+		_public_settings()
+		return
 	var extra := _h-484.
 	var enabled := bool(_state.get("auto_update",false))
 	var ready_to_load := bool(_state.get("can_update",false))
 	var running := bool(_state.get("downloading",false))
 	_txt("Réglages",64,44,297,31,SAND,LEFT,true)
-	_txt("Version "+str(_state.get("version","")),359,46,297,20,DIM,RIGHT)
+	_txt(L.t("Version ")+str(_state.get("version","")),359,46,297,20,DIM,RIGHT)
 	_line(Vector2(62,76),Vector2(658,76),DULL,1.4)
 	var y := 123.+extra*.12
 	_buttons["toggle_update"] = Rect2(61,y-38.,598,76)
@@ -824,6 +830,17 @@ func _settings() -> void:
 	else:
 		_option("back_settings","Retour",208,last,304,true)
 
+func _public_settings() -> void:
+	_txt("Réglages",64,44,297,31,SAND,LEFT,true)
+	_txt(L.t("Version ")+str(_state.get("version","")),359,46,297,20,DIM,RIGHT)
+	_line(Vector2(62,76),Vector2(658,76),DULL,1.4)
+	var extra := _h-484.
+	_option("language",L.t("Langue")+" · "+L.NAMES[L.LANGS.find(L.language)],61,124.+extra*.11,598,true)
+	_option("voice_language",L.t("Voix")+" · "+L.NAMES[L.LANGS.find(L.voice_language)],61,205.+extra*.32,598)
+	_option("restore_full","Restaurer mon achat",61,286.+extra*.55,598)
+	_txt("Jeu complet déverrouillé." if _state.get("owned",false) else str(_state.get("purchase_status","")),61,342.+extra*.7,598,19,DIM)
+	_option("back_settings","Retour",208,_h-64.,304,true)
+
 func _track(y: float,ch: int) -> void:
 	_line(Vector2(117,y),Vector2(603,y),DULL,1.8)
 	if ch>1:
@@ -845,12 +862,12 @@ func _journal(ch: int,title: String,info: String,notice: String) -> void:
 	var count := int(_state.get("resources",0))
 	var allow := count>=2 and hp<100
 	_txt("Journal",53,43.+extra*.06,141,29,SAND,LEFT,true)
-	_txt("Chapitre %d  ·  %s" % [ch,title],195,44.+extra*.06,470,22,WHITE,RIGHT,true)
+	_txt(L.t("Chapitre %d  ·  %s") % [ch,title],195,44.+extra*.06,470,22,WHITE,RIGHT,true)
 	var place_y := 77.+extra*.125
-	_txt("Secteur %d/8" % _sector(),53,place_y,161,22,TEAL,LEFT,true)
+	_txt(L.t("Secteur %d/8") % _sector(),53,place_y,161,22,TEAL,LEFT,true)
 	_txt(str(_state.get("sector_name","")),224,place_y,441,22,SAND,LEFT,true)
 	var primary := 110.+extra*.195
-	_txt("Objectif %d/3" % _subgoal(),53,primary,161,22,TEAL,LEFT,true)
+	_txt(L.t("Objectif %d/3") % _subgoal(),53,primary,161,22,TEAL,LEFT,true)
 	_txt(info,224,primary,441,23,WHITE,LEFT,true)
 	_line(Vector2(54,primary+23),Vector2(666,primary+23),DULL,1.)
 	_txt("Quêtes annexes",54,158.+extra*.27,615,21,SAND,LEFT,true)
@@ -872,9 +889,9 @@ func _journal(ch: int,title: String,info: String,notice: String) -> void:
 	var seam := 307.+extra*.715
 	_line(Vector2(54,seam),Vector2(666,seam),DULL,1.)
 	_icon("seed",Vector2(66,seam+26),14.,TEAL)
-	_txt("%d ressource%s" % [count,"s" if count>1 else ""],91,seam+26,267,21,WHITE,LEFT,true)
+	_txt(L.t("%d ressource%s") % [count,"s" if count>1 else ""],91,seam+26,267,21,WHITE,LEFT,true)
 	_icon("heart",Vector2(475,seam+26),12.,Color("ea8071"))
-	_txt("Vie  %d / 100" % hp,497,seam+26,171,21,WHITE,LEFT,true)
+	_txt(L.t("Vie  %d / 100") % hp,497,seam+26,171,21,WHITE,LEFT,true)
 	var hint := "Fabrique un soin avec 2 ressources." if allow else ("Ta vie est au maximum." if hp==100 else "Il te faut 2 ressources pour te soigner.")
 	_txt(notice if notice else hint,50,361.+extra*.835,620,19,TEAL if notice else DIM)
 	_option("craft","Créer un soin",49,_h-75.,232,allow,allow)
@@ -895,6 +912,16 @@ func _panel() -> void:
 	if _mode=="home":
 		_home()
 		return
+	if _mode=="paywall":
+		_txt("L’aventure continue",44,50,632,31,SAND,CENTRE,true)
+		_paragraph("Premier chapitre gratuit. Débloque les neuf chapitres suivants en un seul achat, sans abonnement.",137.+extra*.15,108.+extra*.2,25,610)
+		var price := str(_state.get("purchase_price",""))
+		var label := L.t("Débloquer le jeu complet")+(" · "+price if not price.is_empty() else "")
+		_option("buy_full",label,61,237.+extra*.36,598,true,bool(_state.get("can_purchase",false)))
+		_txt(str(_state.get("purchase_status","")),60,288.+extra*.53,600,18,DIM)
+		_option("restore_full","Restaurer mon achat",61,348.+extra*.65,598)
+		_option("paywall_back","Plus tard",208,_h-56.,304)
+		return
 	if _mode=="settings":
 		_settings()
 		return
@@ -910,7 +937,7 @@ func _panel() -> void:
 	if _mode=="map":
 		_map(info)
 		return
-	var finish := "Le Souffle des Bois" if ch==10 else "Chapitre %d terminé" % ch
+	var finish := "Le Souffle des Bois" if ch==10 else L.t("Chapitre %d terminé") % ch
 	var label := {"dialogue":str(_state.get("speaker","Maelor")),"pause":"Pause","credits":"Crédits","dead":"Souffle épuisé","victory":finish}
 	_txt(str(label.get(_mode,"VELUMI")),68,56,584,34,SAND,CENTRE,true)
 	if _mode in ["pause","victory"]:
@@ -935,7 +962,7 @@ func _panel() -> void:
 				_option("_cancel","Annuler",61,bottom,290,true)
 				_option("restart","Recommencer",369,bottom,290)
 			else:
-				_txt("Chapitre %d  ·  %s" % [ch,title],40,133.+extra*.11,640,25,WHITE,CENTRE,true)
+				_txt(L.t("Chapitre %d  ·  %s") % [ch,title],40,133.+extra*.11,640,25,WHITE,CENTRE,true)
 				_txt(notice if notice else info,46,168.+extra*.22,628,22,TEAL if notice else DIM)
 				var row := 225.+extra*.375
 				var spacing := 74.+extra*.15
@@ -973,7 +1000,7 @@ func _panel() -> void:
 				_option("credits","Crédits",258,_h-79.,202)
 				_option("_ask","Rejouer +",481,_h-79.,202,true)
 			else:
-				_txt("Chapitre %d sur 10" % ch,42,_h-148.,636,21,DIM)
+				_txt(L.t("Chapitre %d sur 10") % ch,42,_h-148.,636,21,DIM)
 				_option("next","Chapitre suivant",162,_h-79.,396,true)
 		_:
 			_option("resume","Retour",208,bottom,304,true)
@@ -987,7 +1014,7 @@ func _talents() -> void:
 	var colors := [Color("f9d690"),Color("70d3e2"),Color("f39885")]
 	var icons := ["attack","spark","heart"]
 	_txt("Talents",54,44,217,31,SAND,LEFT,true)
-	var count_text := "%d points disponibles" % points if points>1 else ("1 point disponible" if points==1 else "Aucun point disponible")
+	var count_text := L.t("%d points disponibles") % points if points>1 else ("1 point disponible" if points==1 else "Aucun point disponible")
 	_txt(count_text,262,46,403,22,TEAL if points>0 else DIM,RIGHT,true)
 	_line(Vector2(54,76),Vector2(666,76),DULL,1.4)
 	for i in 3:
@@ -1017,7 +1044,7 @@ func _transition(ch: int,title: String) -> void:
 	var c := Vector2(360.,_h*.31)
 	var radius := clampf(_h*.109,52.,78.)
 	var pulse := .5+.5*sin(t*3.)
-	_txt("CHAPITRE  %02d" % ch,150,_h*.114,420,21,SAND,CENTRE,true)
+	_txt(L.t("CHAPITRE  %02d") % ch,150,_h*.114,420,21,SAND,CENTRE,true)
 	for side in [-1,1]:
 		var inner := c+Vector2(side*(radius+17.),0.)
 		_sprig(inner,Vector2(side*148.,-17.),side,Color("79a77b"))
@@ -1173,13 +1200,13 @@ func _map(info: String) -> void:
 	_marker("hero",here)
 	# Légende à droite, avec pictogrammes identiques à ceux de la carte.
 	_marker("goal",Vector2(403.,113.+extra*.08))
-	_txt("Objectif %d/3" % _subgoal(),431,113.+extra*.08,232,23,SAND,LEFT,true)
+	_txt(L.t("Objectif %d/3") % _subgoal(),431,113.+extra*.08,232,23,SAND,LEFT,true)
 	_map_description(info,155.+extra*.175)
 	var d := float(_state.get("distance",-1))
 	if d>=0:
 		_txt(("%.1f m" % d if d<10 else "%d m" % roundi(d)).replace(".",","),390,194.+extra*.278,276,20,TEAL,LEFT,true)
 	_line(Vector2(389,213.+extra*.335),Vector2(664,213.+extra*.335),DULL,1.)
-	var labels := ["Veloluni","Ennemis  ·  %d" % opponents.size(),"Coffres  ·  %d" % chests.size(),"Sentier"]
+	var labels := ["Veloluni",L.t("Ennemis  ·  %d") % opponents.size(),L.t("Coffres  ·  %d") % chests.size(),"Sentier"]
 	var markers := ["hero","opponent","chest","path"]
 	for i in 4:
 		if i==3 and path.size()<2:

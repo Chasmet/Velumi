@@ -1,4 +1,8 @@
 extends Control
+const L=preload("res://play/localization.gd")
+var billing=preload("res://play/play_store.gd").new()
+var paywall_origin="victory"
+var locked_slot=0
 var world=preload("res://forest.gd").new()
 var hud=preload("res://hud.gd").new()
 var camera=Camera3D.new()
@@ -95,13 +99,16 @@ var combat_hint=false
 func init_game():
  testing="--test" in OS.get_cmdline_user_args()
  snap="--snap" in OS.get_cmdline_user_args()
+ L.initialize(testing or snap)
+ billing.changed.connect(_billing_changed)
+ add_child(billing)
  add_child(snd)
  add_child(hud)
  hud.action.connect(action)
  hud.camera_drag.connect(look)
  set_process_input(true)
  get_tree().auto_accept_quit=false
- if ResourceLoader.exists("res://updates.gd"):
+ if not billing.public_build and ResourceLoader.exists("res://updates.gd"):
   updates=load("res://updates.gd").new()
   updates.install_requested.connect(install)
   add_child(updates)
@@ -134,7 +141,7 @@ func read_slots():
   if not testing and cfg.load(save_name(i+1))==OK:
    var ch=clampi(cfg.get_value("game","chapter",1),1,10)
    var sec=clampi(cfg.get_value("game","sector",8 if cfg.get_value("game","stage",0)>=2 else 1),1,8)
-   slots[i]="Chapitre %d · Secteur %d/8"%[ch,sec]
+   slots[i]=L.t("Chapitre %d · Secteur %d/8")%[ch,sec]
    if ch==10 and cfg.get_value("game","stage",0)==4: slots[i]="Épilogue  ·  Elyr sauvé"
    var changed=FileAccess.get_modified_time(save_name(i+1))
    if changed>newest or (changed==newest and slot==i+1):
@@ -162,6 +169,9 @@ var loot=0
 var narrative=""
 var talents_awarded=0
 func enter_region(ch,restore=false,keep=false,sec=1):
+ if not billing.can_access(ch):
+  show_paywall("home" if restore else "victory")
+  return
  var fresh=not keep and not restore
  if ch!=chapter or sec!=sector:
   world.remove_child(camera)
@@ -196,6 +206,9 @@ func enter_region(ch,restore=false,keep=false,sec=1):
  if mode=="game" and restore: say("Partie reprise",1.3)
  ui()
 func travel(ch,sec):
+ if not billing.can_access(ch):
+  show_paywall("victory")
+  return
  next_ch=ch
  next_sec=sec
  mode="transition"
@@ -203,18 +216,45 @@ func travel(ch,sec):
  hud.stick=Vector2.ZERO
  ui()
 func select_slot(number):
- slot=number
- SAVE=save_name(slot)
+ var target=save_name(number)
  var cfg=ConfigFile.new()
- var exists=not testing and cfg.load(SAVE)==OK
+ var exists=not testing and cfg.load(target)==OK
  var ch=clampi(cfg.get_value("game","chapter",1),1,10)
  var sec=clampi(cfg.get_value("game","sector",8 if cfg.get_value("game","stage",0)>=2 else 1),1,8)
+ if exists and not billing.can_access(ch):
+  locked_slot=number
+  show_paywall("home")
+  return
+ slot=number
+ SAVE=target
  if exists and cfg.get_value("game","format",1)==1 and not FileAccess.file_exists(SAVE+".v2.bak"):
   if DirAccess.copy_absolute(ProjectSettings.globalize_path(SAVE),ProjectSettings.globalize_path(SAVE+".v2.bak"))!=OK:
    say("Sauvegarde de sécurité impossible. Vérifie l’espace libre.")
    return
  enter_region(ch,exists,false,sec)
  if not exists: persist()
+func show_paywall(origin):
+ paywall_origin=origin
+ mode="paywall"
+ hud.stick=Vector2.ZERO
+ if hero: ui()
+func _billing_changed():
+ if not is_instance_valid(hero): return
+ if billing.public_build and not billing.can_access(chapter) and mode not in ["home","paywall"]:
+  # Do not overwrite or reset a paid chapter if ownership has been revoked online.
+  locked_slot=slot
+  show_paywall("home")
+ elif mode=="paywall" and billing.owned:
+  if locked_slot>0:
+   var target=locked_slot
+   locked_slot=0
+   select_slot(target)
+  else: mode=paywall_origin
+ ui()
+func play_speech():
+ if mode=="dialogue" and line<story.size():
+  snd.speak(L.voice_language,chapter,sector,line)
+ else: snd.stop_speech()
 func task_type():
  if stage==1 and count<3: return kinds[count]
  return ""
@@ -224,20 +264,20 @@ func bridge():
  return chapter==1 and sector==1
 func prepare_chapter_story():
  var land=Lands[chapter-1]
- title=land[0]
- ending=land[4]
+ title=L.t(land[0])
+ ending=L.t(land[4])
  guide=Cast.GUIDES[chapter-1] if sector in [1,3,5,7] else Cast.ALLIES[chapter-1]
  guardian=Cast.MINIS[chapter-1] if sector==4 else Cast.BOSSES[chapter-1]
  foe=Cast.FOES[chapter-1]
  var element=land[8]
  if sector==1:
-  sector_name="Le sentier des "+element
+  sector_name=L.t("Le sentier des ")+L.t(element)
   story=[land[1],land[2],land[3]]
   task_names=land[5]
   kinds=land[6]
   return
  var tale=Tales[chapter-1][sector-2]
- sector_name=tale[0]
+ sector_name=L.t(tale[0])
  story=[tale[1],tale[2]]
  var local=["jump","dive","fly","hit2","take","jump","jump","hit3","fly","hit3"][chapter-1]
  match sector:
@@ -250,8 +290,8 @@ func prepare_chapter_story():
    task_names=["Éveille le prisme","Accorde le second","Scelle le dernier"]
    kinds=["hit2",local if chapter%2==0 else "hit3","hit3" if chapter%2==0 else "hit2"]
   4:
-   story.append("Récupère la clé du guet. Une fois les deux sceaux ouverts, "+guardian.name+" viendra à ta rencontre.")
-   task_names=["Trouve la clé","Force le premier sceau","Éveille "+guardian.name]
+   story.append(L.t("Récupère la clé du guet. Une fois les deux sceaux ouverts, ")+guardian.name+L.t(" viendra à ta rencontre."))
+   task_names=["Trouve la clé","Force le premier sceau",L.t("Éveille ")+guardian.name]
    kinds=["key","guard",local]
   5:
    story.append("Pour cette traversée, je peux masquer tes pas ou doubler l’expérience gagnée au combat. À toi de choisir.")
@@ -265,7 +305,7 @@ func prepare_chapter_story():
    task_names=["Délivre l’avant-poste","Défends la tour","Libère le dernier feu"]
    kinds=["guard","guard","guard"]
   8:
-   story.append("Libère les trois verrous. Saute quand le cercle rouge se resserre. Garde des baies pour le combat contre "+guardian.name+".")
+   story.append(L.t("Libère les trois verrous. Saute quand le cercle rouge se resserre. Garde des baies pour le combat contre ")+guardian.name+".")
    task_names=["Dissipe la brume","Brise le verrou","Ouvre le sanctuaire"]
    kinds=[local,"guard","hit3" if chapter%2==1 else "fly"]
 func update_orders():
@@ -536,7 +576,7 @@ func respawn():
   e.time=.7
  world.play(hero,"Idle_Breathing")
 func persist(manual=false):
- if testing or snap or mode in ["home","transition","credits","settings"]: return
+ if testing or snap or mode in ["home","transition","credits","settings","paywall"]: return
  var cfg=ConfigFile.new()
  var cp=player if manual and ground else checkpoint
  var fields={"chapter":chapter,"sector":sector,"resources":resources,"trials":trials,"crafted":crafted,"phase":phase,"flight_records":flight_records,"format":2,"checkpoint":cp,"hp":hp if manual else 100,"xp":xp,"stage":stage,"seeds":count,"sound":sound,"skills":skills,"points":points,"awards":talents_awarded,"tactic":tactic,"blessing":blessing,"best":best_times,"elapsed":elapsed,"loot":loot,"kills":saved_kills,"hits":hits}
@@ -561,6 +601,7 @@ func _notification(what):
    snd.shutdown()
    await get_tree().create_timer(.12).timeout
    get_tree().quit()
+  elif mode=="paywall": action("paywall_back")
   elif mode=="settings": action("back_settings")
   elif mode=="credits": action("home")
   elif mode=="game": action("pause")
@@ -643,6 +684,7 @@ func speak(id):
   world.play(sage,guide.idle)
   point_at_goal()
   say(narrative if choice.size()==2 else ("Le chrono démarre !" if sector==6 else "Suis le losange doré"),2.)
+ play_speech()
 func chest_in_reach():
  for c in chests:
   if c.node.visible and horizontal(player,c.p)<2.06 and absf(player.y-c.p.y)<1.9: return c
@@ -663,6 +705,15 @@ func award():
   points+=1
   say("Point de talent gagné  ·  Journal > Talents",3.1)
 func action(id):
+ if mode=="paywall":
+  match id:
+   "buy_full": billing.purchase()
+   "restore_full": billing.restore()
+   "paywall_back":
+    mode=paywall_origin
+    locked_slot=0
+  ui()
+  return
  if mode!="game":
   match id:
    "skills":
@@ -700,6 +751,15 @@ func action(id):
     previous_menu=mode
     mode="settings"
    "back_settings": mode=previous_menu
+   "language":
+    if mode=="settings":
+     L.cycle()
+     prepare_chapter_story()
+     read_slots()
+   "voice_language":
+    if mode=="settings": L.cycle(true)
+   "restore_full":
+    if mode=="settings": billing.restore()
    "toggle_update","check_update","install_update","cancel_update":
     if updates: updates.act(id)
    "resume":
@@ -769,6 +829,7 @@ func interact():
   line=0
   mode="dialogue"
   snd.fx("talk")
+  play_speech()
  elif stage==1:
   var kind=task_type()
   if kind=="dive":
@@ -777,13 +838,13 @@ func interact():
     return
    dive_time=1.12
   if kind=="escort" and horizontal(sage.position,player)>3.6:
-   say("Attends "+guide.name)
+   say(L.t("Attends ")+guide.name)
    return
   if kind=="guard" and guard():
    say("Bats la sentinelle du poste")
    return
   if kind.begins_with("hit") and hits<int(kind.right(1)):
-   say("Frappe le cristal  ·  %d/%d"%[hits,int(kind.right(1))])
+   say(L.t("Frappe le cristal  ·  %d/%d")%[hits,int(kind.right(1))])
    return
   if kind=="fly" and not glide:
    say("Saute, puis touche Planer près de l’anneau")
@@ -811,13 +872,13 @@ func interact():
     if elapsed<=50.: xp+=80
   checkpoint=world.at(player.x,-player.z)
   persist()
-  say("Épreuve réussie  •  %d / 3"%count,1.35)
-  if sector==6 and count==3: say("Course  ·  %.1f s   •   Record %.1f s"%[elapsed,best_times[chapter]]+("   +80 XP" if elapsed<=50. else ""),3.)
-  if sector==2 and count==1: say(guide.name+" t’accompagne jusqu’au refuge",2.4)
-  if sector==2 and count==3: say(guide.name+" est à l’abri !",2.4)
+  say(L.t("Épreuve réussie  •  %d / 3")%count,1.35)
+  if sector==6 and count==3: say(L.t("Course  ·  %.1f s   •   Record %.1f s")%[elapsed,best_times[chapter]]+("   +80 XP" if elapsed<=50. else ""),3.)
+  if sector==2 and count==1: say(guide.name+L.t(" t’accompagne jusqu’au refuge"),2.4)
+  if sector==2 and count==3: say(guide.name+L.t(" est à l’abri !"),2.4)
   fx.burst(world,seed.pos+UP*.6,Color("98ffda"))
   point_at_goal()
- elif stage==2: say("Frappe %s pour briser la brume"%guardian.name)
+ elif stage==2: say(L.t("Frappe %s pour briser la brume")%guardian.name)
  elif stage==3:
   if sector<8:
    xp+=35
@@ -856,7 +917,7 @@ func strike():
   pulse(goal()+UP*.4,"c6fbff",1.24)
   snd.fx("collect")
   if hits>=int(task_type().right(1)): interact()
-  else: say("Résonance  ·  %d / %s"%[hits,task_type().right(1)],.65)
+  else: say(L.t("Résonance  ·  %d / %s")%[hits,task_type().right(1)],.65)
  var closest=2.88
  var target=null
  for e in enemies:
@@ -885,7 +946,7 @@ func strike():
    world.play(target.obj,guardian.hurt,false)
    world.sun.light_color=Color("f1acff") if phase==2 else Color("ffc954")
    point_at_goal()
-   say("Umbrelith  ·  Forme %d / 3"%phase,1.35)
+   say(L.t("Umbrelith  ·  Forme %d / 3")%phase,1.35)
    persist()
    return
   target.hit=.16
@@ -903,7 +964,7 @@ func strike():
    if target.boss:
     stage=3
     checkpoint=world.at(player.x,-player.z)
-    say("%s est libre !"%guardian.name)
+    say(L.t("%s est libre !")%guardian.name)
     award()
     snd.fx("collect")
     point_at_goal()
@@ -1152,7 +1213,7 @@ func step(dt):
   if bridge() and stage==1 and player.z< -50. and not next_hint:
    say("Deux touches sur Saut pour planer",2.8)
    next_hint=true
-  if stage==0 and player.z< -9.: say("Touche Vue pour retrouver "+guide.name,.42)
+  if stage==0 and player.z< -9.: say(L.t("Touche Vue pour retrouver ")+guide.name,.42)
   highlight.visible=stage!=2 and horizontal(waypoint(),player)<21.
   if guiding and waypoint()==goal(): point_at_goal()
   guiding=waypoint()!=goal()
@@ -1182,18 +1243,18 @@ func progress():
 func ui():
  var delta=waypoint()-player
  var dist=horizontal(player,waypoint())
- var label="Retrouve "+guide.name
- if stage==1: label=task_names[count]
- elif stage==2: label=guardian.name+("  ·  Forme %d/3"%phase if chapter==10 and sector==8 else "  ·  Brise la brume") if last_enemy>=0 else "Rejoins "+guardian.name
+ var label=L.t("Retrouve ")+guide.name
+ if stage==1: label=L.t(task_names[count])
+ elif stage==2: label=guardian.name+(L.t("  ·  Forme %d/3")%phase if chapter==10 and sector==8 else L.t("  ·  Brise la brume")) if last_enemy>=0 else L.t("Rejoins ")+guardian.name
  elif stage>=3: label="Rallume le sanctuaire" if sector==8 else "Franchis le passage"
  if waypoint()!=goal(): label="Rejoins le pont" if count==1 else "Retraverse le pont"
  if horizontal(player,goal())<=2.24 and stage!=2:
-  var verbs={"fly":"Saute et plane dans l’anneau","hit2":"Attaque  ·  %d/2"%hits,"hit3":"Attaque  ·  %d/3"%hits,"jump":"Saute vers la lueur","guard":"Attaque la sentinelle" if guard() else "Agir  ·  Libère le poste","dive":"Agir  ·  Plonger"}
-  label=["Agir  ·  Parler à "+guide.name,verbs.get(task_type(),"Agir  ·  "+label),"","Agir  ·  "+label,"Sanctuaire restauré"][stage]
+  var verbs={"fly":"Saute et plane dans l’anneau","hit2":L.t("Attaque  ·  %d/2")%hits,"hit3":L.t("Attaque  ·  %d/3")%hits,"jump":"Saute vers la lueur","guard":"Attaque la sentinelle" if guard() else "Agir  ·  Libère le poste","dive":"Agir  ·  Plonger"}
+  label=[L.t("Agir  ·  Parler à ")+guide.name,L.t(verbs.get(task_type(),L.t("Agir  ·  ")+L.t(label))),"",L.t("Agir  ·  ")+L.t(label),"Sanctuaire restauré"][stage]
  elif chest_in_reach(): label="Agir  ·  Ouvre le coffre"
  if stage==1 and sector==6: label+="  ·  %d s"%int(elapsed)
  var a=progress()
- var optional=["%d/4 · Cueillir quatre baies de lune"%mini(a[0],4),"%d/3 · Repousser trois sentinelles"%mini(a[1],3),"%d/1 · Fabriquer un élixir de soin"%a[2],"%d/1 · Planer sur quatre mètres"%a[3]]
+ var optional=[L.t("%d/4 · Cueillir quatre baies de lune")%mini(a[0],4),L.t("%d/3 · Repousser trois sentinelles")%mini(a[1],3),L.t("%d/1 · Fabriquer un élixir de soin")%a[2],L.t("%d/1 · Planer sur quatre mètres")%a[3]]
  var name_shown=""
  var percent=-1
  if last_enemy>=0 and last_enemy<enemies.size():
@@ -1205,12 +1266,12 @@ func ui():
  state.merge({"optional":optional,"ending":ending,"slots":slots,"resume_slot":resume_slot,"difficulty":["Détente","Aventure","Expert"][difficulty],"mission":[1,2+count,5,6,6][stage],"boss":name_shown,"resources":resources})
  state.merge({"sector":sector,"sector_name":sector_name,"subgoal":mini(count+1,3),"choices":choices(),"points":points,"skills":skills.duplicate(),"route":route})
  if mode=="victory":
-  state.results="%d adversaires vaincus   ·   %d coffres ouverts"%[saved_kills,loot]
+  state.results=L.t("%d adversaires vaincus   ·   %d coffres ouverts")%[saved_kills,loot]
  if mode=="transition":
   state.chapter=next_ch
   state.sector=next_sec
-  state.title=Lands[next_ch-1][0]
-  state.sector_name=Tales[next_ch-1][next_sec-2][0] if next_sec>1 else "Le sentier des "+Lands[next_ch-1][8]
+  state.title=L.t(Lands[next_ch-1][0])
+  state.sector_name=L.t(Tales[next_ch-1][next_sec-2][0]) if next_sec>1 else L.t("Le sentier des ")+L.t(Lands[next_ch-1][8])
  if mode=="map":
   state.opponents=[]
   state.chests=[]
@@ -1218,6 +1279,7 @@ func ui():
    if e.hp>0: state.opponents.append(map_uv(e.obj.position))
   for c in chests:
    if c.node.visible: state.chests.append(map_uv(c.p))
+ state.merge({"public_build":billing.public_build,"owned":billing.owned,"purchase_price":billing.price,"purchase_status":billing.status,"can_purchase":billing.can_purchase(),"language":L.language,"voice_language":L.voice_language,"version":ProjectSettings.get_setting("application/config/version")})
  if updates and mode in ["settings","home"]: state.merge(updates.state())
  var render_mode=SubViewport.UPDATE_DISABLED if mode=="home" else SubViewport.UPDATE_ALWAYS
  if view.render_target_update_mode!=render_mode: view.render_target_update_mode=render_mode

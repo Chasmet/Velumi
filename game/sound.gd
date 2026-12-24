@@ -17,6 +17,7 @@ const SOUNDS := {
 }
 const STEPS := ["step", "step2", "step3"]
 const LIMIT_MS := {"step":115, "swing":75, "hit":55, "hurt":120, "talk":210, "save":290, "win":800, "over":800}
+var _speech := AudioStreamPlayer.new()
 var _forest := AudioStreamPlayer.new()
 var _voices: Array[AudioStreamPlayer] = []
 var _last_time := {}
@@ -30,6 +31,8 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_rng.randomize()
 	add_child(_forest)
+	add_child(_speech)
+	_speech.finished.connect(stop_speech)
 	var background: AudioStreamOggVorbis = FOREST
 	background.loop = true
 	_forest.stream = background
@@ -56,6 +59,7 @@ func toggle(enabled: bool) -> void:
 		elif not _forest.playing:
 			_start()
 	else:
+		stop_speech()
 		_forest.stream_paused = true
 		for player in _voices:
 			player.stop()
@@ -94,7 +98,25 @@ func fx(cue: String) -> void:
 	voice.stream = SOUNDS[cue]
 	voice.play()
 
+func stop_speech() -> void:
+	_speech.stop()
+	_speech.stream = null
+	if _enabled: _forest.volume_db = 0.0
+
+func speak(locale: String, chapter: int, sector: int, line: int) -> void:
+	stop_speech()
+	if not _enabled: return
+	var path := "res://play/voices/%s/c%02d_s%02d_l%02d.ogg" % [locale,chapter,sector,line+1]
+	if not ResourceLoader.exists(path): return
+	var track = load(path)
+	if not track is AudioStream: return
+	_speech.stream = track
+	_speech.volume_db = 0.0
+	_forest.volume_db = -14.0
+	_speech.play()
+
 func shutdown() -> void:
+	stop_speech()
 	_enabled = false
 	if _duck and _duck.is_valid():
 		_duck.kill()

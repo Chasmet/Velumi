@@ -1,0 +1,34 @@
+{
+  "developer": "Sync 30 Numérique",
+  "package": "com.sync30.velumi.play",
+  "version": "0.5.0",
+  "versionCode": 1,
+  "distribution": "All supported Google Play countries and regions",
+  "download_price": "FREE",
+  "product_id": "velumi_full_unlock",
+  "product_type": "non-consumable one-time purchase",
+  "base_price_eur_ttc": "1.39",
+  "locale": {
+    "fr-FR": {
+      "title": "VELUMI : Le Souffle des Bois",
+      "short_description": "Explore un monde vivant. Essaie le chapitre 1 avant de débloquer l'aventure.",
+      "description": "Un voyage fantastique au cœur de terres mystérieuses. Explore les régions, découvre des personnages et des créatures, résous des épreuves, combats les gardiens et protège les sanctuaires.\n\nLe premier chapitre est accessible gratuitement, sans limite de temps. Un achat unique intégré débloque la suite de l'aventure. Dix chapitres et quatre-vingts secteurs à explorer. Trois emplacements de sauvegarde et des réglages de difficulté. Jouable en portrait sur Android.\n\nInterface et dialogues écrits : français, anglais et espagnol.\n\nSync 30 Numérique — https://sync30.onrender.com/numerique/",
+      "product_title": "VELUMI — Jeu complet",
+      "product_description": "Débloque définitivement les chapitres 2 à 10 avec un achat unique."
+    },
+    "en-US": {
+      "title": "VELUMI: Breath of the Woods",
+      "short_description": "Explore a living world. Try chapter one before unlocking the full adventure.",
+      "description": "A fantasy journey through mysterious lands. Explore the regions, discover characters and creatures, solve challenges, battle guardians and protect the sanctuaries.\n\nPlay the entire first chapter free, with no time limit. A single in-app purchase unlocks the rest of the adventure. Ten chapters and eighty sectors to explore. Three save slots and adjustable difficulty. Designed for portrait play on Android.\n\nWritten interface and dialogue: English, French and Spanish.\n\nSync 30 Numérique — https://sync30.onrender.com/numerique/",
+      "product_title": "VELUMI — Full game",
+      "product_description": "Unlock chapters 2 through 10 permanently with a single purchase."
+    },
+    "es-ES": {
+      "title": "VELUMI: Aliento del bosque",
+      "short_description": "Explora un mundo vivo. Prueba el primer capítulo y desbloquea la aventura.",
+      "description": "Un viaje fantástico por tierras misteriosas. Explora las regiones, conoce personajes y criaturas, supera pruebas, combate a los guardianes y protege los santuarios.\n\nJuega gratis el primer capítulo completo, sin límite de tiempo. Una sola compra dentro de la aplicación desbloquea el resto de la aventura. Diez capítulos y ochenta sectores por explorar. Tres espacios de guardado y dificultad ajustable. Diseñado para jugar en vertical en Android.\n\nInterfaz y diálogos escritos: español, francés e inglés.\n\nSync 30 Numérique — https://sync30.onrender.com/numerique/",
+      "product_title": "VELUMI — Juego completo",
+      "product_description": "Desbloquea para siempre los capítulos 2 a 10 con una sola compra."
+    }
+  }
+}

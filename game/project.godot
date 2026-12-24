@@ -2,8 +2,8 @@
 config_version=5
 [application]
 config/name="VELUMI"
-config/version="0.4.0"
-config/version_code=4
+config/version="0.5.0"
+config/version_code=5
 config/features=PackedStringArray("4.8", "GL Compatibility")
 run/main_scene="res://main.tscn"
 config/icon="res://identity/logo.png"
