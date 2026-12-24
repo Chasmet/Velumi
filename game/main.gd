@@ -3,6 +3,8 @@ const L=preload("res://play/localization.gd")
 var billing=preload("res://play/play_store.gd").new()
 var paywall_origin="victory"
 var locked_slot=0
+var review_dialog: AcceptDialog
+var review_touch_emulation=false
 var world=preload("res://forest.gd").new()
 var hud=preload("res://hud.gd").new()
 var camera=Camera3D.new()
@@ -133,6 +135,10 @@ func install(absolute_path):
 func save_name(i):
  return "user://racines_v1.cfg" if i==1 else "user://elyr_%d.cfg"%i
 func read_slots():
+ if billing.review_access:
+  slots=["Nouvelle partie","Nouvelle partie","Nouvelle partie"]
+  resume_slot=1
+  return
  resume_slot=1
  var newest=-1
  for i in 3:
@@ -216,6 +222,9 @@ func travel(ch,sec):
  hud.stick=Vector2.ZERO
  ui()
 func select_slot(number):
+ if billing.review_access:
+  enter_region(1,false)
+  return
  var target=save_name(number)
  var cfg=ConfigFile.new()
  var exists=not testing and cfg.load(target)==OK
@@ -576,7 +585,7 @@ func respawn():
   e.time=.7
  world.play(hero,"Idle_Breathing")
 func persist(manual=false):
- if testing or snap or mode in ["home","transition","credits","settings","paywall"]: return
+ if testing or snap or billing.review_access or mode in ["home","transition","credits","settings","paywall"]: return
  var cfg=ConfigFile.new()
  var cp=player if manual and ground else checkpoint
  var fields={"chapter":chapter,"sector":sector,"resources":resources,"trials":trials,"crafted":crafted,"phase":phase,"flight_records":flight_records,"format":2,"checkpoint":cp,"hp":hp if manual else 100,"xp":xp,"stage":stage,"seeds":count,"sound":sound,"skills":skills,"points":points,"awards":talents_awarded,"tactic":tactic,"blessing":blessing,"best":best_times,"elapsed":elapsed,"loot":loot,"kills":saved_kills,"hits":hits}
@@ -592,6 +601,9 @@ func persist(manual=false):
   say("Partie sauvegardée",2.)
   snd.fx("save")
 func _notification(what):
+ if what==NOTIFICATION_WM_GO_BACK_REQUEST and is_instance_valid(review_dialog) and review_dialog.visible:
+  review_dialog.canceled.emit()
+  return
  if what==NOTIFICATION_APPLICATION_RESUMED and not waiting_install.is_empty():
   waiting_install=""
   if updates: updates.set_install_status("Touche Installer pour poursuivre après autorisation.")
@@ -610,6 +622,7 @@ func _notification(what):
   persist(true)
   action("pause")
 func _input(e):
+ if is_instance_valid(review_dialog) and review_dialog.visible: return
  if not e is InputEventKey or not e.pressed or e.echo: return
  var k=e.keycode
  if k==KEY_ESCAPE:
@@ -704,7 +717,80 @@ func award():
   talents_awarded+=1
   points+=1
   say("Point de talent gagné  ·  Journal > Talents",3.1)
+func open_review_dialog():
+ if is_instance_valid(review_dialog): return
+ var d=AcceptDialog.new()
+ review_dialog=d
+ d.title=L.t("Accès revue Google Play")
+ d.exclusive=true
+ d.min_size=Vector2i(610,420)
+ d.ok_button_text=L.t("Ouvrir")
+ var v=VBoxContainer.new()
+ v.add_theme_constant_override("separation",10)
+ d.add_child(v)
+ var details=Label.new()
+ details.text=L.t("Accès réservé à la revue. Aucun achat ni sauvegarde n’est effectué.")
+ details.autowrap_mode=TextServer.AUTOWRAP_WORD_SMART
+ v.add_child(details)
+ var code=LineEdit.new()
+ code.placeholder_text=L.t("Code fourni dans Play Console")
+ code.secret=true
+ code.max_length=64
+ code.visible=not billing.review_access
+ v.add_child(code)
+ var ch=OptionButton.new()
+ for i in range(1,11): ch.add_item(L.t("Chapitre %d")%i,i)
+ ch.select(0)
+ v.add_child(ch)
+ var sec=OptionButton.new()
+ for i in range(1,9): sec.add_item(L.t("Secteur %d/8")%i,i)
+ sec.select(0)
+ v.add_child(sec)
+ var status=Label.new()
+ status.text=""
+ v.add_child(status)
+ d.dialog_hide_on_ok=false
+ d.confirmed.connect(func():
+  if not billing.review_access and not billing.activate_review(code.text):
+   code.clear()
+   status.text=L.t("Code invalide.")
+   return
+  code.clear()
+  d.hide()
+  d.queue_free()
+  review_dialog=null
+  hud.set_process_input(true)
+  Input.emulate_mouse_from_touch=review_touch_emulation
+  locked_slot=0
+  read_slots()
+  enter_region(ch.get_selected_id(),false,false,sec.get_selected_id()))
+ var close=func():
+  if review_dialog!=d: return
+  d.hide()
+  d.queue_free()
+  review_dialog=null
+  hud.set_process_input(true)
+  Input.emulate_mouse_from_touch=review_touch_emulation
+ d.canceled.connect(close)
+ d.close_requested.connect(close)
+ if billing.review_access:
+  d.add_button(L.t("Quitter la revue"),true,"leave_review")
+  d.custom_action.connect(func(id):
+   if id=="leave_review":
+    d.hide()
+    close.call()
+    billing.review_access=false
+    mode="home"
+    read_slots()
+    ui())
+ add_child(d)
+ hud.set_process_input(false)
+ review_touch_emulation=Input.emulate_mouse_from_touch
+ Input.emulate_mouse_from_touch=true
+ d.popup_centered(Vector2i(620,430))
+ if code.visible: code.grab_focus()
 func action(id):
+ if is_instance_valid(review_dialog) and review_dialog.visible: return
  if mode=="paywall":
   match id:
    "buy_full": billing.purchase()
@@ -760,6 +846,9 @@ func action(id):
     if mode=="settings": L.cycle(true)
    "restore_full":
     if mode=="settings": billing.restore()
+   "review_access":
+    if mode=="settings" and billing.public_build:
+     open_review_dialog()
    "privacy_policy":
     if mode=="settings" and billing.public_build:
      OS.shell_open("https://chasmet.github.io/sync30/velumi/privacy.html")
@@ -1282,7 +1371,7 @@ func ui():
    if e.hp>0: state.opponents.append(map_uv(e.obj.position))
   for c in chests:
    if c.node.visible: state.chests.append(map_uv(c.p))
- state.merge({"public_build":billing.public_build,"owned":billing.owned,"purchase_price":billing.price,"purchase_status":billing.status,"can_purchase":billing.can_purchase(),"language":L.language,"voice_language":L.voice_language,"version":ProjectSettings.get_setting("application/config/version")})
+ state.merge({"public_build":billing.public_build,"review_access":billing.review_access,"owned":billing.owned,"purchase_price":billing.price,"purchase_status":billing.status,"can_purchase":billing.can_purchase(),"language":L.language,"voice_language":L.voice_language,"version":ProjectSettings.get_setting("application/config/version")})
  if updates and mode in ["settings","home"]: state.merge(updates.state())
  var render_mode=SubViewport.UPDATE_DISABLED if mode=="home" else SubViewport.UPDATE_ALWAYS
  if view.render_target_update_mode!=render_mode: view.render_target_update_mode=render_mode

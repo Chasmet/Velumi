@@ -7,6 +7,8 @@ const KEY_PATH = "res://play/billing_public_key.pem"
 const CACHE_PATH = "user://velumi_play_entitlement.cfg"
 const PLUGIN = "GodotGooglePlayBilling"
 var public_build := OS.has_feature("play_store")
+var review_access := false
+const REVIEW_HASH_PATH = "res://play/review_code_hash.txt"
 var plugin = null
 var public_key: CryptoKey
 var owned := false
@@ -44,9 +46,18 @@ func _exit_tree() -> void:
 func _notification(what: int) -> void:
  if what == NOTIFICATION_APPLICATION_RESUMED and public_build: restore()
 func can_access(chapter: int) -> bool:
- return chapter == 1 or not public_build or owned
+ return chapter == 1 or not public_build or owned or review_access
+static func review_code_valid(code: String, expected: String) -> bool:
+ if code.length() != 43 or expected.length() != 64: return false
+ return code.sha256_text() == expected
+func activate_review(code: String) -> bool:
+ if not public_build: return false
+ var expected := FileAccess.get_file_as_string(REVIEW_HASH_PATH).strip_edges()
+ if not review_code_valid(code.strip_edges(),expected): return false
+ review_access=true
+ return true
 func can_purchase() -> bool:
- return public_build and plugin != null and public_key != null and not owned and not price.is_empty() and not connecting and not querying and pending_ack.is_empty()
+ return public_build and not review_access and plugin != null and public_key != null and not owned and not price.is_empty() and not connecting and not querying and pending_ack.is_empty()
 func restore() -> void:
  if not public_build or plugin == null: return
  if plugin.isReady(): _on_connected()

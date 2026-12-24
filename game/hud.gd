@@ -118,7 +118,7 @@ func sync(state: Dictionary) -> void:
 		state.get("slots") if next=="home" else null,state.get("resume_slot"),state.get("difficulty"),state.get("resources"),
 		state.get("optional") if next=="bag" else null,state.get("ending"),
 		state.get("auto_update"),state.get("version"),state.get("can_update"),state.get("downloading"),
-		state.get("update_status"),state.get("update_notes") if next=="settings" else null, state.get("language"),state.get("voice_language"),state.get("owned"),state.get("purchase_price"),state.get("purchase_status"),state.get("can_purchase")])
+		state.get("update_status"),state.get("update_notes") if next=="settings" else null, state.get("language"),state.get("voice_language"),state.get("review_access"),state.get("owned"),state.get("purchase_price"),state.get("purchase_status"),state.get("can_purchase")])
 	if _signature != sig:
 		_signature = sig
 		queue_redraw()
@@ -837,8 +837,9 @@ func _public_settings() -> void:
 	var extra := _h-484.
 	_option("language",L.t("Langue")+" · "+L.NAMES[L.LANGS.find(L.language)],61,124.+extra*.11,598,true)
 	_option("voice_language",L.t("Voix")+" · "+L.NAMES[L.LANGS.find(L.voice_language)],61,205.+extra*.32,598)
-	_option("restore_full","Restaurer mon achat",61,286.+extra*.55,598)
-	_txt("Jeu complet déverrouillé." if _state.get("owned",false) else str(_state.get("purchase_status","")),61,342.+extra*.7,598,19,DIM)
+	_option("restore_full","Restaurer mon achat",61,286.+extra*.55,294,false,not _state.get("review_access",false))
+	_option("review_access","Accès revue",365,286.+extra*.55,294)
+	_txt("Mode revue · partie non sauvegardée" if _state.get("review_access",false) else ("Jeu complet déverrouillé." if _state.get("owned",false) else str(_state.get("purchase_status",""))),61,342.+extra*.7,598,19,DIM)
 	_option("privacy_policy","Confidentialité",61,_h-64.,294)
 	_option("back_settings","Retour",365,_h-64.,294,true)
 

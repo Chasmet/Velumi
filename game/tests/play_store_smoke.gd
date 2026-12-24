@@ -88,6 +88,56 @@ func run():
   DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
  else:
   check(false,"Test requires an isolated, empty XDG_DATA_HOME")
+ # Reviewer access is not a purchase and never rewrites an existing save.
+ var sample="r".repeat(43)
+ check(Store.review_code_valid(sample,sample.sha256_text()),"Review valid digest")
+ check(not Store.review_code_valid(sample+"x",sample.sha256_text()),"Review wrong code")
+ check(not g.billing.activate_review("invalid"),"No access with invalid code")
+ check(not g.billing.owned and not g.billing.can_access(2),"Invalid review retains purchase gate")
+ g.mode="settings"
+ g.open_review_dialog()
+ await process_frame
+ check(is_instance_valid(g.review_dialog) and g.review_dialog.visible,"Review dialog opens")
+ if is_instance_valid(g.review_dialog):
+  g.review_dialog.canceled.emit()
+  await process_frame
+ check(not is_instance_valid(g.review_dialog),"Review dialog closes")
+ var review_code=OS.get_environment("VELUMI_TEST_REVIEW_CODE")
+ if not review_code.is_empty():
+  check(g.billing.activate_review(review_code),"Actual reviewer credential matches")
+ else:
+  # CI only verifies gate behavior; no production credential in repository.
+  g.billing.review_access=true
+ check(g.billing.can_access(10) and not g.billing.owned and not g.billing.can_purchase(),"Review separate from purchase")
+ g.mode="settings"
+ g.open_review_dialog()
+ await process_frame
+ var options=g.review_dialog.find_children("*","OptionButton",true,false)
+ check(options.size()==2,"Review chapter and sector chooser")
+ if options.size()==2:
+  options[0].select(9)
+  options[1].select(7)
+  g.review_dialog.confirmed.emit()
+  await process_frame
+  check(g.chapter==10 and g.sector==8 and g.mode=="game","Review opens selected end-game sector")
+  check(not is_instance_valid(g.review_dialog) and not Input.emulate_mouse_from_touch,"Review dialog releases touch")
+ g.mode="game"
+ g.testing=false
+ var review_path=g.save_name(3)
+ var old_save=g.SAVE
+ g.SAVE=review_path
+ check(not FileAccess.file_exists(review_path),"Isolated review save fixture")
+ g.persist(true)
+ check(not FileAccess.file_exists(review_path),"Reviewer cannot write player save")
+ g.SAVE=old_save
+ g.testing=true
+ g.mode="settings"
+ g.open_review_dialog()
+ await process_frame
+ if is_instance_valid(g.review_dialog):
+  g.review_dialog.custom_action.emit("leave_review")
+  await process_frame
+ check(not g.billing.review_access and g.mode=="home" and not g.billing.can_access(2),"Review exit restores purchase gate")
  for n in range(1,4):
   check(ResourceLoader.exists("res://play/voices/en/c01_s01_l%02d.ogg"%n),"English voice asset")
  g.billing.public_build=false

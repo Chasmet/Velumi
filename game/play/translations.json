@@ -2014,5 +2014,41 @@
   "Confidentialité": [
     "Privacy policy",
     "Privacidad"
+  ],
+  "Accès revue": [
+    "Review access",
+    "Acceso de revisión"
+  ],
+  "Accès revue Google Play": [
+    "Google Play review access",
+    "Acceso de revisión de Google Play"
+  ],
+  "Accès réservé à la revue. Aucun achat ni sauvegarde n’est effectué.": [
+    "Review access only. No purchase or save is performed.",
+    "Acceso exclusivo de revisión. No se realiza ninguna compra ni se guarda la partida."
+  ],
+  "Code fourni dans Play Console": [
+    "Code provided in Play Console",
+    "Código proporcionado en Play Console"
+  ],
+  "Ouvrir": [
+    "Open",
+    "Abrir"
+  ],
+  "Chapitre %d": [
+    "Chapter %d",
+    "Capítulo %d"
+  ],
+  "Code invalide.": [
+    "Invalid code.",
+    "Código no válido."
+  ],
+  "Quitter la revue": [
+    "Exit review",
+    "Salir de la revisión"
+  ],
+  "Mode revue · partie non sauvegardée": [
+    "Review mode · game not saved",
+    "Modo de revisión · partida no guardada"
   ]
 }
