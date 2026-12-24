@@ -60,6 +60,7 @@ const Lands=preload("res://chronicle.gd").AREAS
 const UP=Vector3.UP
 var SAVE="user://racines_v1.cfg"
 var slots=["Nouvelle partie","Nouvelle partie","Nouvelle partie"]
+var resume_slot=1
 var slot=1
 var chapter=1
 var title=""
@@ -125,13 +126,20 @@ func install(absolute_path):
 func save_name(i):
  return "user://racines_v1.cfg" if i==1 else "user://elyr_%d.cfg"%i
 func read_slots():
+ resume_slot=1
+ var newest=-1
  for i in 3:
   var cfg=ConfigFile.new()
   slots[i]="Nouvelle partie"
   if not testing and cfg.load(save_name(i+1))==OK:
    var ch=clampi(cfg.get_value("game","chapter",1),1,10)
-   slots[i]="%02d.%d  ·  %s"%[ch,cfg.get_value("game","sector",8 if cfg.get_value("game","stage",0)>=2 else 1),Lands[ch-1][0]]
+   var sec=clampi(cfg.get_value("game","sector",8 if cfg.get_value("game","stage",0)>=2 else 1),1,8)
+   slots[i]="Chapitre %d · Secteur %d/8"%[ch,sec]
    if ch==10 and cfg.get_value("game","stage",0)==4: slots[i]="Épilogue  ·  Elyr sauvé"
+   var changed=FileAccess.get_modified_time(save_name(i+1))
+   if changed>newest or (changed==newest and slot==i+1):
+    newest=changed
+    resume_slot=i+1
 const Tales=preload("res://dialogues.gd").TALES
 var fx=preload("res://fx.gd").new()
 var sector=1
@@ -672,10 +680,13 @@ func action(id):
     if mode=="pause": persist(true)
     read_slots()
     mode="home"
+   "continue_saved":
+    if mode=="home": select_slot(resume_slot)
    "slot1","slot2","slot3":
     if mode=="home": select_slot(int(id.right(1)))
    "credits": mode="credits"
    "difficulty": difficulty=(difficulty+1)%3
+   "difficulty_prev": difficulty=(difficulty+2)%3
    "next":
     if mode=="victory" and chapter<10: travel(chapter+1,1)
    "craft":
@@ -1154,7 +1165,7 @@ func step(dt):
    s.node.rotation.y=age
   world.living(player,dt)
   update_camera(dt)
- elif mode in ["victory","dialogue","home","settings","credits"]:
+ elif mode in ["victory","dialogue","settings","credits"]:
   world.living(player,dt)
   highlight.visible=false
  ui()
@@ -1191,7 +1202,7 @@ func ui():
    name_shown=e.data.name
    percent=ceili(100.*e.hp/e.maxhp)
  var state={"hp":hp,"stamina":int(stamina),"level":1+floori(xp/100.),"xp":xp%100,"mode":mode,"speaker":guide.name,"speech":story[mini(line,story.size()-1)],"essence":count,"title":title,"chapter":chapter,"player_uv":map_uv(player),"goal_uv":map_uv(waypoint()),"air":"Replier" if glide else ("Planer" if not ground else "Saut"),"boss_hp":percent,"sound":sound,"sprint":sprint,"objective":label,"distance":dist,"angle":atan2(delta.x,-delta.z)+yaw,"toast":notice if timer>0. else ""}
- state.merge({"optional":optional,"ending":ending,"slots":slots,"difficulty":["Détente","Aventure","Expert"][difficulty],"mission":[1,2+count,5,6,6][stage],"boss":name_shown,"resources":resources})
+ state.merge({"optional":optional,"ending":ending,"slots":slots,"resume_slot":resume_slot,"difficulty":["Détente","Aventure","Expert"][difficulty],"mission":[1,2+count,5,6,6][stage],"boss":name_shown,"resources":resources})
  state.merge({"sector":sector,"sector_name":sector_name,"subgoal":mini(count+1,3),"choices":choices(),"points":points,"skills":skills.duplicate(),"route":route})
  if mode=="victory":
   state.results="%d adversaires vaincus   ·   %d coffres ouverts"%[saved_kills,loot]
@@ -1208,6 +1219,8 @@ func ui():
   for c in chests:
    if c.node.visible: state.chests.append(map_uv(c.p))
  if updates and mode in ["settings","home"]: state.merge(updates.state())
+ var render_mode=SubViewport.UPDATE_DISABLED if mode=="home" else SubViewport.UPDATE_ALWAYS
+ if view.render_target_update_mode!=render_mode: view.render_target_update_mode=render_mode
  hud.sync(state)
 func shot():
  snd.shutdown()

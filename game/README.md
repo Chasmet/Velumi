@@ -1,10 +1,10 @@
 # VELUMI · Le Souffle des Bois
 
-Version Android ARM64 0.3.0 de Sync 30 Numérique. Les dix chapitres comportent chacun huit secteurs de 145 mètres, soit 11,6 km de progression sur leur axe longitudinal. Elle tourne hors ligne. Seules les mises à jour utilisent Internet.
+Version Android ARM64 0.4.0 de Sync 30 Numérique. Les dix chapitres comportent chacun huit secteurs de 145 mètres, soit 11,6 km de progression sur leur axe longitudinal. Elle tourne hors ligne. Seules les mises à jour utilisent Internet.
 
 ## Jouer
 
-Installer l’APK signé depuis la rubrique Releases de Chasmet/Velumi, en conservant la version précédente et ses données. Ouvrir son emplacement habituel. Le premier chargement du format précédent garde une copie .v2.bak dans le répertoire privé du jeu. Une partie en cours reprend au secteur 1 du chapitre, ou directement au secteur 8 si le boss était déjà atteint. Un épilogue acquis reste accessible. Sélectionner la difficulté depuis l’accueil.
+Installer l’APK signé depuis la rubrique Releases de Chasmet/Velumi, en conservant la version précédente et ses données. Depuis le nouvel écran d’accueil, choisir Reprendre l’aventure pour charger la dernière partie enregistrée ou ouvrir son emplacement habituel. Le logo et l’illustration d’accueil sont les visuels validés. Les boutons et la progression sont rendus dynamiquement. La police Lora est distribuée sous SIL OFL dans fonts/ Le premier chargement du format précédent garde une copie .v2.bak dans le répertoire privé du jeu. Une partie en cours reprend au secteur 1 du chapitre, ou directement au secteur 8 si le boss était déjà atteint. Un épilogue acquis reste accessible. Sélectionner la difficulté depuis l’accueil.
 
 Faire glisser le doigt sur le paysage pour orienter la caméra. Le bouton Vue recentre la caméra vers l’objectif. Approcher le losange et utiliser Agir. Saut devient Planer en l’air. Interrompre la voile avec Replier. Esquiver une onde en sautant juste avant l’impact. Le sac indique les quêtes annexes et permet de transformer deux baies en élixir.
 

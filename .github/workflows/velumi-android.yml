@@ -208,7 +208,7 @@ jobs:
               count=re.search(r"(?im)^versionCode:\s*(\d+)\s*$",rel.get("body") or "")
               if parts(old.lstrip("v"))>=parts(version) or (count and int(count[1])>=code):
                   raise SystemExit("Both version and versionCode must increase")
-          notes=f"VELUMI • Android ARM64 • Sync 30 Numérique\n80 secteurs, 20 gardiens et 20 décisions. Talents, escortes et courses en vol. Sauvegardes 0.2.0 prises en charge.\n\nversionCode: {code}\nSHA256: {digest}\n"
+          notes=f"VELUMI • Android ARM64 • Sync 30 Numérique\nNouvel accueil et logo VELUMI. Reprise rapide, trois sauvegardes, difficultés et réglages. 80 secteurs et 20 gardiens. Sauvegardes précédentes prises en charge.\n\nversionCode: {code}\nSHA256: {digest}\n"
           if not exists:
               print(gh("release","create",tag,str(target),"--repo",repo,"--target",env["GITHUB_SHA"],
                        "--title",f"VELUMI {version} · Android ARM64","--notes",notes,"--latest"))

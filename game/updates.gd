@@ -18,8 +18,8 @@ const CDN := [
 	"https://github-releases.githubusercontent.com/",
 	"https://github-production-release-asset-2e65be.s3.amazonaws.com/"
 ]
-var _version := str(ProjectSettings.get_setting("application/config/version", "0.3.0"))
-var _version_code := int(ProjectSettings.get_setting("application/config/version_code", 3))
+var _version := str(ProjectSettings.get_setting("application/config/version", "0.4.0"))
+var _version_code := int(ProjectSettings.get_setting("application/config/version_code", 4))
 var _auto := true
 var _last := 0
 var _last_text := ""

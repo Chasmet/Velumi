@@ -17,6 +17,9 @@ var _h := 576.0
 var _joy := Vector2.ZERO
 var _jr := 120.0
 var _face: Texture2D
+var _home_art := preload("res://identity/home.png")
+var _home_font := preload("res://fonts/Lora_400Regular.ttf")
+var _home_bold := preload("res://fonts/Lora_700Bold.ttf")
 var _font: Font
 var _em: Font
 var _skin: Dictionary = {}
@@ -46,6 +49,9 @@ func _ready() -> void:
 	_em = strong
 	if ResourceLoader.exists("res://portrait.png"):
 		_face = load("res://portrait.png")
+	_skin.home_cta = _gradient(["1d6146","2e8258","143d2b","0d2d23"],false)
+	_skin.home_card = _gradient(["213e2c","122d23","102920","0b2018"],false)
+	_skin.home_bg = _gradient(["102d20","0d291d","071812","0d1b14"],false)
 	_skin.top = _gradient(["1d302d", "132322", "0e1b1b", "091817"],false)
 	_skin.pad = _gradient(["152823", "142421", "101e1c", "091616"],true)
 	_skin.disc = _gradient(["304440", "1a302d", "132421", "0b1718"],true)
@@ -75,9 +81,14 @@ func _gradient(palette: Array, radial: bool) -> GradientTexture2D:
 	return tex
 
 func _layout() -> void:
-	_zoom = maxf(.01,minf(size.x/720.,size.y*.4/484.))
-	_origin = Vector2((size.x-720.*_zoom)*.5,size.y*.6)
-	_h = size.y*.4/_zoom
+	if _mode=="home":
+		_zoom = maxf(.01,minf(size.x/720.,size.y/1260.))
+		_origin = Vector2((size.x-720.*_zoom)*.5,0.)
+		_h = size.y/_zoom
+	else:
+		_zoom = maxf(.01,minf(size.x/720.,size.y*.4/484.))
+		_origin = Vector2((size.x-720.*_zoom)*.5,size.y*.6)
+		_h = size.y*.4/_zoom
 	_jr = clampf((_h-182.)*.326,99.,129.)
 	_joy = Vector2(157.,173.+(_h-173.)*.472-clampf((545.-_h)*.16,0.,10.))
 	_reset_touch()
@@ -91,7 +102,7 @@ func sync(state: Dictionary) -> void:
 		set_process(next=="transition")
 		_confirm = false
 		_buttons.clear()
-		_reset_touch()
+		_layout()
 	_state = state
 	# Keep the expensive ornamental draw list while only the world is moving.
 	var sig := hash([_mode, state.get("hp"),state.get("stamina"),state.get("xp"),state.get("level"),
@@ -103,7 +114,7 @@ func sync(state: Dictionary) -> void:
 		state.get("skills") if next=="skills" else null,state.get("choices") if next=="dialogue" else null,
 		state.get("route") if next=="map" else null,state.get("opponents") if next=="map" else null,
 		state.get("chests") if next=="map" else null,
-		state.get("slots") if next=="home" else null,state.get("difficulty"),state.get("resources"),
+		state.get("slots") if next=="home" else null,state.get("resume_slot"),state.get("difficulty"),state.get("resources"),
 		state.get("optional") if next=="bag" else null,state.get("ending"),
 		state.get("auto_update"),state.get("version"),state.get("can_update"),state.get("downloading"),
 		state.get("update_status"),state.get("update_notes") if next=="settings" else null])
@@ -288,6 +299,12 @@ func _draw() -> void:
 	if _skin.is_empty():
 		return
 	_buttons.clear()
+	if _mode=="home":
+		draw_rect(Rect2(Vector2.ZERO,size),Color("071611"))
+		draw_set_transform(_origin,0.,Vector2.ONE*_zoom)
+		_home()
+		draw_set_transform(Vector2.ZERO,0.,Vector2.ONE)
+		return
 	var h0 := size.y*.60
 	draw_rect(Rect2(0,h0,size.x,size.y-h0),Color("081613"))
 	draw_set_transform(_origin,0.,Vector2.ONE*_zoom)
@@ -602,58 +619,159 @@ func _brand(y: float,k: float) -> void:
 		_sprig(root,Vector2(side*(296.-177.*k),-27.),side,Color("82aa78"))
 		_gem(root+Vector2(side*11,-17),4,7,TEAL)
 
+func _home_label(s: String, x: float,y: float,w: float,px: int, color: Color, align := CENTRE,bold := false) -> void:
+	var old_font := _font
+	var old_em := _em
+	_font = _home_font
+	_em = _home_bold
+	_txt(s,x,y,w,px,color,align,bold)
+	_font = old_font
+	_em = old_em
+
+func _home_rounded_gradient(rect: Rect2,r: float,tex: Texture2D) -> void:
+	var points := PackedVector2Array()
+	var uv := PackedVector2Array()
+	for i in 4:
+		var cx := rect.end.x-r if i==0 or i==3 else rect.position.x+r
+		var cy := rect.end.y-r if i==0 or i==1 else rect.position.y+r
+		var start := i*PI*.5
+		for j in 17:
+			var p := Vector2(cx,cy)+Vector2.from_angle(start+PI*.5*j/16.)*r
+			points.append(p)
+			uv.append((p-rect.position)/rect.size)
+	draw_polygon(points,PackedColorArray([Color.WHITE]),uv,tex)
+
+func _home_box(rect: Rect2,id: String,accent := false) -> void:
+	var active := accent or _held.values().has(id)
+	var border := StyleBoxFlat.new()
+	border.set_corner_radius_all(roundi(rect.size.y*.32))
+	border.set_border_width_all(3 if active else 2)
+	border.border_color = Color("ffe6a0") if active else Color("c29b55")
+	border.bg_color = Color("195c41") if active else Color("112d23")
+	border.shadow_color = Color("00000080")
+	border.shadow_size = 8
+	border.shadow_offset = Vector2(0,4)
+	border.anti_aliasing = true
+	draw_style_box(border,rect)
+	var inset := rect.grow(-5.)
+	var fill := StyleBoxFlat.new()
+	fill.set_corner_radius_all(roundi(inset.size.y*.32))
+	fill.set_border_width_all(1)
+	fill.border_color = Color("a6f5c2") if active else Color("526743")
+	fill.bg_color = Color("205d44") if active else Color("102b23")
+	fill.anti_aliasing = true
+	draw_style_box(fill,inset)
+	_home_rounded_gradient(inset.grow(-1.5),maxf(2.,inset.size.y*.32-1.6),_skin.home_cta if active else _skin.home_card)
+	if active:
+		_line(Vector2(rect.position.x+rect.size.x*.25,rect.position.y+2),Vector2(rect.position.x+rect.size.x*.75,rect.position.y+2),Color("fff1a7"),2.4)
+	if not id.is_empty(): _buttons[id]=rect
+
+func _home_chevron(p: Vector2,side: int,k: float,ink := SAND) -> void:
+	_stroke([p+Vector2(-side*6*k,-11*k),p+Vector2(side*5*k,0),p+Vector2(-side*6*k,11*k)],ink,3.8*k)
+
+func _home_icon(kind: String,p: Vector2,r: float) -> void:
+	if kind=="leaf":
+		_leaf(p+Vector2(0,r*.58),Vector2(-r*.64,-r*1.22),r*.25,SAND)
+		_leaf(p+Vector2(-r*.02,r*.23),Vector2(r*.71,-r*.91),r*.25,Color("d4d795"))
+	elif kind=="gear":
+		for i in 8:
+			var delta := Vector2.from_angle(i*TAU/8.)
+			_capsule(p+delta*r*.81,p+delta*r*1.06,r*.31,SAND)
+		draw_circle(p,r*.88,SAND,true,-1,true)
+		draw_circle(p,r*.45,Color("102b23"),true,-1,true)
+	elif kind=="book":
+		for side in [-1,1]:
+			_shape([p+Vector2(side*3,-r*.72),p+Vector2(side*r*.87,-r*.91),p+Vector2(side*r*.87,r*.68),p+Vector2(side*3,r*.88)],SAND)
+		_line(p+Vector2(0,-r*.74),p+Vector2(0,r*.98),Color("102b23"),2.3)
+	elif kind=="difficulty":
+		_icon("attack",p,r,SAND)
+	else:
+		_icon("seed",p,r,TEAL)
+
 func _home() -> void:
-	var extra := _h-484.
-	_brand(61.+extra*.14,1.04+minf(.20,extra*.0014))
-	var sub_y := 111.+extra*.245
-	for side in [-1,1]:
-		_line(Vector2(360+side*154,sub_y),Vector2(360+side*249,sub_y),DULL,1.5)
-		_gem(Vector2(360+side*154,sub_y),4.,6.,GOLD)
-	_txt("Le Souffle des Bois",210,sub_y,300,26,WHITE,CENTRE,true)
+	draw_rect(Rect2(0,0,720,_h),Color("081c15"))
+	var art_height := _h*.485
+	# Artwork is shown unchanged above the menu. The mockup's sample text and buttons are outside the displayed region.
+	var source := Rect2(0,0,_home_art.get_width(),floorf(_home_art.get_height()*.482))
+	draw_texture_rect_region(_home_art,Rect2(0,0,720,art_height),source)
+	var sy := (_h-art_height)/800.
+	var y := art_height
+	draw_texture_rect(_skin.home_bg,Rect2(0,y,720,800*sy),false)
 	var records := Array(_state.get("slots",[]))
-	var dy := 66.+extra*.125
-	var start := 165.+extra*.36
-	var first := 0
-	for i in mini(records.size(),3):
-		if str(records[i])!="Nouvelle partie":
-			first = i
-			break
+	var found := false
+	for record in records:
+		if str(record)!="Nouvelle partie": found=true
+	var warm := Color("ffe5aa")
+	var rim := Color("c3a15e")
+	var cta := Rect2(57,y+8*sy,606,88*sy)
+	_home_box(cta,"continue_saved",true)
+	_home_label("Reprendre l’aventure" if found else "Commencer l’aventure",85,cta.get_center().y,518,37,warm,CENTRE,true)
+	_home_chevron(Vector2(629,cta.get_center().y),1,1.3,warm)
+	_sprig(Vector2(47,cta.end.y-3),Vector2(54,-24*sy),1,rim)
+	_sprig(Vector2(673,cta.end.y-3),Vector2(-54,-24*sy),-1,rim)
+	var heading := y+126*sy
+	_home_label("Mes sauvegardes",193,heading,334,27,warm,CENTRE,true)
+	for side in [-1,1]:
+		_line(Vector2(360+side*155,heading),Vector2(360+side*331,heading),DULL,1.1)
+		_sprig(Vector2(360+side*139,heading),Vector2(side*54,-8*sy),side,rim)
+	# A distinct touch target and dynamic progression for each save file.
 	for i in 3:
-		var y := start+dy*i
-		var id := "slot%d" % (i+1)
-		var data := str(records[i]) if records.size()>i else "Nouvelle partie"
-		var fresh := data=="Nouvelle partie"
-		var pressed := _held.values().has(id)
-		var focus := pressed or i==first
-		var h := minf(82.,dy-8.)
-		_buttons[id] = Rect2(61,y-dy*.5,598,dy)
-		var box := StyleBoxFlat.new()
-		box.bg_color = Color("326958") if pressed else (Color("1c4438") if focus else Color("132c27"))
-		box.border_color = Color("81c8a9") if focus else Color("6c704f")
-		box.set_border_width_all(2)
-		box.set_corner_radius_all(13)
-		draw_style_box(box,Rect2(65,y-h*.5,590,h))
-		var p := Vector2(102,y)
-		_gem(p,26.,26.,GOLD if focus else DULL)
-		_gem(p,23.,23.,INK)
-		_txt(str(i+1),82,y,40,22,TEAL if focus else SAND,CENTRE,true)
-		_txt(data,141,y,444,24,WHITE if focus else SAND,LEFT,true)
-		var at := Vector2(615,y)
+		var label := str(records[i]) if records.size()>i else "Nouvelle partie"
+		var fresh := label=="Nouvelle partie"
+		var row := Rect2(46,y+(157+106*i)*sy,628,91*sy)
+		var id := "slot%d"%(i+1)
+		_home_box(row,id,_held.values().has(id))
+		var at := Vector2(106,row.get_center().y)
+		var rad := minf(34.,row.size.y*.39)
+		_disc(at,rad,_skin.disc)
+		_ring(at,rad+1.5,rim,1.9)
+		if fresh: _home_icon("leaf",at,rad*.62)
+		elif _face: _disc(at,rad-2.,_face)
+		else: _home_icon("seed",at,rad*.65)
+		_line(Vector2(158,row.position.y+row.size.y*.22),Vector2(158,row.end.y-row.size.y*.22),DULL,1.2)
+		_home_label("Partie %d"%(i+1),183,at.y-15*sy,400,29,warm,LEFT,true)
+		_home_label(label,183,at.y+17*sy,408,22,SAND,LEFT)
 		if fresh:
-			_line(at-Vector2(10,0),at+Vector2(10,0),TEAL if focus else GOLD,3.)
-			_line(at-Vector2(0,10),at+Vector2(0,10),TEAL if focus else GOLD,3.)
+			_capsule(Vector2(626-10,at.y),Vector2(626+10,at.y),3.7,warm)
+			_capsule(Vector2(626,at.y-10),Vector2(626,at.y+10),3.7,warm)
 		else:
-			_shape([at+Vector2(-7,-12),at+Vector2(12,0),at+Vector2(-7,12)],TEAL if focus else SAND)
-	var low := 374.+extra*.795
-	_option("difficulty",str(_state.get("difficulty","Aventure")),61,low,234)
-	_option("settings","Réglages",300,low,184)
-	_option("credits","Crédits",489,low,170)
-	var footer := "Sync 30 Numérique"
-	if _state.get("downloading",false):
-		footer += "   ·   Téléchargement en cours"
-	elif _state.get("can_update",false):
-		footer += "   ·   Mise à jour disponible"
-	_txt(footer,57,_h-58.-extra*.045,606,19,TEAL if footer.contains("·") else DIM,CENTRE,true)
+			_home_chevron(Vector2(626,at.y),1,1.1)
+	# Selector supports both directions and keeps the existing difficulty logic.
+	var divider := y+489*sy
+	_line(Vector2(72,divider),Vector2(630,divider),DULL,1.1)
+	_gem(Vector2(360,divider),8.,6.,rim)
+	var difficulty := Rect2(46,y+510*sy,628,76*sy)
+	_home_box(difficulty,"")
+	_home_icon("difficulty",Vector2(100,difficulty.get_center().y),19.)
+	_home_label("Difficulté",137,difficulty.get_center().y,183,27,warm,LEFT,true)
+	var chooser := Rect2(311,difficulty.position.y+9*sy,347,difficulty.size.y-18*sy)
+	_home_box(chooser,"")
+	_buttons["difficulty_prev"]=Rect2(chooser.position.x,chooser.position.y,75,chooser.size.y)
+	_buttons["difficulty"]=Rect2(chooser.position.x+75,chooser.position.y,chooser.size.x-75,chooser.size.y)
+	_home_chevron(Vector2(chooser.position.x+31,chooser.get_center().y),-1,.8)
+	_home_chevron(Vector2(chooser.end.x-31,chooser.get_center().y),1,.8)
+	_home_label(str(_state.get("difficulty","Aventure")),chooser.position.x+61,chooser.get_center().y,chooser.size.x-122,28,warm,CENTRE,true)
+	for i in 2:
+		var id := "settings" if i==0 else "credits"
+		var rect := Rect2(46+i*324,y+613*sy,304,80*sy)
+		_home_box(rect,id)
+		_home_icon("gear" if i==0 else "book",Vector2(rect.position.x+56,rect.get_center().y),20.)
+		_home_label("Réglages" if i==0 else "Crédits",rect.position.x+86,rect.get_center().y,rect.size.x-100,29,warm,CENTRE,true)
+		if i==0 and (_state.get("can_update",false) or _state.get("downloading",false)):
+			draw_circle(Vector2(rect.end.x-18,rect.position.y+12),7.,TEAL,true,-1,true)
+	var footer := "SYNC 30 NUMÉRIQUE"
+	var color := SAND
+	if _state.get("downloading",false): footer="Téléchargement en cours"
+	elif _state.get("can_update",false): footer="Mise à jour disponible"
+	if footer!="SYNC 30 NUMÉRIQUE": color=TEAL
+	_home_label(footer,70,y+739*sy,470,18,color,CENTRE,true)
+	_home_label("v"+str(_state.get("version","0.4.0")),564,y+739*sy,102,17,SAND,RIGHT)
+	for side in [-1,1]:
+		var edge: float = 360.+side*339.
+		_stroke([Vector2(edge,y+119*sy),Vector2(edge,y+710*sy),Vector2(edge-side*15,y+765*sy),Vector2(360.+side*20,y+765*sy)],DULL,1.5)
+		_sprig(Vector2(edge-side*15,y+763*sy),Vector2(-side*49,-13*sy),side,rim)
+	_gem(Vector2(360,y+765*sy),8.,11.,rim)
+	_gem(Vector2(360,y+765*sy),4.,6.,TEAL)
 
 func _settings() -> void:
 	var extra := _h-484.

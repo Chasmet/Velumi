@@ -4,7 +4,7 @@ set -euo pipefail
 umask 077
 here=$(cd "$(dirname "$0")" && pwd)
 source_dir=$(realpath "${1:-$here/../game}")
-out=$(realpath -m "${2:-$here/.cache/dist/VELUMI-0.3.0-arm64.apk}")
+out=$(realpath -m "${2:-$here/.cache/dist/VELUMI-0.4.0-arm64.apk}")
 export ANDROID_HOME="${ANDROID_HOME:-$here/.cache/sdk}"
 export JAVA_HOME="${JAVA_HOME:-$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")}"
 export XDG_DATA_HOME="${VELUMI_GODOT_DATA:-$here/.cache/data}"
