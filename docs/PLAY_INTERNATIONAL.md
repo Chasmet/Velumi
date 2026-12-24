@@ -28,3 +28,8 @@
 - Politique FR/EN/ES publiée sur https://chasmet.github.io/sync30/velumi/privacy.html (HTTP 200 vérifié), dépôt Chasmet/sync30, commit e9710970fefd0ea995ef5bfca4cfae7e7d6ed8e5. URL enregistrée et vérifiée dans Play Console. Lien ajouté aux paramètres du jeu public; smoke test Godot OK.
 - Déclarations enregistrées et confirmées par Console : confidentialité, aucune publicité, application non gouvernementale. Autres formulaires à finaliser. Accès à déclarer restreint en raison du déverrouillage payant, fournir une méthode d'accès intégral à Google pour la revue. Public cible à confirmer; ne pas prétendre avoir obtenu un classement PEGI. Audit sécurité des données à terminer sur AAB/SDK définitifs.
 - Aucun produit payant activé, aucune clé de signature ajoutée au dossier documentaire, aucun AAB signé ni soumis. Conserver la clé privée dans un coffre sécurisé. Bande-annonce YouTube à intégrer lorsque fournie.
+
+## Mise à jour finale de la session
+- Fiche anglaise passée de brouillon à **Ready to send for review**. Étiquetage IA enregistré pour icône et bannière; les huit captures sont de véritables captures du jeu.
+- Catégorie Adventure enregistrée et vérifiée après rechargement. Coordonnées saisies, mais les champs redeviennent vides après rechargement malgré « Change saved »; ne pas considérer la rubrique catégorie + contact terminée. Téléphone facultatif laissé vide. À reprendre sur un navigateur au premier plan.
+- Tableau de bord vérifié : **4/12** tâches terminées (confidentialité, publicité, application gouvernementale, fiche principale). Aucun envoi en revue.
