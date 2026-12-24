@@ -17,6 +17,26 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Restore and authenticate complete dialogue assets
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib, pathlib, zipfile
+          directory=pathlib.Path('build-assets/velumi-voices-0.6.0')
+          parts=sorted(directory.glob('part-*'))
+          assert len(parts)==76
+          out=pathlib.Path('voice-pack.zip')
+          with out.open('wb') as target:
+              for part in parts:
+                  target.write(part.read_bytes())
+          assert out.stat().st_size==55326274
+          assert hashlib.sha256(out.read_bytes()).hexdigest()=='6f38c5fed0b1810dd7a766e6bab42bca728acde383733ec32e0930cf085d806a'
+          expected={f'play/voices/{lang}/c{ch:02d}_s{sec:02d}_l{line:02d}.ogg' for lang in ('fr','en','es') for ch in range(1,11) for sec in range(1,9) for line in range(1,4)}
+          with zipfile.ZipFile(out) as z:
+              assert len(z.namelist())==720 and set(z.namelist())==expected and z.testzip() is None
+              z.extractall('game')
+          out.unlink()
+          PY
       - name: Install pinned Godot 4.8
         shell: bash
         run: |
@@ -37,6 +57,16 @@ jobs:
           XDG_DATA_HOME="$(mktemp -d)" timeout 180 godot --headless --path game --script res://tests/play_store_smoke.gd -- --test 2>&1 | tee "$RUNNER_TEMP/test.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/test.log"
           grep -q VELUMI_PLAY_SMOKE_OK "$RUNNER_TEMP/test.log"
+          VELUMI_VOICE_REPORT="$RUNNER_TEMP/voice-inventory.json" XDG_DATA_HOME="$(mktemp -d)" timeout 180 godot --headless --path game --script res://tests/voice_inventory.gd 2>&1 | tee "$RUNNER_TEMP/voice-test.log"
+          ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/voice-test.log"
+          python3 - "$RUNNER_TEMP/voice-inventory.json" <<'PY'
+          import json,sys
+          report=json.load(open(sys.argv[1]))
+          assert not report['problems'] and len(report['roles'])==20
+          assert set(report['totals'])=={'fr','en','es'}
+          assert all(x=={'expected':240,'present':240,'missing':0} for x in report['totals'].values())
+          print('720/720 dialogue resources validated')
+          PY
       - name: Require independent production signing
         id: preflight
         env:
@@ -147,13 +177,30 @@ jobs:
           root=ET.parse(sys.argv[1]).getroot()
           ns='{http://schemas.android.com/apk/res/android}'
           assert root.attrib['package']=='com.sync30.velumi.play'
-          assert root.attrib[ns+'versionCode']=='1'
-          assert root.attrib[ns+'versionName']=='0.5.0'
+          assert root.attrib[ns+'versionCode']=='2'
+          assert root.attrib[ns+'versionName']=='0.6.0'
           assert root.find('uses-sdk').attrib[ns+'targetSdkVersion']=='36'
           assert root.find('application').attrib.get(ns+'debuggable','false')!='true'
           perms=[p.attrib.get(ns+'name') for p in root.findall('uses-permission')]
           assert 'com.android.vending.BILLING' in perms
           assert 'android.permission.REQUEST_INSTALL_PACKAGES' not in perms
+          PY
+          python3 - "$bundle" <<'PY'
+          import re,sys,zipfile
+          prefix='assetPackInstallTime/assets/'
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              names=set(z.namelist())
+              expected={prefix+f'play/voices/{lang}/c{ch:02d}_s{sec:02d}_l{line:02d}.ogg.import' for lang in ('fr','en','es') for ch in range(1,11) for sec in range(1,9) for line in range(1,4)}
+              assert expected <= names
+              targets=set()
+              for f in expected:
+                  remap=re.search(r'^path="res://([^"\n]+)"',z.read(f).decode(),re.M)
+                  assert remap, f
+                  target=prefix+remap.group(1)
+                  assert target in names and z.getinfo(target).file_size>0, target
+                  targets.add(target)
+              assert len(targets)==720
+              print('AAB: 720 distinct install-time dialogue streams verified')
           PY
           if [[ "${{ steps.preflight.outputs.ready }}" == "true" ]]; then
             sha256sum dist/VELUMI-Play.aab > dist/VELUMI-Play.aab.sha256
