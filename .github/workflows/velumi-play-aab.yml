@@ -102,12 +102,18 @@ jobs:
           trap 'rm -f "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"' EXIT
           printf '%s' "$JKS" | base64 -d > "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"
           openssl pkey -pubin -in game/play/billing_public_key.pem -noout
+          expected_fingerprint='5173ba85c6b3cc5dcc0d0562c08024690d82c6bdd09a138a0cc7e2d6617a6555'
+          keytool -exportcert -rfc -keystore "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH" -storepass:env GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD -alias "$GODOT_ANDROID_KEYSTORE_RELEASE_USER" > "$RUNNER_TEMP/upload-cert.pem"
+          test "$(openssl x509 -in "$RUNNER_TEMP/upload-cert.pem" -outform DER | sha256sum | cut -d' ' -f1)" = "$expected_fingerprint"
           godot --headless --path game --install-android-build-template --export-release "Android Play" "$GITHUB_WORKSPACE/dist/VELUMI-Play.aab"
           test -s dist/VELUMI-Play.aab
           jarsigner -verify dist/VELUMI-Play.aab | tee "$RUNNER_TEMP/signature.log"
           grep -q 'jar verified' "$RUNNER_TEMP/signature.log"
           keytool -printcert -jarfile dist/VELUMI-Play.aab > "$RUNNER_TEMP/certificate.txt"
           ! grep -qi 'CN=Android Debug' "$RUNNER_TEMP/certificate.txt"
+          keytool -printcert -rfc -jarfile dist/VELUMI-Play.aab > "$RUNNER_TEMP/aab-cert.pem"
+          test "$(openssl x509 -in "$RUNNER_TEMP/aab-cert.pem" -outform DER | sha256sum | cut -d' ' -f1)" = "$expected_fingerprint"
+          echo "VELUMI upload certificate fingerprint verified."
       - name: Audit-only Android release export with disposable signer
         if: steps.preflight.outputs.ready != 'true'
         run: |
