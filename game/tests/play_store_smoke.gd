@@ -66,9 +66,34 @@ func run():
  g.action("next")
  check(g.mode=="transition" and g.next_ch==2,"Owned unlocks chapter two")
  g.billing.owned=false
+ # Use an isolated, previously nonexistent fixture to verify no bypass or overwrite.
+ var path=g.save_name(3)
+ var data_home=OS.get_environment("XDG_DATA_HOME")
+ if not data_home.is_empty() and ProjectSettings.globalize_path("user://").begins_with(data_home+"/") and not FileAccess.file_exists(path):
+  var fixture=ConfigFile.new()
+  fixture.set_value("game","chapter",3)
+  fixture.set_value("game","sector",2)
+  fixture.set_value("game","format",3)
+  check(fixture.save(path)==OK,"Save fixture")
+  var digest=FileAccess.get_sha256(path)
+  g.mode="home"
+  g.testing=false
+  var prior=g.slot
+  g.select_slot(3)
+  check(g.mode=="paywall" and g.locked_slot==3 and g.slot==prior,"Paid save blocked before selecting")
+  check(FileAccess.get_sha256(path)==digest,"Paid save preserved")
+  g.action("paywall_back")
+  check(g.mode=="home" and FileAccess.get_sha256(path)==digest,"Leaving paywall preserves paid save")
+  g.testing=true
+  DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+ else:
+  check(false,"Test requires an isolated, empty XDG_DATA_HOME")
+ for n in range(1,4):
+  check(ResourceLoader.exists("res://play/voices/en/c01_s01_l%02d.ogg"%n),"English voice asset")
  g.billing.public_build=false
  check(g.billing.can_access(10),"Preview unaffected")
  if failures==0: print("VELUMI_PLAY_SMOKE_OK")
  g.snd.shutdown()
+ g.queue_free()
  await process_frame
  quit(2 if failures else 0)

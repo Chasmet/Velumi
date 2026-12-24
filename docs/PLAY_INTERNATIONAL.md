@@ -13,3 +13,9 @@
 - Pipeline .github/workflows/velumi-play-aab.yml : test puis contrôle des secrets, compilation conditionnelle; vérification de la signature, package, version, API, permission Billing; pas de permission d'installation APK.
 - Secrets dédiés à créer : VELUMI_PLAY_UPLOAD_JKS_B64, VELUMI_PLAY_UPLOAD_ALIAS, VELUMI_PLAY_UPLOAD_PASSWORD, VELUMI_PLAY_BILLING_PUBLIC_KEY_PEM. Ne pas réutiliser les secrets de la version preview ou de KAYRO. Conserver la clé de téléversement dans le coffre; documenter l'empreinte publique après génération.
 - Fiche trilingue : play/store_listing.json. Il manque la création confirmée de la fiche Console, les captures finales de la version publique, les déclarations, l'activation du produit, les prix/territoires, les secrets et la clé publique, la compilation signée et les tests sur piste interne (achat, annulation, restauration, remboursement), puis soumission. Le package a été affiché disponible dans Play Console; aucun enregistrement de publication confirmé.
+
+## Vérifications complémentaires — 24 décembre
+- Campagne hors paiement (simulation de parcours par joystick et boutons) : `CAMPAIGN OK 10/10`, 80 secteurs, 80 dialogues, 20 décisions, aucun retry.
+- Sauvegardes : 3/3 rechargées, défaite/reprise, talents, choix, coffre et migration avec sauvegarde de sécurité validés.
+- Gate renforcé : un fichier de sauvegarde de chapitre payant est refusé sans altérer son empreinte SHA-256, et les 3 fichiers anglais sont importables.
+- GitHub Actions run 51518909255 : test qualité terminé avec succès ; préflight a détecté les secrets de signature/clé non disponibles, donc **export AAB ignoré**. Le résultat ne signifie pas une compilation Android.
