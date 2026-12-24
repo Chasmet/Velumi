@@ -839,7 +839,8 @@ func _public_settings() -> void:
 	_option("voice_language",L.t("Voix")+" · "+L.NAMES[L.LANGS.find(L.voice_language)],61,205.+extra*.32,598)
 	_option("restore_full","Restaurer mon achat",61,286.+extra*.55,598)
 	_txt("Jeu complet déverrouillé." if _state.get("owned",false) else str(_state.get("purchase_status","")),61,342.+extra*.7,598,19,DIM)
-	_option("back_settings","Retour",208,_h-64.,304,true)
+	_option("privacy_policy","Confidentialité",61,_h-64.,294)
+	_option("back_settings","Retour",365,_h-64.,294,true)
 
 func _track(y: float,ch: int) -> void:
 	_line(Vector2(117,y),Vector2(603,y),DULL,1.8)

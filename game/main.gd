@@ -760,6 +760,9 @@ func action(id):
     if mode=="settings": L.cycle(true)
    "restore_full":
     if mode=="settings": billing.restore()
+   "privacy_policy":
+    if mode=="settings" and billing.public_build:
+     OS.shell_open("https://chasmet.github.io/sync30/velumi/privacy.html")
    "toggle_update","check_update","install_update","cancel_update":
     if updates: updates.act(id)
    "resume":

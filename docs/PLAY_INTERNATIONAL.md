@@ -19,3 +19,12 @@
 - Sauvegardes : 3/3 rechargées, défaite/reprise, talents, choix, coffre et migration avec sauvegarde de sécurité validés.
 - Gate renforcé : un fichier de sauvegarde de chapitre payant est refusé sans altérer son empreinte SHA-256, et les 3 fichiers anglais sont importables.
 - GitHub Actions run 51518909255 : test qualité terminé avec succès ; préflight a détecté les secrets de signature/clé non disponibles, donc **export AAB ignoré**. Le résultat ne signifie pas une compilation Android.
+
+## Préparation Console — 24 décembre 2026
+- Fiche réellement créée : VELUMI: Breath of the Woods, ID 4972618526290757925, com.sync30.velumi.play, jeu gratuit à télécharger, langue par défaut anglais (États-Unis). L'éditeur a confirmé les deux déclarations de création (règles Google Play et export américain).
+- Tableau de bord : https://play.google.com/console/u/0/developers/6943961586606925576/app/4972618526290757925/app-dashboard
+- Fiche anglaise enregistrée comme brouillon (titre, descriptions, icône RGBA 512x512, bannière JPEG 1024x500, 8 captures dont 4 en 1080x1920). Fiches FR/ES textuelles préparées dans play/store_listing.json, pas encore enregistrées dans la Console. Aucun envoi en revue.
+- Les documents et les visuels sont rangés dans CHK, dossier « signature play store et autre », sous-dossiers « signature document » et « logo banieere image ».
+- Politique FR/EN/ES publiée sur https://chasmet.github.io/sync30/velumi/privacy.html (HTTP 200 vérifié), dépôt Chasmet/sync30, commit e9710970fefd0ea995ef5bfca4cfae7e7d6ed8e5. URL enregistrée et vérifiée dans Play Console. Lien ajouté aux paramètres du jeu public; smoke test Godot OK.
+- Déclarations enregistrées et confirmées par Console : confidentialité, aucune publicité, application non gouvernementale. Autres formulaires à finaliser. Accès à déclarer restreint en raison du déverrouillage payant, fournir une méthode d'accès intégral à Google pour la revue. Public cible à confirmer; ne pas prétendre avoir obtenu un classement PEGI. Audit sécurité des données à terminer sur AAB/SDK définitifs.
+- Aucun produit payant activé, aucune clé de signature ajoutée au dossier documentaire, aucun AAB signé ni soumis. Conserver la clé privée dans un coffre sécurisé. Bande-annonce YouTube à intégrer lorsque fournie.
