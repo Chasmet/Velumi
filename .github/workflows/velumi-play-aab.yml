@@ -37,32 +37,30 @@ jobs:
           XDG_DATA_HOME="$(mktemp -d)" timeout 180 godot --headless --path game --script res://tests/play_store_smoke.gd -- --test 2>&1 | tee "$RUNNER_TEMP/test.log"
           ! grep -E 'SCRIPT ERROR|Parse Error' "$RUNNER_TEMP/test.log"
           grep -q VELUMI_PLAY_SMOKE_OK "$RUNNER_TEMP/test.log"
-      - name: Require independent production signing and billing key
+      - name: Require independent production signing
         id: preflight
         env:
           JKS: ${{ secrets.VELUMI_PLAY_UPLOAD_JKS_B64 }}
           KEY_USER: ${{ secrets.VELUMI_PLAY_UPLOAD_ALIAS }}
           KEY_PASS: ${{ secrets.VELUMI_PLAY_UPLOAD_PASSWORD }}
-          BILLING_KEY: ${{ secrets.VELUMI_PLAY_BILLING_PUBLIC_KEY_PEM }}
         run: |
           set -euo pipefail
-          if [[ -z "$JKS" || -z "$KEY_USER" || -z "$KEY_PASS" || -z "$BILLING_KEY" ]]; then
+          openssl pkey -pubin -in game/play/billing_public_key.pem -noout
+          test "$(openssl pkey -pubin -in game/play/billing_public_key.pem -outform DER | sha256sum | cut -d' ' -f1)" = "bb4b6fb4032d9bbc2e7480f3f67f87ae2fb89b53e025202be6cf74200f168388"
+          if [[ -z "$JKS" || -z "$KEY_USER" || -z "$KEY_PASS" ]]; then
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::BUNDLE BLOCKED: dedicated upload signing or Play receipt public key missing."
+            echo "::warning::BUNDLE BLOCKED: dedicated upload signing missing. Running ephemeral Android build audit only."
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: actions/setup-java@v4
-        if: steps.preflight.outputs.ready == 'true'
         with:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@be39fa834029ff78f1a44aa3bb0819b8fc2bd8fd
-        if: steps.preflight.outputs.ready == 'true'
         with:
           packages: platform-tools
       - name: Install Android export template and SDK
-        if: steps.preflight.outputs.ready == 'true'
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
@@ -79,7 +77,6 @@ jobs:
           export/android/android_sdk_path = "$ANDROID_HOME"
           SETTINGS
       - name: Install pinned official Godot Play Billing plugin
-        if: steps.preflight.outputs.ready == 'true'
         run: |
           set -euo pipefail
           curl -fsSL --retry 3 https://github.com/godot-sdk-integrations/godot-google-play-billing/releases/download/3.3.0/godot-google-play-billing.zip -o "$RUNNER_TEMP/billing.zip"
@@ -97,15 +94,13 @@ jobs:
           JKS: ${{ secrets.VELUMI_PLAY_UPLOAD_JKS_B64 }}
           GODOT_ANDROID_KEYSTORE_RELEASE_USER: ${{ secrets.VELUMI_PLAY_UPLOAD_ALIAS }}
           GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.VELUMI_PLAY_UPLOAD_PASSWORD }}
-          BILLING_KEY: ${{ secrets.VELUMI_PLAY_BILLING_PUBLIC_KEY_PEM }}
         run: |
           set -euo pipefail
           umask 077
           mkdir -p dist
           export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$RUNNER_TEMP/velumi-upload.jks"
-          trap 'rm -f "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH" game/play/billing_public_key.pem' EXIT
+          trap 'rm -f "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"' EXIT
           printf '%s' "$JKS" | base64 -d > "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"
-          printf '%s\n' "$BILLING_KEY" > game/play/billing_public_key.pem
           openssl pkey -pubin -in game/play/billing_public_key.pem -noout
           godot --headless --path game --install-android-build-template --export-release "Android Play" "$GITHUB_WORKSPACE/dist/VELUMI-Play.aab"
           test -s dist/VELUMI-Play.aab
@@ -113,14 +108,34 @@ jobs:
           grep -q 'jar verified' "$RUNNER_TEMP/signature.log"
           keytool -printcert -jarfile dist/VELUMI-Play.aab > "$RUNNER_TEMP/certificate.txt"
           ! grep -qi 'CN=Android Debug' "$RUNNER_TEMP/certificate.txt"
-      - name: Validate signed bundle, billing permission and version
-        if: steps.preflight.outputs.ready == 'true'
+      - name: Audit-only Android release export with disposable signer
+        if: steps.preflight.outputs.ready != 'true'
+        run: |
+          set -euo pipefail
+          umask 077
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$RUNNER_TEMP/audit-only.jks"
+          export GODOT_ANDROID_KEYSTORE_RELEASE_USER="auditonly"
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$(openssl rand -hex 32)"
+          echo "::add-mask::$GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD"
+          trap 'rm -f "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"' EXIT
+          keytool -genkeypair -storetype JKS -keystore "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH" -storepass:env GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD -keypass:env GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD -alias "$GODOT_ANDROID_KEYSTORE_RELEASE_USER" -keyalg RSA -keysize 2048 -validity 30 -dname "CN=VELUMI AUDIT ONLY - NOT FOR DISTRIBUTION"
+          godot --headless --path game --install-android-build-template --export-release "Android Play" "$RUNNER_TEMP/VELUMI-AUDIT-ONLY.aab"
+          test -s "$RUNNER_TEMP/VELUMI-AUDIT-ONLY.aab"
+          jarsigner -verify "$RUNNER_TEMP/VELUMI-AUDIT-ONLY.aab" | tee "$RUNNER_TEMP/audit-signature.log"
+          grep -q 'jar verified' "$RUNNER_TEMP/audit-signature.log"
+          keytool -printcert -jarfile "$RUNNER_TEMP/VELUMI-AUDIT-ONLY.aab" | grep -q 'CN=VELUMI AUDIT ONLY'
+      - name: Validate Android bundle, billing permission and version
         run: |
           set -euo pipefail
           curl -fsSL --retry 3 https://github.com/google/bundletool/releases/download/1.18.3/bundletool-all-1.18.3.jar -o "$RUNNER_TEMP/bundletool.jar"
           echo "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29  $RUNNER_TEMP/bundletool.jar" | sha256sum -c
-          java -jar "$RUNNER_TEMP/bundletool.jar" validate --bundle=dist/VELUMI-Play.aab
-          java -jar "$RUNNER_TEMP/bundletool.jar" dump manifest --bundle=dist/VELUMI-Play.aab --module=base > "$RUNNER_TEMP/manifest.xml"
+          if [[ "${{ steps.preflight.outputs.ready }}" == "true" ]]; then
+            bundle=dist/VELUMI-Play.aab
+          else
+            bundle="$RUNNER_TEMP/VELUMI-AUDIT-ONLY.aab"
+          fi
+          java -jar "$RUNNER_TEMP/bundletool.jar" validate --bundle="$bundle"
+          java -jar "$RUNNER_TEMP/bundletool.jar" dump manifest --bundle="$bundle" --module=base > "$RUNNER_TEMP/manifest.xml"
           python3 - "$RUNNER_TEMP/manifest.xml" <<'PY'
           import sys,xml.etree.ElementTree as ET
           root=ET.parse(sys.argv[1]).getroot()
@@ -134,7 +149,23 @@ jobs:
           assert 'com.android.vending.BILLING' in perms
           assert 'android.permission.REQUEST_INSTALL_PACKAGES' not in perms
           PY
-          sha256sum dist/VELUMI-Play.aab > dist/VELUMI-Play.aab.sha256
+          if [[ "${{ steps.preflight.outputs.ready }}" == "true" ]]; then
+            sha256sum dist/VELUMI-Play.aab > dist/VELUMI-Play.aab.sha256
+          else
+            rm -f "$bundle"
+            echo "AUDIT ONLY: Android manifest validated; disposable bundle deleted, never published."
+          fi
+      - name: Keep Android manifest for data safety review
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: VELUMI-Android-manifest-audit
+          path: ${{ runner.temp }}/manifest.xml
+          if-no-files-found: error
+          retention-days: 7
+      - name: Remove disposable build products
+        if: always()
+        run: rm -f "$RUNNER_TEMP/VELUMI-AUDIT-ONLY.aab" "$RUNNER_TEMP/audit-only.jks"
       - uses: actions/upload-artifact@v4
         if: steps.preflight.outputs.ready == 'true'
         with:
