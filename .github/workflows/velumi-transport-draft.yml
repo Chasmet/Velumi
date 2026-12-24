@@ -1,0 +1,35 @@
+name: VELUMI private Play transfer
+on:
+  push:
+    branches: [play-upload-stage]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  transfer:
+    if: github.ref == 'refs/heads/play-upload-stage'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: VELUMI-Play-signed-candidate
+          run-id: 51550056373
+          github-token: ${{ github.token }}
+          repository: Chasmet/Velumi
+          path: staging
+      - name: Verify the exact signed AAB and create a draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd staging
+          test "$(stat -c %s VELUMI-Play.aab)" = 174184307
+          echo '12d1faedd7d10ddce95fd7bea4151ebc2536d47a64495e3f2778666a7451fd41  VELUMI-Play.aab' | sha256sum -c
+          tag='play-upload-v0.5.0-1'
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo 'Draft already exists; refusing to overwrite.'
+            exit 1
+          fi
+          gh release create "$tag" VELUMI-Play.aab VELUMI-Play.aab.sha256 --repo "$GITHUB_REPOSITORY" --target cb159cc709afdd874a9bda9fb319ce5794e0ef7b --draft --title 'PRIVATE STAGING — VELUMI Play 0.5.0 (1)' --notes 'Transfert temporaire du candidat signé vers Play Console. NE PAS PUBLIER. Source Actions 51550056373, sha256 12d1faedd7d10ddce95fd7bea4151ebc2536d47a64495e3f2778666a7451fd41.'
+          gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft,assets | python3 -c 'import json,sys; j=json.load(sys.stdin); assert j["isDraft"] is True; assert any(a["name"]=="VELUMI-Play.aab" and a["size"]==174184307 for a in j["assets"]); print("Private draft verified, signed AAB present.")'
