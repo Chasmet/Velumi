@@ -10,13 +10,18 @@ export JAVA_HOME="${JAVA_HOME:-$(dirname "$(dirname "$(readlink -f "$(command -v
 export XDG_DATA_HOME="${VELUMI_GODOT_DATA:-$here/.cache/data}"
 export XDG_CACHE_HOME="$here/.cache/cache"
 export XDG_CONFIG_HOME="$here/.cache/config"
-export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="${GODOT_ANDROID_KEYSTORE_RELEASE_PATH:-$here/.cache/keys/preview.jks}"
-export GODOT_ANDROID_KEYSTORE_RELEASE_USER="${GODOT_ANDROID_KEYSTORE_RELEASE_USER:-velumi-preview}"
-if [[ -z "${GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD:-}" && -f "$here/.cache/keys/preview.pass" ]]; then
-  export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$(cat "$here/.cache/keys/preview.pass")"
+unsigned_only="${VELUMI_UNSIGNED_ONLY:-0}"
+if [[ "$unsigned_only" != 1 ]]; then
+  export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="${GODOT_ANDROID_KEYSTORE_RELEASE_PATH:-$here/.cache/keys/preview.jks}"
+  export GODOT_ANDROID_KEYSTORE_RELEASE_USER="${GODOT_ANDROID_KEYSTORE_RELEASE_USER:-velumi-preview}"
+  if [[ -z "${GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD:-}" && -f "$here/.cache/keys/preview.pass" ]]; then
+    export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$(cat "$here/.cache/keys/preview.pass")"
+  fi
+  : "${GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD:?Use the private VELUMI preview signing credentials}"
+  test -f "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"
+else
+  [[ "$out" == *-UNSIGNED.apk ]] || { echo 'Unsigned audit output must end with -UNSIGNED.apk' >&2; exit 1; }
 fi
-: "${GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD:?Use the private VELUMI preview signing credentials}"
-test -f "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"
 test -f "$source_dir/project.godot"
 test -f "$source_dir/portrait.png"
 test -f "$source_dir/export_presets.cfg"
@@ -59,12 +64,19 @@ echo 'Exporting Android ARM64…'
 run_godot "$here/.cache/export-android.log" --export-release Android "$tmp/unsigned.apk"
 python3 "$here/assemble-preview.py" "$tmp/unsigned.apk" "$tmp/dex/classes.dex" "$tmp/native.apk"
 "$tools/zipalign" -f -P 16 4 "$tmp/native.apk" "$tmp/aligned.apk"
-"$tools/apksigner" sign --ks "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH" --ks-key-alias "$GODOT_ANDROID_KEYSTORE_RELEASE_USER" --ks-pass env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD --key-pass env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD --out "$tmp/game.apk" "$tmp/aligned.apk"
-"$tools/apksigner" verify --verbose --print-certs "$tmp/game.apk" > "$tmp/cert"
-grep -q -E '^Verified using v[23] scheme .*: true' "$tmp/cert"
-if ! grep -Fxq 'Signer #1 certificate SHA-256 digest: ff93390e0302f6962380d21d5763bac5c3430e3d276aeaa9f4c85da338dde21b' "$tmp/cert"; then
-  echo 'Unexpected VELUMI preview certificate. Check the signing key before attempting an update.' >&2
-  exit 1
+if [[ "$unsigned_only" == 1 ]]; then
+  cp "$tmp/aligned.apk" "$tmp/game.apk"
+  if "$tools/apksigner" verify "$tmp/game.apk" >/dev/null 2>&1; then
+    echo 'Audit APK unexpectedly has a valid signature.' >&2; exit 1
+  fi
+else
+  "$tools/apksigner" sign --ks "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH" --ks-key-alias "$GODOT_ANDROID_KEYSTORE_RELEASE_USER" --ks-pass env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD --key-pass env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD --out "$tmp/game.apk" "$tmp/aligned.apk"
+  "$tools/apksigner" verify --verbose --print-certs "$tmp/game.apk" > "$tmp/cert"
+  grep -q -E '^Verified using v[23] scheme .*: true' "$tmp/cert"
+  if ! grep -Fxq 'Signer #1 certificate SHA-256 digest: ff93390e0302f6962380d21d5763bac5c3430e3d276aeaa9f4c85da338dde21b' "$tmp/cert"; then
+    echo 'Unexpected VELUMI preview certificate. Check the signing key before attempting an update.' >&2
+    exit 1
+  fi
 fi
 "$tools/zipalign" -c -P 16 4 "$tmp/game.apk"
 "$tools/aapt" dump badging "$tmp/game.apk" > "$tmp/badging"
@@ -115,7 +127,11 @@ with zipfile.ZipFile(apk) as z:
     print(f'ZIP OK. {len(glbs)} imported GLB files present. APK size {apk.stat().st_size} bytes')
 PY
 grep -E '^(package:|native-code:|sdkVersion:|targetSdkVersion:|uses-permission:)' "$tmp/badging"
-grep -E 'certificate SHA-256|^Verified using v[23] ' "$tmp/cert"
+if [[ "$unsigned_only" != 1 ]]; then
+  grep -E 'certificate SHA-256|^Verified using v[23] ' "$tmp/cert"
+else
+  echo 'UNSIGNED AUDIT ONLY — NOT INSTALLABLE, NEVER PUBLISH AS AN UPDATE'
+fi
 mv -f "$tmp/game.apk" "$out"
 (cd "$(dirname "$out")" && sha256sum "$(basename "$out")" > "$(basename "$out").sha256")
 cat "$out.sha256"

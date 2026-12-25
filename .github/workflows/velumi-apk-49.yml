@@ -72,7 +72,8 @@ jobs:
           name: VELUMI-49-QA
           path: qa-logs
           retention-days: 14
-      - name: Compile with original APK signing key
+      - name: Compile Android APK (audit only if original key missing)
+        id: build
         env:
           STORE_DATA: ${{ secrets.VELUMI_PREVIEW_KEYSTORE_BASE64 }}
           GODOT_ANDROID_KEYSTORE_RELEASE_USER: ${{ secrets.VELUMI_PREVIEW_ALIAS }}
@@ -81,15 +82,20 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          : "${STORE_DATA:?The original VELUMI preview signing key is not configured in GitHub}"
-          : "${GODOT_ANDROID_KEYSTORE_RELEASE_USER:?Missing VELUMI_PREVIEW_ALIAS}"
-          : "${GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD:?Missing VELUMI_PREVIEW_PASSWORD}"
+          if [[ -z "$STORE_DATA" || -z "$GODOT_ANDROID_KEYSTORE_RELEASE_USER" || -z "$GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD" ]]; then
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Original APK signing secrets absent. Exporting unsigned audit only; no release will be published."
+            VELUMI_UNSIGNED_ONLY=1 bash buildfiles/build-android.sh game "$GITHUB_WORKSPACE/dist/VELUMI-0.5.0-arm64-UNSIGNED.apk"
+            exit 0
+          fi
+          echo "signed=true" >> "$GITHUB_OUTPUT"
           export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$RUNNER_TEMP/preview.jks"
           trap 'rm -f -- "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"' EXIT
           printf %s "$STORE_DATA" | base64 --decode > "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"
           unset STORE_DATA
           bash buildfiles/build-android.sh game "$GITHUB_WORKSPACE/dist/VELUMI-0.5.0-arm64.apk"
       - name: Verify installable update identity
+        if: steps.build.outputs.signed == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -103,12 +109,26 @@ jobs:
           "$tools/zipalign" -c -P 16 4 "$apk"
           test "$(stat -c %s "$apk")" -lt 536870912
       - uses: actions/upload-artifact@v4
+        if: steps.build.outputs.signed == 'false'
+        with:
+          name: VELUMI-0.5.0-UNSIGNED-AUDIT-NOT-INSTALLABLE
+          path: dist/
+          compression-level: 0
+          retention-days: 7
+      - name: Block distribution if original key is unavailable
+        if: steps.build.outputs.signed == 'false'
+        run: |
+          echo "::error::The original VELUMI preview signing key is not configured. Release remains unchanged."
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: steps.build.outputs.signed == 'true'
         with:
           name: VELUMI-0.5.0-ARM64
           path: dist/
           compression-level: 0
           retention-days: 14
       - name: Publish only the verified direct APK update
+        if: steps.build.outputs.signed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
