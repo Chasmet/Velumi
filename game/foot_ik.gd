@@ -51,7 +51,7 @@ func solve(s:Skeleton3D,chain:Vector3i)->void:
  var b:=(knee-thigh.origin).normalized()
  thigh.basis=Basis(Quaternion(a,b))*thigh.basis
  s.set_bone_global_pose(chain.x,thigh)
- s.force_update_bone_children_transforms(chain.x)
+ s.force_update_all_bone_transforms()
  var knee_pose:=s.get_bone_global_pose(chain.y)
  var foot_pose:=s.get_bone_global_pose(chain.z)
  var c:=(foot_pose.origin-knee_pose.origin).normalized()
@@ -59,7 +59,7 @@ func solve(s:Skeleton3D,chain:Vector3i)->void:
  if c.length_squared()>.99 and d.length_squared()>.99:
   knee_pose.basis=Basis(Quaternion(c,d))*knee_pose.basis
   s.set_bone_global_pose(chain.y,knee_pose)
-  s.force_update_bone_children_transforms(chain.y)
+  s.force_update_all_bone_transforms()
   var planted:=s.get_bone_global_pose(chain.z)
   planted.basis=ankle.basis
   s.set_bone_global_pose(chain.z,planted)

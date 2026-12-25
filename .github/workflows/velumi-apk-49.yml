@@ -7,7 +7,7 @@ permissions:
   contents: read
 concurrency:
   group: velumi-apk-49
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   preview:
     if: github.ref == 'refs/heads/apk-0.5.0-godot49'
@@ -62,6 +62,7 @@ jobs:
           }
           run_test import --editor --import
           run_test physics -s res://tests/physical_world.gd
+          XDG_DATA_HOME="$RUNNER_TEMP/live-smoke" run_test live -s res://tests/live_smoke.gd -- --test
           run_test recovery -s res://tests/recovery.gd
           run_test traverse -s res://tests/traverse.gd -- --test
           run_test campaign --fixed-fps 60 -s res://tests/campaign.gd -- --test
@@ -114,6 +115,7 @@ jobs:
         run: |
           set -euo pipefail
           apk=dist/VELUMI-0.5.0-arm64.apk
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/apk-0.5.0-godot49" --jq .object.sha)" = "$GITHUB_SHA"
           digest="$(sha256sum "$apk" | cut -d' ' -f1)"
           export digest
           gh api "repos/$GITHUB_REPOSITORY/releases/latest" > "$RUNNER_TEMP/previous.json"
