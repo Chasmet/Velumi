@@ -312,7 +312,7 @@ func landmarks():
   if ch in [2,7]: p.y=-.54
   if ch==8: p.y=ridge(t)-.4
   w.prop(codes[ch],p,1.02,-side*1.14)
-  w.block(p,1.26,4.)
+  if codes[ch] not in ["E026","E023","E016","E015","E017","E029","E031"]: w.block(p,1.26,4.)
  for j in 28:
   var t=2.2+3.89*j
   var side=-1. if (j+w.profile)%2 else 1.
@@ -408,3 +408,4 @@ func living(p,_delta):
   var k=(2.32 if a[2] else .93)*a[4]
   a[0].position=a[1]+Vector3(k*sin(yaw),.34*cos(2.3*yaw),k*cos(yaw))
   a[0].rotation=Vector3(.11*cos(yaw),yaw+PI*.5,.25*cos(1.31*yaw))
+

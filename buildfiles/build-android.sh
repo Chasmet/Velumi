@@ -4,7 +4,7 @@ set -euo pipefail
 umask 077
 here=$(cd "$(dirname "$0")" && pwd)
 source_dir=$(realpath "${1:-$here/../game}")
-out=$(realpath -m "${2:-$here/.cache/dist/VELUMI-0.4.0-arm64.apk}")
+out=$(realpath -m "${2:-$here/.cache/dist/VELUMI-0.5.0-arm64.apk}")
 export ANDROID_HOME="${ANDROID_HOME:-$here/.cache/sdk}"
 export JAVA_HOME="${JAVA_HOME:-$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")}"
 export XDG_DATA_HOME="${VELUMI_GODOT_DATA:-$here/.cache/data}"
@@ -20,15 +20,15 @@ test -f "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"
 test -f "$source_dir/project.godot"
 test -f "$source_dir/portrait.png"
 test -f "$source_dir/export_presets.cfg"
-test -f "$XDG_DATA_HOME/godot/export_templates/4.8.stable/android_release.apk"
-godot --version | grep -q '^4\.8\.stable\.'
+test -f "$XDG_DATA_HOME/godot/export_templates/4.9.dev1/android_release.apk"
+godot --version | grep -q '^4\.9\.dev1\.'
 tools="$ANDROID_HOME/build-tools/36.1.0"
 mkdir -p "$here/.cache" "$XDG_CACHE_HOME" "$XDG_CONFIG_HOME/godot" "$(dirname "$out")"
 tmp=$(mktemp -d "$here/.cache/export.XXXXXXXX")
 trap 'rm -rf -- "$tmp"' EXIT
 mkdir "$tmp/scene"
 tar -C "$source_dir" --exclude='.godot' --exclude='.git' --exclude='*.keystore' --exclude='*.jks' --exclude='*.apk' --exclude='*.p12' --exclude='*.pass' --exclude='*.aab' -cf - . | tar -C "$tmp/scene" -xf -
-cat > "$XDG_CONFIG_HOME/godot/editor_settings-4.8.tres" <<SETTINGS
+cat > "$XDG_CONFIG_HOME/godot/editor_settings-4.9.tres" <<SETTINGS
 [gd_resource type="EditorSettings" format=3]
 
 [resource]
@@ -78,18 +78,34 @@ done
 "$tools/aapt" dump xmltree "$tmp/game.apk" res/xml/godot_provider_paths.xml > "$tmp/paths"
 grep -q 'files-path' "$tmp/paths"
 grep -A4 'androidx.core.content.FileProvider' "$tmp/manifest" | grep -q 'com.sync30.velumi.preview.fileprovider'
-grep -A4 'androidx.startup.InitializationProvider' "$tmp/manifest" | grep -q 'com.sync30.velumi.preview.startup.init'
+# The 4.9 template may already use a distinct AndroidX Startup authority.
+python3 - "$tmp/manifest" <<'PY_AUTHORITY'
+import sys,re
+text=open(sys.argv[1]).read()
+providers=re.split(r"(?m)^\s*E: provider\b",text)[1:]
+auth={}
+for provider in providers:
+    top=provider.split("E: ",1)[0]
+    name=re.search(r'android:name[^=]*="([^"]+)"',top)
+    authority=re.search(r'android:authorities[^=]*="([^"]+)"',top)
+    if name and authority: auth[name.group(1)]=authority.group(1)
+file_provider=auth.get("androidx.core.content.FileProvider")
+startup_provider=auth.get("androidx.startup.InitializationProvider")
+assert file_provider=="com.sync30.velumi.preview.fileprovider",auth
+assert startup_provider and startup_provider!=file_provider,auth
+PY_AUTHORITY
 "$tools/dexdump" "$tmp/dex/classes.dex" > "$tmp/dexinfo"
 grep -q 'Lcom/sync30/velumi/preview/UpdateInstaller;' "$tmp/dexinfo"
 grep -q '(Landroid/app/Activity;Ljava/lang/String;)Ljava/lang/String;' "$tmp/dexinfo"
-python3 - "$tmp/game.apk" "$tmp/scene" <<'PY'
+python3 - "$tmp/game.apk" "$tmp/scene" "$tmp/dex/classes.dex" <<'PY'
 import pathlib, sys, zipfile
-apk, game = map(pathlib.Path,sys.argv[1:])
+apk, game, helper = map(pathlib.Path,sys.argv[1:])
 with zipfile.ZipFile(apk) as z:
     bad = z.testzip()
     assert not bad, bad
     paths = set(z.namelist())
-    for item in ('classes2.dex','lib/arm64-v8a/libgodot_android.so','assets/project.binary','assets/main.tscn.remap','assets/portrait.png.import'):
+    assert any(z.read(path)==helper.read_bytes() for path in paths if path.startswith('classes') and path.endswith('.dex')), 'Missing updater DEX'
+    for item in ('classes.dex','lib/arm64-v8a/libgodot_android.so','assets/project.binary','assets/main.tscn.remap','assets/portrait.png.import'):
         assert item in paths, f'Missing {item}'
     glbs = [p.relative_to(game).as_posix() for p in (game/'assets').rglob('*.glb')]
     absent = [model for model in glbs if ('assets/'+model+'.import') not in paths]
@@ -104,3 +120,4 @@ mv -f "$tmp/game.apk" "$out"
 (cd "$(dirname "$out")" && sha256sum "$(basename "$out")" > "$(basename "$out").sha256")
 cat "$out.sha256"
 echo "$out"
+

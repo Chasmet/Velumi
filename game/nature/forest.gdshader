@@ -7,13 +7,28 @@ uniform sampler2D clouds : repeat_enable, filter_linear_mipmap;
 uniform int kind = 0;
 uniform vec3 foliage:source_color=vec3(1.);
 uniform float wind=1.;
+uniform vec4 contacts[8];
 varying vec3 wp;
 varying float up;
 void vertex(){
  wp=(MODEL_MATRIX*vec4(VERTEX,1.0)).xyz;
  up = (MODEL_NORMAL_MATRIX*NORMAL).y;
  if (kind==3) {
-  VERTEX.x += (sin(TIME*1.65+wp.z+wp.x)*0.024+cos(TIME*2.7+wp.z*2.0)*.009)*UV.y*wind;
+  VERTEX.x += (sin(TIME*1.65+wp.z+wp.x)*0.034+cos(TIME*2.7+wp.z*2.0)*.013)*UV.y*wind;
+  // Contacts are in world coordinates, so all instanced foliage bends coherently.
+  vec3 bend=vec3(0.);
+  if (contacts[0].w>0. && abs(wp.z-contacts[0].z)<6. && abs(wp.y-contacts[0].y)<2.5) {
+   for(int i=0;i<8;i++){
+    vec2 away=wp.xz-vec2(contacts[i].x,contacts[i].z);
+    float dist=length(away);
+    float h=abs(wp.y-contacts[i].y);
+    float force=(1.-smoothstep(.10,.82,dist))*(1.-smoothstep(.85,1.65,h))*contacts[i].w;
+    vec2 dir=away/max(.07,dist);
+    bend+=vec3(dir.x*.19,-.12,dir.y*.19)*force;
+   }
+   bend=clamp(bend,vec3(-.25,-.19,-.25),vec3(.25,.0,.25));
+   VERTEX+=inverse(mat3(MODEL_MATRIX))*bend*pow(UV.y,1.25);
+  }
  }
 }
 void fragment(){
@@ -48,3 +63,4 @@ void fragment(){
  ROUGHNESS=.89;
  SPECULAR=.15;
 }
+

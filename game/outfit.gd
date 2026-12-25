@@ -57,21 +57,28 @@ func dress(hero: Node3D) -> void:
 	_panel(false)
 	_panel(true)
 	_crest()
+	var flexible_count:=_v.size()
 	_purse()
 	var arrays := []
 	arrays.resize(Mesh.ARRAY_MAX)
 	arrays[Mesh.ARRAY_VERTEX] = _v
 	arrays[Mesh.ARRAY_NORMAL] = _n
+	var weights:=PackedFloat32Array()
+	weights.resize(_v.size()*2)
+	for i in flexible_count:
+		weights[i*2]=clampf((.46-_v[i].y)/.27,0.,1.)
+	arrays[Mesh.ARRAY_TEX_UV] = PackedVector2Array()
+	var uv:=PackedVector2Array()
+	uv.resize(_v.size())
+	for i in _v.size(): uv[i]=Vector2(weights[i*2],0.)
+	arrays[Mesh.ARRAY_TEX_UV]=uv
 	arrays[Mesh.ARRAY_COLOR] = _c
 	arrays[Mesh.ARRAY_INDEX] = _idx
 	var mesh := ArrayMesh.new()
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays)
-	var mat := StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
-	mat.vertex_color_is_srgb = true
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	mat.roughness = .85
-	mat.metallic_specular = .24
+	var mat := ShaderMaterial.new()
+	mat.shader=preload("res://nature/cape.gdshader")
+	hero.set_meta("cape_material",mat)
 	mesh.surface_set_material(0,mat)
 	var cloth := MeshInstance3D.new()
 	cloth.name = "Cape_de_la_Source"
@@ -227,3 +234,4 @@ func _purse() -> void:
 	_line(_bagpos(0,.008,.051),_bagpos(0,-.038,.042),.011,WOOD)
 	_ball(_bagpos(0,-.015,.060),Vector3(.014,.014,.009),GOLD)
 	_ball(_bagpos(0,-.015,.069),Vector3(.007,.007,.005),SUN)
+

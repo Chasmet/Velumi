@@ -1,6 +1,6 @@
 # VELUMI · Le Souffle des Bois
 
-Version Android ARM64 0.4.0 de Sync 30 Numérique. Les dix chapitres comportent chacun huit secteurs de 145 mètres, soit 11,6 km de progression sur leur axe longitudinal. Elle tourne hors ligne. Seules les mises à jour utilisent Internet.
+Version Android ARM64 0.5.0 (APK expérimental) de Sync 30 Numérique. Les dix chapitres comportent chacun huit secteurs de 145 mètres, soit 11,6 km de progression sur leur axe longitudinal. Elle tourne hors ligne. Seules les mises à jour utilisent Internet.
 
 ## Jouer
 
@@ -10,11 +10,11 @@ Faire glisser le doigt sur le paysage pour orienter la caméra. Le bouton Vue re
 
 Deux coffres par secteur donnent de la vie, des baies et de l’expérience. Les secteurs 3 et 5 permettent de choisir une bénédiction pour la fin de la région puis une approche discrète ou offensive pour le passage des patrouilles. La course chronométrée du secteur 6 reste facultative pour le bonus. Les gardiens des secteurs 4 et 8 donnent un point pour le menu Talents jusqu’à quinze points au total. Le dernier épilogue permet de repartir avec les compétences et l’expérience acquises après confirmation.
 
-Sur ordinateur, importer le fichier project.godot dans Godot 4.8. Se déplacer avec ZQSD, WASD ou les flèches. Utiliser E pour interagir, F pour attaquer, espace pour sauter et ouvrir la voile, Maj pour courir, C pour recentrer, M pour la carte, B pour le sac et Échap pour la pause. Utiliser les touches 1 et 2 pour les réponses.
+Sur ordinateur, importer le fichier project.godot dans Godot 4.9 Dev 1. Se déplacer avec ZQSD, WASD ou les flèches. Utiliser E pour interagir, F pour attaquer, espace pour sauter et ouvrir la voile, Maj pour courir, C pour recentrer, M pour la carte, B pour le sac et Échap pour la pause. Utiliser les touches 1 et 2 pour les réponses.
 
 ## Contrôles de développement
 
-Depuis la racine du dépôt, après installation de Godot 4.8 sous Linux, exécuter les commandes suivantes. Le dernier test exige un affichage. Les essais de sauvegarde sont isolés des données du joueur.
+Depuis la racine du dépôt, après installation de Godot 4.9 Dev 1 sous Linux, exécuter les commandes suivantes. Le dernier test exige un affichage. Les essais de sauvegarde sont isolés des données du joueur.
 
 ```sh
 godot --headless --path game --editor --import
@@ -28,3 +28,13 @@ Le parcours automatisé utilise le joystick et les actions, enchaîne les dix ga
 ## Matériaux
 
 Les GLB du catalogue VELUMI, la cape, le deltaplane et les compositions de cette édition accompagnent les dix terres d’Elyr. Le héros mobile est un maillage dérivé à 45 312 triangles et 24 clips. Le modèle maître demeure dans assets/heros à la racine du dépôt. Les quatre matériaux photographiques de Poly Haven sont distribués sous [CC0](https://polyhaven.com/license) — [Forest Ground 04](https://polyhaven.com/a/forest_ground_04), [Rocky Terrain 02](https://polyhaven.com/a/rocky_terrain_02), [Bark Brown 02](https://polyhaven.com/a/bark_brown_02) et [Mossy Rock](https://polyhaven.com/a/mossy_rock).
+
+
+## Mise à jour physique et visuelle (APK direct 0.5.0)
+
+- Volumes statiques pour les décors rigides, déplacement balayé et support physique des passerelles. Le terrain procédural garde sa fonction de hauteur déterministe.
+- Traces alternées, marques de pattes, ondulations et particules de contact ; au maximum 192 marques par secteur.
+- Herbes instanciées sensibles au passage et flexion amortie des modèles de plantes.
+- Rendu Mobile avec repli Compatibility, trois qualités réglables, cape procédurale et correction IK des pieds du héros.
+- Variations des effets de pas, contournement local, réaction visuelle de chute (pas encore un ragdoll articulé).
+- Le paquet APK, le système d’installation et les formats de sauvegarde restent inchangés. Tous les tests graphiques et thermiques restent à valider sur téléphone.

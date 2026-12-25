@@ -4,7 +4,7 @@ La version de test utilise le paquet `com.sync30.velumi.preview` et le certifica
 
 ## Compiler sous Linux
 
-Utiliser Godot 4.8 stable, les modèles Android officiels 4.8 stable, un JDK 17 ou 21, les Android Platform Tools, les Command-line Tools latest, la plateforme Android 36 et les Build Tools 36.1.0. Définir `ANDROID_HOME`, `JAVA_HOME` et `VELUMI_GODOT_DATA` (par exemple `$HOME/.local/share`, parent du répertoire `godot/export_templates/4.8.stable`).
+Utiliser Godot 4.9 Dev 1, les modèles Android officiels 4.9 Dev 1, un JDK 17 ou 21, les Android Platform Tools, les Command-line Tools latest, la plateforme Android 36 et les Build Tools 36.1.0. Définir `ANDROID_HOME`, `JAVA_HOME` et `VELUMI_GODOT_DATA` (par exemple `$HOME/.local/share`, parent du répertoire `godot/export_templates/4.9.dev1`).
 
 Renseigner dans le coffre de compilation les variables `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`, `GODOT_ANDROID_KEYSTORE_RELEASE_USER` et `GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD`. Garder la clé et le mot de passe hors du dépôt. Exécuter cette commande depuis la racine du projet.
 
@@ -44,3 +44,7 @@ Le fichier `velumi-android.yml` se place sous `.github/workflows/`. La branche d
 **Contrôle.** Avant diffusion, le workflow vérifie le paquet, sa signature, le certificat, les permissions attendues, la version, l’architecture ARM64 et l’alignement. La publication porte le tag `vX.Y.Z`, le fichier `VELUMI-X.Y.Z-arm64.apk` et les lignes `versionCode` et `SHA256` dans les notes. Le workflow relit la dernière publication et vérifie l’empreinte de l’APK téléchargé. Pour le jeu, la consultation sans authentification de la dernière publication et du fichier doit être possible.
 
 Le dossier `buildfiles/.cache/` est strictement local. Ne jamais le synchroniser, le joindre à une archive ou le publier.
+
+
+### APK 0.5.0 — expérience Godot 4.9
+Branche isolée `apk-0.5.0-godot49`. Le nouveau pipeline teste la physique et la campagne avant signature et publication du seul canal APK direct. Identifiant, certificat, sauvegardes et mécanisme de mise à jour restent inchangés. Aucun export Play Store.

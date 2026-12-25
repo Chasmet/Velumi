@@ -29,6 +29,10 @@ var wings=[]
 var motes:MultiMeshInstance3D
 var cache:Dictionary={}
 var clock:=0.
+var surface_life=preload("res://terrain_life.gd").new()
+var solidity=preload("res://solidity.gd").new()
+var moving_actors:Array=[]
+var quality:=1
 
 var fronds=[]
 var rocks=[]
@@ -109,6 +113,7 @@ func block(p,rad,h=3.0):
  if decorating and not free_site(p.x,-p.z,rad): return
  var item=Vector4(p.x,p.z,rad,p.y+h)
  blockers.append(item)
+ solidity.cylinder(p,rad,h)
  # Le rayon de recherche couvre aussi la caméra du planeur et ses marges.
  for band in range(floori((p.z-rad-6.)/7.),floori((p.z+rad+6.)/7.)+1):
   if not local_blocks.has(band): local_blocks[band]=[]
@@ -126,6 +131,33 @@ func resolve(p:Vector3,rad:float)->Vector3:
  p.x=clampf(p.x,-8.6,8.6)
  p.z=clampf(p.z,-149.,4.)
  return p
+func sweep(origin:Vector3,target:Vector3,rad:float)->Vector3:
+ # Bounded steps catch obstacles even during a sprint, jump or knockback.
+ var distance:=Vector2(target.x-origin.x,target.z-origin.z).length()
+ var steps:=clampi(ceili(distance/maxf(.08,rad*.55)),1,64)
+ var p:=origin
+ for i in steps:
+  var target_step:=origin.lerp(target,float(i+1)/steps)
+  # Advance using remaining delta rather than re-entering the same blocker.
+  var wanted:=p+(target-origin)/steps
+  wanted.y=target_step.y
+  wanted=solidity.slide(p,wanted,rad)
+  p=resolve(wanted,rad)
+ return p
+func navigate(origin:Vector3,target:Vector3,rad:float)->Vector3:
+ var direct:=sweep(origin,target,rad)
+ var motion:=target-origin
+ motion.y=0.
+ if motion.length_squared()<.0001 or (direct-origin).dot(motion)>motion.length_squared()*.40: return direct
+ # Try both tangents if a rigid obstacle blocks the direct path.
+ var side:=Vector3(-motion.z,0.,motion.x)
+ var a:=sweep(origin,origin+side*.85+motion*.35,rad)
+ var b:=sweep(origin,origin-side*.85+motion*.35,rad)
+ return a if a.distance_to(target)<b.distance_to(target) else b
+func walk_height(p:Vector3,y:float,step_height:float=.36)->float:
+ return solidity.walk_height(p,y,step_height)
+func footfall(p:Vector3,d:Vector3,left:bool,wet:bool,animal:bool=false):
+ surface_life.stamp(p,d,left,wet,animal)
 func geom(mesh,mat,p=Vector3.ZERO,parent=self):
  var m=MeshInstance3D.new()
  m.mesh=mesh
@@ -152,6 +184,10 @@ func prop(code,p,k=1.,yaw=0.,clip="",dist=33.):
   if decorating:
    m.lod_bias=.72
    if dist<17.: m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ if decorating or code in ["A001","A002","A003","A045","A046","A047"]:
+  solidity.prop(obj,code)
+  if code in ["V009","V010","V011","V012","V013","V014","V015","V017","V018","V019","V021","V022","V023","V024","V025","V026","V027","V028","V029","V031","V032","V034"]:
+   surface_life.register_plant(obj)
  var a=obj.find_children("*","AnimationPlayer",true,false)
  if a.size():
   obj.set_meta("anim",a[0])
@@ -162,11 +198,18 @@ func prop(code,p,k=1.,yaw=0.,clip="",dist=33.):
  return obj
 func play(obj,clip,loop=true,rate=1.):
  var a=obj.get_meta("anim")
- if a.current_animation==clip and loop: return
+ if a.current_animation==clip and loop:
+  a.speed_scale=rate
+  return
  if a.has_animation(clip):
   a.get_animation(clip).loop_mode=Animation.LOOP_LINEAR if loop else Animation.LOOP_NONE
-  a.play(clip,.115,rate)
+  a.speed_scale=rate
+  a.play(clip,.115,1.)
 func setup():
+ add_child(solidity)
+ solidity.setup(self)
+ add_child(surface_life)
+ surface_life.setup(self)
  decorating=true
  profile=(sector-1+3*(chapter-1))%8
  atmosphere=(sector-1+chapter*2-2)%8
@@ -239,6 +282,16 @@ func setup():
   prop("E028",at(0.,145.,-.15),1.27)
   glint(at(0.,145.,1.61),Vector2.ONE*4.,Color("ffd678") if not zone else Color(zone.cfg[11]),.76)
  decorating=false
+func set_graphics_quality(level:int):
+ quality=level
+ for node in find_children("*","GeometryInstance3D",true,false):
+  var g=node as GeometryInstance3D
+  if g.visibility_range_end<=0.: continue
+  if not g.has_meta("base_lod"): g.set_meta("base_lod",g.visibility_range_end)
+  g.visibility_range_end=float(g.get_meta("base_lod"))*[.88,1.05,1.23][level]
+ if not ambient.has_meta("base_fog"): ambient.set_meta("base_fog",ambient.fog_depth_end)
+ ambient.fog_depth_end=float(ambient.get_meta("base_fog"))*[.88,1.,1.16][level]
+ sun.shadow_opacity=[.65,.76,.83][level]
 func apply_atmosphere():
  if atmosphere==0: return
  var shade=Color(FOG_TINT[atmosphere])
@@ -522,6 +575,7 @@ func ruins():
   for i in 15:
    var ob=geom(boards,wood,Vector3(-5.8+i*.36,ridge(32.)+.065,-32.))
    ob.rotation.x=r(-.03,.03)
+  solidity.deck_box(Vector3(-3.28,ridge(32.)+.065,-32.),Vector3(5.4,.18,1.78))
  for i in 34:
   var t=r(0.,116.)
   var x=path(t)+(1. if i%2 else -1.)*r(1.41,2.13)
@@ -557,6 +611,14 @@ func ambience():
  add_child(motes)
 func living(p,dt):
  clock+=dt
+ var actors:Array=[p]
+ for a in moving_actors:
+  if actors.size()>=3: break
+  if p.distance_to(a)<5.: actors.append(a)
+ for animal in roamers:
+  if actors.size()>=3: break
+  if p.distance_to(animal[0].position)<4.: actors.append(animal[0].position)
+ surface_life.update_actors(actors,dt)
  if absf(lod_z-p.z)>1.65:
   lod_z=p.z
   for entry in distant:
@@ -567,7 +629,14 @@ func living(p,dt):
   var t=animal[1]+1.54*sin(phase)
   var x=path(t)+animal[2]*(animal[3]+.36*cos(phase))
   var obj=animal[0]
-  obj.position=at(x,t)
+  var prev:Vector3=obj.position
+  var wanted:Vector3=at(x,t)
+  if not animal[5]:
+   wanted=sweep(prev,wanted,.14)
+   wanted.y=walk_height(wanted,prev.y)
+  obj.position=wanted
+  if not animal[5] and int(clock*2.+animal[1])!=int((clock-dt)*2.+animal[1]) and prev.distance_to(wanted)>.018:
+   footfall(wanted,wanted-prev,int(clock*2.)%2==0,false,true)
   if animal[5]: obj.position.y=-.16
   obj.rotation.y=atan2(-animal[2]*.36*sin(phase),-1.54*cos(phase))
 
@@ -674,3 +743,4 @@ func creatures():
   var agent=prop(code,point,.51 if not swimming else .69,0.,"Swim" if swimming else "Walk",16.)
   agent.get_meta("anim").speed_scale=r(.69,1.17)
   roamers.append([agent,t,side,radius,r(.39,.75),swimming])
+

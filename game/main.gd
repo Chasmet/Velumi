@@ -24,6 +24,7 @@ func _ready():
  camera.near=.042
  camera.far=56.
  init_game()
+ load_graphics()
 var snd=preload("res://sound.gd").new()
 var hp=100
 var xp=0
@@ -51,6 +52,8 @@ var v_y=0.
 var ground=true
 var velocity=Vector3.ZERO
 var foot=0.
+var left_foot=false
+var quality=1
 var combo=0
 var age=0.
 var glide=false
@@ -177,6 +180,7 @@ func enter_region(ch,restore=false,keep=false,sec=1):
   world.add_child(camera)
   camera.current=true
   build_cast()
+  apply_graphics()
  if fresh:
   skills=[0,0,0]
   xp=0
@@ -286,6 +290,12 @@ func build_cast():
  prepare_chapter_story()
  hero=world.prop("Veloluni",world.at(0.,0.),1.,PI,"Idle_Breathing")
  preload("res://outfit.gd").new().dress(hero)
+ var rigs=hero.find_children("*","Skeleton3D",true,false)
+ if not rigs.is_empty():
+  var ik=preload("res://foot_ik.gd").new()
+  rigs[0].add_child(ik)
+  ik.setup(world,hero,rigs[0])
+  hero.set_meta("foot_ik",ik)
  glider=preload("res://glider.gd").new()
  hero.add_child(glider)
  glider.visible=false
@@ -459,6 +469,8 @@ func reset(restore):
   else: e.hp=int(cfg.get_value("game","mob"+str(i),initial))
   e.obj.visible=e.hp>0
   e.obj.get_meta("anim").active=e.hp>0 and absf(checkpoint.z-e.home.z)<33.
+  if e.has("fall_tween") and e.fall_tween.is_valid(): e.fall_tween.kill()
+  e.obj.rotation.z=0.
   e.obj.position=e.home
   e.ring.visible=false
   e.stun=0.
@@ -501,6 +513,7 @@ func escort(dt):
   set_guide()
  elif length>1.45:
   var ahead=sage.position+offset.normalized()*minf(length-1.42,dt*(3.28 if length<2.8 else 5.34))
+  ahead=world.navigate(sage.position,ahead,.19)
   sage.position=world.at(ahead.x,-ahead.z)
   sage.rotation.y=lerp_angle(sage.rotation.y,atan2(offset.x,offset.z),minf(1.,dt*7.))
   world.play(sage,guide.walk)
@@ -526,7 +539,10 @@ func respawn():
  invul=1.
  hero.rotation.y=PI
  for e in enemies:
+  if e.has("fall_tween") and e.fall_tween.is_valid(): e.fall_tween.kill()
+  e.obj.rotation.z=0.
   e.obj.position=e.home
+  e.obj.visible=e.hp>0
   e.wind=0.
   e.dash=0.
   e.echo=false
@@ -700,6 +716,13 @@ func action(id):
     previous_menu=mode
     mode="settings"
    "back_settings": mode=previous_menu
+   "graphics":
+    quality=(quality+1)%3
+    apply_graphics()
+    if not testing:
+     var prefs=ConfigFile.new()
+     prefs.set_value("video","quality",quality)
+     prefs.save("user://graphics.cfg")
    "toggle_update","check_update","install_update","cancel_update":
     if updates: updates.act(id)
    "resume":
@@ -893,8 +916,16 @@ func strike():
   pulse(target.obj.position+UP*.44,"ffdb7b",1.3)
   if not target.hp:
    target.ring.visible=false
-   target.obj.visible=false
    target.wind=0.
+   if testing:
+    target.obj.visible=false
+   else:
+    # Preserve the defeat logic; short visual fall before the existing magic burst.
+    var defeated:Node3D=target.obj
+    var fall=defeated.create_tween()
+    target["fall_tween"]=fall
+    fall.tween_property(defeated,"rotation:z",-.72 if combo%2 else .72,.26).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+    fall.tween_callback(func(): defeated.visible=false)
    saved_kills+=1
    fx.burst(world,target.obj.position+UP*.65,Color("ffcc81"),19)
    var reward=24 if tactic==2 and sector==5 else 12
@@ -951,16 +982,17 @@ func foes(dt):
    a.position.y=world.floor_y(a.position.x,-a.position.z)-maxf(0.,sin(age*2.35)-.5)*1.3
   if e.dash>0.:
    var dst=a.position+e.dir*minf(e.dash,dt*9.6)
+   dst=world.sweep(a.position,dst,.26 if not e.boss else .48)
    a.position=world.at(dst.x,-dst.z)
    e.dash=maxf(0.,e.dash-dt*9.6)
    if horizontal(player,a.position)<1.: hurt(17)
    continue
   if d<limit and d>.01 and player.y<a.position.y+1.:
    var sep=(limit-d)*delta.normalized()
-   player=world.resolve(player+sep,.19)
+   player=world.sweep(player,player+sep,.19)
   if e.stun>0.: continue
   if e.wind>0.:
-   if e.boss and chapter in [3,9] and e.wind>.39: a.position+=delta.normalized()*.76*dt
+   if e.boss and chapter in [3,9] and e.wind>.39: a.position=world.sweep(a.position,a.position+delta.normalized()*.76*dt,.48)
    e.wind-=dt
    e.ring.visible=true
    e.ring.position=(a.position if e.role==0 else e.aim)+UP*.104
@@ -987,7 +1019,7 @@ func foes(dt):
      else: e.echo=false
      if d<reach: hurt(26 if e.boss else 13)
      if e.boss and chapter in [3,7,9] and d<reach and ground:
-      player=world.resolve(player+delta.normalized()*1.04,.2)
+      player=world.sweep(player,player+delta.normalized()*1.04,.2)
    continue
   var dv=delta if in_range else (e.home-a.position)
   dv.y=0.
@@ -1000,6 +1032,7 @@ func foes(dt):
    world.play(a,e.data.anticipate,false,.88)
   elif dv.length()>(distance*.68 if in_range else .18):
    var next=a.position+dv.normalized()*(1.22 if e.boss else 1.58)*dt
+   next=world.navigate(a.position,next,.26 if not e.boss else .48)
    a.position=world.at(next.x,-next.z)
    world.play(a,e.data.walk)
   else: world.play(a,e.data.idle)
@@ -1041,17 +1074,19 @@ func move_axis(axis,dt):
   sprint=false
   glide=false
   glider.visible=false
- var next=world.resolve(player+velocity*dt,.19)
+ var next=world.sweep(player,player+velocity*dt,.19)
  if chapter==2 and wet and ground and d.length()>.08:
-  next.x+=sin(age*1.64)*.42*dt
- var base=world.floor_y(next.x,-next.z)
+  next=world.sweep(next,next+Vector3.RIGHT*sin(age*1.64)*.42*dt,.19)
+ var base=world.walk_height(next,player.y,.36 if ground else .06)
  if chapter==2 and dive_time<=0.: base=maxf(base,-.25)
  if ground:
   next.y=base
-  if velocity.length()>.25:
+  if velocity.length()>.25 and Vector2(next.x-player.x,next.z-player.z).length()>.012:
    foot-=dt
    if foot<=0.:
-    snd.fx("step")
+    snd.footstep(chapter,wet)
+    left_foot=not left_foot
+    world.footfall(next,next-player,left_foot,wet)
     foot=.22 if fast else .315
  else:
   v_y-=dt*(4.4 if glide else 14.6)
@@ -1068,7 +1103,9 @@ func move_axis(axis,dt):
    glide=false
    next.y=base
    v_y=0.
-   snd.fx("step")
+   snd.footstep(chapter,wet)
+   if Vector2(next.x-player.x,next.z-player.z).length()>.02:
+    world.footfall(next,next-player,left_foot,wet)
  player=next
  if lock<=0.:
   if velocity.length()>.16:
@@ -1077,14 +1114,31 @@ func move_axis(axis,dt):
    var act="Idle_Breathing"
    if d.length()>.08: act="Sprint" if fast else ("Run" if d.length()>.56 else "Walk")
    if chapter==2 and wet: act="Swim"
-   world.play(hero,act)
+   var pace=clampf(velocity.length()/(4.35 if fast else 2.45),.60,1.22)
+   world.play(hero,act,true,pace if act!="Idle_Breathing" else 1.)
   elif glide: world.play(hero,"Carry")
  hero.position=player
+ if hero.has_meta("foot_ik"):
+  hero.get_meta("foot_ik").plant_enabled=ground and not wet and not testing
+ if hero.has_meta("cape_material"):
+  hero.get_meta("cape_material").set_shader_parameter("motion",clampf(velocity.length()/4.35,0.,1.) if not glide else 1.)
  shadow.position=Vector3(player.x,base+.029,player.z)
  shadow.visible=not wet
  shadow.scale=Vector3.ONE*maxf(.42,1.-.23*(player.y-base))
  shadow.rotation.x=atan((world.ground(player.x,-player.z+.12)-world.ground(player.x,-player.z-.12))/.24)
  shadow.rotation.z=atan((world.ground(player.x+.12,-player.z)-world.ground(player.x-.12,-player.z))/.24)
+func load_graphics():
+ var prefs=ConfigFile.new()
+ if not testing and prefs.load("user://graphics.cfg")==OK:
+  quality=clampi(int(prefs.get_value("video","quality",1)),0,2)
+ apply_graphics()
+func apply_graphics():
+ view.scaling_3d_scale=[.70,.90,1.0][quality]
+ view.msaa_3d=Viewport.MSAA_DISABLED if quality<2 else Viewport.MSAA_2X
+ camera.far=[52.,65.,79.][quality]
+ world.set_graphics_quality(quality)
+ world.sun.directional_shadow_max_distance=[14.,23.,31.][quality]
+ world.sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if quality<2 else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
 func update_camera(dt,warp=false):
  var back=Vector3.BACK.rotated(UP,yaw)
  var aim=player+UP*.91
@@ -1099,6 +1153,11 @@ func update_camera(dt,warp=false):
   var r=b.z+.19
   if perp<r*r:
    length=minf(length,maxf(.91,(along-sqrt(r*r-perp))/maxf(.46,cos(pitch))))
+ # A ray prevents the camera clipping the actual solid GLB surfaces.
+ if world.is_inside_tree() and not testing:
+  var ray=PhysicsRayQueryParameters3D.create(aim,aim+d*length,2)
+  var hit=world.get_world_3d().direct_space_state.intersect_ray(ray)
+  if not hit.is_empty(): length=minf(length,maxf(.53,aim.distance_to(hit.position)-.16))
  var p=aim+d*length
  p.y=maxf(p.y,world.ground(p.x,-p.z)+.37)
  camera.position=p if warp else camera.position.lerp(p,1.-exp(-dt*17.))
@@ -1163,6 +1222,10 @@ func step(dt):
    s.ring.visible=stage==1 and i==count
    s.node.position=s.pos+UP*((.34 if kinds[i]=="dive" else .62)+.086*sin(2.42*age))
    s.node.rotation.y=age
+  world.moving_actors=[]
+  for e in enemies:
+   if e.hp>0 and e.obj.visible: world.moving_actors.append(e.obj.position)
+  if escorting(): world.moving_actors.append(sage.position)
   world.living(player,dt)
   update_camera(dt)
  elif mode in ["victory","dialogue","settings","credits"]:
@@ -1218,6 +1281,7 @@ func ui():
    if e.hp>0: state.opponents.append(map_uv(e.obj.position))
   for c in chests:
    if c.node.visible: state.chests.append(map_uv(c.p))
+ state["graphics"]=["Économique","Élevé","Ultra"][quality]
  if updates and mode in ["settings","home"]: state.merge(updates.state())
  var render_mode=SubViewport.UPDATE_DISABLED if mode=="home" else SubViewport.UPDATE_ALWAYS
  if view.render_target_update_mode!=render_mode: view.render_target_update_mode=render_mode
@@ -1227,3 +1291,4 @@ func shot():
  for _i in 3: await RenderingServer.frame_post_draw
  get_viewport().get_texture().get_image().save_png("/tmp/game.png")
  get_tree().quit()
+

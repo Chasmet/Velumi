@@ -1,0 +1,138 @@
+name: VELUMI APK 0.5.0 · Godot 4.9 Dev 1
+on:
+  push:
+    branches: [apk-0.5.0-godot49]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: velumi-apk-49
+  cancel-in-progress: false
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/apk-0.5.0-godot49'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install original Godot 4.9 Dev 1 and matching Android templates
+        shell: bash
+        run: |
+          set -euxo pipefail
+          cd "$RUNNER_TEMP"
+          url=https://github.com/godotengine/godot-builds/releases/download/4.9-dev1
+          curl --retry 4 -fsSL "$url/Godot_v4.9-dev1_linux.x86_64.zip" -o godot.zip
+          echo '46ed61d4329511c70ffb6650bf76b9f88ced59153422d1b5e77bc152daa5101d  godot.zip' | sha256sum -c -
+          mkdir -p godot
+          unzip -q godot.zip -d godot
+          mv godot/Godot_v4.9-dev1_linux.x86_64 godot/godot
+          chmod +x godot/godot
+          godot/godot --version | grep -E '^4\.9\.dev1\.'
+          echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
+          curl --retry 4 -fsSL "$url/Godot_v4.9-dev1_export_templates.tpz" -o templates.tpz
+          echo '72d21cdf28aa4f180a9f7094bfd95bf263e2b3c86401f91367b5823e467989e9  templates.tpz' | sha256sum -c -
+          templates="$GITHUB_WORKSPACE/buildfiles/.cache/data/godot/export_templates/4.9.dev1"
+          mkdir -p "$templates"
+          unzip -jq templates.tpz templates/android_release.apk templates/android_debug.apk templates/version.txt -d "$templates"
+          rm templates.tpz godot.zip
+      - name: Install Android SDK tools
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-36" "build-tools;36.1.0"
+      - name: Test full game and physical systems with Godot 4.9
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qa-logs
+          export XDG_DATA_HOME="$RUNNER_TEMP/qa-velumi"
+          export XDG_CACHE_HOME="$RUNNER_TEMP/test-cache"
+          run_test() {
+            local name="$1"; shift
+            if ! godot --headless --path game "$@" > "qa-logs/$name.log" 2>&1 || grep -qE '^(SCRIPT )?ERROR:|Parse Error:|Compile Error:|^FAIL' "qa-logs/$name.log"; then
+              tail -100 "qa-logs/$name.log"; exit 1
+            fi
+            tail -15 "qa-logs/$name.log"
+          }
+          run_test import --editor --import
+          run_test physics -s res://tests/physical_world.gd
+          run_test recovery -s res://tests/recovery.gd
+          run_test traverse -s res://tests/traverse.gd -- --test
+          run_test campaign --fixed-fps 60 -s res://tests/campaign.gd -- --test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: VELUMI-49-QA
+          path: qa-logs
+          retention-days: 14
+      - name: Compile with original APK signing key
+        env:
+          STORE_DATA: ${{ secrets.VELUMI_PREVIEW_KEYSTORE_BASE64 }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: ${{ secrets.VELUMI_PREVIEW_ALIAS }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.VELUMI_PREVIEW_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          : "${STORE_DATA:?The original VELUMI preview signing key is not configured in GitHub}"
+          : "${GODOT_ANDROID_KEYSTORE_RELEASE_USER:?Missing VELUMI_PREVIEW_ALIAS}"
+          : "${GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD:?Missing VELUMI_PREVIEW_PASSWORD}"
+          export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="$RUNNER_TEMP/preview.jks"
+          trap 'rm -f -- "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"' EXIT
+          printf %s "$STORE_DATA" | base64 --decode > "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"
+          unset STORE_DATA
+          bash buildfiles/build-android.sh game "$GITHUB_WORKSPACE/dist/VELUMI-0.5.0-arm64.apk"
+      - name: Verify installable update identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=dist/VELUMI-0.5.0-arm64.apk
+          tools="$ANDROID_HOME/build-tools/36.1.0"
+          "$tools/apksigner" verify --verbose --print-certs "$apk" > dist/signature.txt
+          grep -Fxq 'Signer #1 certificate SHA-256 digest: ff93390e0302f6962380d21d5763bac5c3430e3d276aeaa9f4c85da338dde21b' dist/signature.txt
+          "$tools/aapt" dump badging "$apk" > dist/metadata.txt
+          grep -Eq "^package: name='com.sync30.velumi.preview' versionCode='5' versionName='0.5.0'" dist/metadata.txt
+          grep -Fxq "native-code: 'arm64-v8a'" dist/metadata.txt
+          "$tools/zipalign" -c -P 16 4 "$apk"
+          test "$(stat -c %s "$apk")" -lt 536870912
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VELUMI-0.5.0-ARM64
+          path: dist/
+          compression-level: 0
+          retention-days: 14
+      - name: Publish only the verified direct APK update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk=dist/VELUMI-0.5.0-arm64.apk
+          digest="$(sha256sum "$apk" | cut -d' ' -f1)"
+          export digest
+          gh api "repos/$GITHUB_REPOSITORY/releases/latest" > "$RUNNER_TEMP/previous.json"
+          python3 - "$RUNNER_TEMP/previous.json" <<'PY'
+          import json,re,sys
+          prev=json.load(open(sys.argv[1]))
+          ver=tuple(map(int,prev["tag_name"].lstrip("v").split(".")))
+          code=re.search(r"(?im)^versionCode:\s*(\d+)\s*$",prev.get("body") or "")
+          if ver>=(0,5,0) or not code or int(code[1])>=5:
+              raise SystemExit("Previous version is not strictly older; no release was changed")
+          PY
+          cat > "$RUNNER_TEMP/notes.txt" <<NOTES
+          VELUMI • Android ARM64 • Sync 30 Numérique
+          APK expérimental Godot 4.9 Dev 1. Collisions physiques, ponts, empreintes, végétation interactive, qualité graphique et cape dynamique. Conserve les sauvegardes et le paquet APK d'origine. Le canal Google Play n'est pas modifié.
+          
+          versionCode: 5
+          SHA256: $digest
+          NOTES
+          gh release create v0.5.0 "$apk" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "VELUMI 0.5.0 · Godot 4.9 APK" --notes-file "$RUNNER_TEMP/notes.txt" --latest
+          mkdir -p "$RUNNER_TEMP/release-verify"
+          gh release download v0.5.0 --repo "$GITHUB_REPOSITORY" --pattern 'VELUMI-0.5.0-arm64.apk' --dir "$RUNNER_TEMP/release-verify"
+          echo "$digest  $RUNNER_TEMP/release-verify/VELUMI-0.5.0-arm64.apk" | sha256sum -c -

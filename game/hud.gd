@@ -116,7 +116,7 @@ func sync(state: Dictionary) -> void:
 		state.get("chests") if next=="map" else null,
 		state.get("slots") if next=="home" else null,state.get("resume_slot"),state.get("difficulty"),state.get("resources"),
 		state.get("optional") if next=="bag" else null,state.get("ending"),
-		state.get("auto_update"),state.get("version"),state.get("can_update"),state.get("downloading"),
+		state.get("graphics"),state.get("auto_update"),state.get("version"),state.get("can_update"),state.get("downloading"),
 		state.get("update_status"),state.get("update_notes") if next=="settings" else null])
 	if _signature != sig:
 		_signature = sig
@@ -781,8 +781,8 @@ func _settings() -> void:
 	_txt("Réglages",64,44,297,31,SAND,LEFT,true)
 	_txt("Version "+str(_state.get("version","")),359,46,297,20,DIM,RIGHT)
 	_line(Vector2(62,76),Vector2(658,76),DULL,1.4)
-	var y := 123.+extra*.12
-	_buttons["toggle_update"] = Rect2(61,y-38.,598,76)
+	var y := 112.+extra*.10
+	_buttons["toggle_update"] = Rect2(61,y-30.,598,60)
 	_txt("Mise à jour automatique",65,y,392,25,WHITE,LEFT,true)
 	_txt("Oui" if enabled else "Non",474,y,82,20,TEAL if enabled else DIM,CENTRE,true)
 	var left := Vector2(585,y)
@@ -790,19 +790,24 @@ func _settings() -> void:
 	_capsule(left,right,50.,TEAL if enabled else DULL)
 	_capsule(left,right,47.,Color("246454") if enabled else INK)
 	draw_circle(right if enabled else left,18.,TEAL if enabled else SAND,true,-1,true)
-	_line(Vector2(62,y+42),Vector2(658,y+42),EDGE,1.4)
+	_line(Vector2(62,y+31),Vector2(658,y+31),EDGE,1.4)
+	var gy := 165.+extra*.16
+	_buttons["graphics"]=Rect2(61,gy-20.,598,40)
+	_txt("Qualité graphique",65,gy,310,21,WHITE,LEFT,true)
+	_txt(str(_state.get("graphics","Élevé"))+"  ›",365,gy,290,21,TEAL,RIGHT,true)
+	_line(Vector2(62,gy+24),Vector2(658,gy+24),EDGE,1.4)
 	var status := str(_state.get("update_status","")).strip_edges().replace("\n"," ")
 	if status.is_empty():
 		status = "Mise à jour disponible" if ready_to_load else "Mises à jour de Velumi"
 	if status.length()>135:
 		status = status.left(134)+"…"
-	_paragraph(status,199.+extra*.267,54.+extra*.17,23,592,TEAL)
+	_paragraph(status,221.+extra*.30,44.+extra*.12,21,592,TEAL)
 	var notes := str(_state.get("update_notes","")).strip_edges().replace("\n"," ")
 	if notes.length()>160:
 		notes = notes.left(159).strip_edges()+"…"
 	if notes.is_empty():
 		notes = "Tu peux aussi rechercher une nouvelle version à tout moment."
-	_paragraph(notes,255.+extra*.49,53.+extra*.22,19,590,DIM)
+	_paragraph(notes,273.+extra*.49,45.+extra*.17,18,590,DIM)
 	var last := _h-77.
 	var progress := -1.
 	if running and status.contains("%"):
@@ -1210,3 +1215,4 @@ func _map_description(info: String,y: float) -> void:
 	_txt(lines[0],390,y-9. if lines.size()>1 else y,274,fs,WHITE,LEFT)
 	if lines.size()>1:
 		_txt(lines[1]+("…" if lines.size()>2 else ""),390,y+13.,274,fs,WHITE,LEFT)
+

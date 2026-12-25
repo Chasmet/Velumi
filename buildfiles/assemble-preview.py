@@ -1,12 +1,14 @@
 """Add the project's DEX to the unsigned Godot export, before zipalign and signing."""
 from pathlib import Path
 import sys
+import re
 import zipfile
 
 src, dex, dst = map(Path, sys.argv[1:])
 assert dex.read_bytes()[:4] == b'dex\n'
 with zipfile.ZipFile(src) as original, zipfile.ZipFile(dst, 'w') as package:
-    assert 'classes2.dex' not in original.namelist(), 'Update the DEX layout for this template'
+    indices=[int(m[1] or '1') for f in original.namelist() if (m:=re.fullmatch(r'classes(\d*)\.dex',f))]
+    next_dex=f'classes{max(indices,default=1)+1}.dex'
     for info in original.infolist():
         data = original.read(info)
         if info.filename == 'AndroidManifest.xml':
@@ -22,4 +24,5 @@ with zipfile.ZipFile(src) as original, zipfile.ZipFile(dst, 'w') as package:
             continue
         info.extra = b''
         package.writestr(info, data)
-    package.write(dex, 'classes2.dex', compress_type=zipfile.ZIP_DEFLATED)
+    package.write(dex, next_dex, compress_type=zipfile.ZIP_DEFLATED)
+

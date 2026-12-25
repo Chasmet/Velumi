@@ -22,6 +22,8 @@ var _voices: Array[AudioStreamPlayer] = []
 var _last_time := {}
 var _enabled := true
 var _foot := 0
+var _surface_pitch:=1.0
+var _surface_volume:=0.0
 var _next := 0
 var _duck: Tween
 var _rng := RandomNumberGenerator.new()
@@ -60,6 +62,13 @@ func toggle(enabled: bool) -> void:
 		for player in _voices:
 			player.stop()
 
+func footstep(chapter:int,wet:bool)->void:
+	_surface_pitch=.81 if wet else (.92 if chapter==6 else (1.13 if chapter==5 else 1.0))
+	_surface_volume=-2.2 if wet else (-1.6 if chapter in [5,6] else 0.)
+	fx("step")
+	_surface_pitch=1.
+	_surface_volume=0.
+
 func fx(cue: String) -> void:
 	if not _enabled or _voices.is_empty() or not SOUNDS.has(cue):
 		return
@@ -87,8 +96,8 @@ func fx(cue: String) -> void:
 	if cue == "step":
 		_foot = (_foot + _rng.randi_range(1, 2)) % STEPS.size()
 		cue = STEPS[_foot]
-		voice.volume_db = _rng.randf_range(-4.0, -2.0)
-		voice.pitch_scale = _rng.randf_range(0.90, 1.12)
+		voice.volume_db = _rng.randf_range(-4.0, -2.0)+_surface_volume
+		voice.pitch_scale = _rng.randf_range(0.90, 1.12)*_surface_pitch
 	elif cue in ["swing", "hit", "hurt", "jump", "talk"]:
 		voice.pitch_scale = _rng.randf_range(0.94, 1.07)
 	voice.stream = SOUNDS[cue]
@@ -115,3 +124,4 @@ func region(chapter: int) -> void:
 		_duck.kill()
 	if _enabled:
 		_start()
+
