@@ -118,7 +118,7 @@ func install(absolute_path):
  if OS.get_name()!="Android" or not Engine.has_singleton("AndroidRuntime"):
   updates.set_install_status("L’installation est réservée à Android.")
   return
- var helper=JavaClassWrapper.wrap("com.sync30.velumi.preview.UpdateInstaller")
+ var helper=JavaClassWrapper.wrap("com.sync30.velumi.preview49.UpdateInstaller")
  if not helper:
   updates.set_install_status("Installateur Android introuvable.")
   return

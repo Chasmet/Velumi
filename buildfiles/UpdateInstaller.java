@@ -1,4 +1,4 @@
-package com.sync30.velumi.preview;
+package com.sync30.velumi.preview49;
 
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
@@ -18,7 +18,7 @@ import java.util.Locale;
 
 /** Android-only bridge for the explicitly requested update of the preview build. */
 public final class UpdateInstaller {
-    private static final String APP_ID = "com.sync30.velumi.preview";
+    private static final String APP_ID = "com.sync30.velumi.preview49";
     private UpdateInstaller() {}
 
     @SuppressWarnings("deprecation")
@@ -86,3 +86,4 @@ public final class UpdateInstaller {
         }
     }
 }
+

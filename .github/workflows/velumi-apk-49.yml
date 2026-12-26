@@ -1,4 +1,4 @@
-name: VELUMI APK 0.5.0 · Godot 4.9 Dev 1
+name: VELUMI APK Test 4.9 · canal indépendant
 on:
   push:
     branches: [apk-0.5.0-godot49]
@@ -72,20 +72,33 @@ jobs:
           name: VELUMI-49-QA
           path: qa-logs
           retention-days: 14
-      - name: Compile Android APK (audit only if original key missing)
+      - name: Determine independent channel version
+        id: version
+        shell: bash
+        run: |
+          set -euo pipefail
+          ver=$(sed -n 's|^version/name="\([0-9.]*\)"$|\1|p' game/export_presets.cfg)
+          code=$(sed -n 's|^version/code=\([0-9]*\)$|\1|p' game/export_presets.cfg)
+          [[ "$ver" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$code" =~ ^[1-9][0-9]*$ ]]
+          grep -Fxq "config/version=\"$ver\"" game/project.godot
+          grep -Fxq "config/version_code=$code" game/project.godot
+          echo "ver=$ver" >> "$GITHUB_OUTPUT"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+      - name: Compile Android APK (audit only if permanent Preview49 key missing)
         id: build
         env:
-          STORE_DATA: ${{ secrets.VELUMI_PREVIEW_KEYSTORE_BASE64 }}
-          GODOT_ANDROID_KEYSTORE_RELEASE_USER: ${{ secrets.VELUMI_PREVIEW_ALIAS }}
-          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.VELUMI_PREVIEW_PASSWORD }}
+          STORE_DATA: ${{ secrets.VELUMI_PREVIEW49_KEYSTORE_BASE64 }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_USER: ${{ secrets.VELUMI_PREVIEW49_ALIAS }}
+          GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD: ${{ secrets.VELUMI_PREVIEW49_PASSWORD }}
         shell: bash
         run: |
           set -euo pipefail
           umask 077
           if [[ -z "$STORE_DATA" || -z "$GODOT_ANDROID_KEYSTORE_RELEASE_USER" || -z "$GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD" ]]; then
             echo "signed=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::Original APK signing secrets absent. Exporting unsigned audit only; no release will be published."
-            VELUMI_UNSIGNED_ONLY=1 bash buildfiles/build-android.sh game "$GITHUB_WORKSPACE/dist/VELUMI-0.5.0-arm64-UNSIGNED.apk"
+            echo "::warning::Permanent Preview49 signing secrets absent. Exporting unsigned audit only; no release will be published."
+            VELUMI_UNSIGNED_ONLY=1 bash buildfiles/build-android.sh game "$GITHUB_WORKSPACE/dist/VELUMI-${{ steps.version.outputs.ver }}-arm64-UNSIGNED.apk"
             exit 0
           fi
           echo "signed=true" >> "$GITHUB_OUTPUT"
@@ -93,37 +106,37 @@ jobs:
           trap 'rm -f -- "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"' EXIT
           printf %s "$STORE_DATA" | base64 --decode > "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"
           unset STORE_DATA
-          bash buildfiles/build-android.sh game "$GITHUB_WORKSPACE/dist/VELUMI-0.5.0-arm64.apk"
+          bash buildfiles/build-android.sh game "$GITHUB_WORKSPACE/dist/VELUMI-${{ steps.version.outputs.ver }}-arm64.apk"
       - name: Verify installable update identity
         if: steps.build.outputs.signed == 'true'
         shell: bash
         run: |
           set -euo pipefail
-          apk=dist/VELUMI-0.5.0-arm64.apk
+          apk=dist/VELUMI-${{ steps.version.outputs.ver }}-arm64.apk
           tools="$ANDROID_HOME/build-tools/36.1.0"
           "$tools/apksigner" verify --verbose --print-certs "$apk" > dist/signature.txt
-          grep -Fxq 'Signer #1 certificate SHA-256 digest: ff93390e0302f6962380d21d5763bac5c3430e3d276aeaa9f4c85da338dde21b' dist/signature.txt
+          grep -Fxq 'Signer #1 certificate SHA-256 digest: 4a6c537a4f6906ab19e6fe77495673e3f7310610ae2069b003ce2b1898ca987d' dist/signature.txt
           "$tools/aapt" dump badging "$apk" > dist/metadata.txt
-          grep -Eq "^package: name='com.sync30.velumi.preview' versionCode='5' versionName='0.5.0'" dist/metadata.txt
+          grep -Eq "^package: name='com.sync30.velumi.preview49' versionCode='${{ steps.version.outputs.code }}' versionName='${{ steps.version.outputs.ver }}'" dist/metadata.txt
           grep -Fxq "native-code: 'arm64-v8a'" dist/metadata.txt
           "$tools/zipalign" -c -P 16 4 "$apk"
           test "$(stat -c %s "$apk")" -lt 536870912
       - uses: actions/upload-artifact@v4
         if: steps.build.outputs.signed == 'false'
         with:
-          name: VELUMI-0.5.0-UNSIGNED-AUDIT-NOT-INSTALLABLE
+          name: VELUMI-${{ steps.version.outputs.ver }}-UNSIGNED-AUDIT-NOT-INSTALLABLE
           path: dist/
           compression-level: 0
           retention-days: 7
-      - name: Block distribution if original key is unavailable
+      - name: Block distribution if permanent key is unavailable
         if: steps.build.outputs.signed == 'false'
         run: |
-          echo "::error::The original VELUMI preview signing key is not configured. Release remains unchanged."
+          echo "::error::The permanent VELUMI preview49 signing key is not configured. Release remains unchanged."
           exit 1
       - uses: actions/upload-artifact@v4
         if: steps.build.outputs.signed == 'true'
         with:
-          name: VELUMI-0.5.0-ARM64
+          name: VELUMI-${{ steps.version.outputs.ver }}-ARM64
           path: dist/
           compression-level: 0
           retention-days: 14
@@ -134,27 +147,33 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          apk=dist/VELUMI-0.5.0-arm64.apk
+          apk=dist/VELUMI-${{ steps.version.outputs.ver }}-arm64.apk
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/apk-0.5.0-godot49" --jq .object.sha)" = "$GITHUB_SHA"
           digest="$(sha256sum "$apk" | cut -d' ' -f1)"
           export digest
-          gh api "repos/$GITHUB_REPOSITORY/releases/latest" > "$RUNNER_TEMP/previous.json"
-          python3 - "$RUNNER_TEMP/previous.json" <<'PY'
-          import json,re,sys
-          prev=json.load(open(sys.argv[1]))
-          ver=tuple(map(int,prev["tag_name"].lstrip("v").split(".")))
-          code=re.search(r"(?im)^versionCode:\s*(\d+)\s*$",prev.get("body") or "")
-          if ver>=(0,5,0) or not code or int(code[1])>=5:
-              raise SystemExit("Previous version is not strictly older; no release was changed")
-          PY
+          ver="${{ steps.version.outputs.ver }}"
+          code="${{ steps.version.outputs.code }}"
+          export ver code
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" > "$RUNNER_TEMP/previous.json"
+          python3 - "$RUNNER_TEMP/previous.json" <<'PY_RELEASE'
+          import json,os,re,sys
+          prev=[r for r in json.load(open(sys.argv[1])) if r["tag_name"].startswith("preview49-v") and not r["draft"]]
+          ver=tuple(map(int,os.environ["ver"].split(".")))
+          code=int(os.environ["code"])
+          for r in prev:
+              v=tuple(map(int,r["tag_name"].removeprefix("preview49-v").split(".")))
+              c=re.search(r"(?im)^versionCode:\s*(\d+)\s*$",r.get("body") or "")
+              if v>=ver or not c or int(c[1])>=code:
+                  raise SystemExit("Channel version did not strictly progress; no release was changed")
+          PY_RELEASE
           cat > "$RUNNER_TEMP/notes.txt" <<NOTES
           VELUMI • Android ARM64 • Sync 30 Numérique
-          APK expérimental Godot 4.9 Dev 1. Collisions physiques, ponts, empreintes, végétation interactive, qualité graphique et cape dynamique. Conserve les sauvegardes et le paquet APK d'origine. Le canal Google Play n'est pas modifié.
+          Canal Test 4.9 indépendant du premier APK et de Google Play. Conserve les sauvegardes de la version Test 4.9 et la signature permanente.
           
-          versionCode: 5
+          versionCode: $code
           SHA256: $digest
           NOTES
-          gh release create v0.5.0 "$apk" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "VELUMI 0.5.0 · Godot 4.9 APK" --notes-file "$RUNNER_TEMP/notes.txt" --latest
+          gh release create "preview49-v$ver" "$apk" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "VELUMI $ver · Test 4.9" --notes-file "$RUNNER_TEMP/notes.txt" --prerelease --latest=false
           mkdir -p "$RUNNER_TEMP/release-verify"
-          gh release download v0.5.0 --repo "$GITHUB_REPOSITORY" --pattern 'VELUMI-0.5.0-arm64.apk' --dir "$RUNNER_TEMP/release-verify"
-          echo "$digest  $RUNNER_TEMP/release-verify/VELUMI-0.5.0-arm64.apk" | sha256sum -c -
+          gh release download "preview49-v$ver" --repo "$GITHUB_REPOSITORY" --pattern "VELUMI-$ver-arm64.apk" --dir "$RUNNER_TEMP/release-verify"
+          echo "$digest  $RUNNER_TEMP/release-verify/VELUMI-$ver-arm64.apk" | sha256sum -c -

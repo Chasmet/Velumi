@@ -12,10 +12,10 @@ export XDG_CACHE_HOME="$here/.cache/cache"
 export XDG_CONFIG_HOME="$here/.cache/config"
 unsigned_only="${VELUMI_UNSIGNED_ONLY:-0}"
 if [[ "$unsigned_only" != 1 ]]; then
-  export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="${GODOT_ANDROID_KEYSTORE_RELEASE_PATH:-$here/.cache/keys/preview.jks}"
-  export GODOT_ANDROID_KEYSTORE_RELEASE_USER="${GODOT_ANDROID_KEYSTORE_RELEASE_USER:-velumi-preview}"
-  if [[ -z "${GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD:-}" && -f "$here/.cache/keys/preview.pass" ]]; then
-    export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$(cat "$here/.cache/keys/preview.pass")"
+  export GODOT_ANDROID_KEYSTORE_RELEASE_PATH="${GODOT_ANDROID_KEYSTORE_RELEASE_PATH:-$here/.cache/keys/preview49.jks}"
+  export GODOT_ANDROID_KEYSTORE_RELEASE_USER="${GODOT_ANDROID_KEYSTORE_RELEASE_USER:-velumi-preview49}"
+  if [[ -z "${GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD:-}" && -f "$here/.cache/keys/preview49.pass" ]]; then
+    export GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD="$(cat "$here/.cache/keys/preview49.pass")"
   fi
   : "${GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD:?Use the private VELUMI preview signing credentials}"
   test -f "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH"
@@ -57,7 +57,7 @@ if [[ -x "$JAVA_HOME/bin/javac" ]]; then
 else
   "$JAVA_HOME/bin/java" -jar "$here/.cache/ecj.jar" -1.8 -proc:none -classpath "$android_jar" -d "$tmp/java" "$here/UpdateInstaller.java"
 fi
-"$tools/d8" --min-api 24 --lib "$android_jar" --output "$tmp/dex" "$tmp/java/com/sync30/velumi/preview/UpdateInstaller.class"
+"$tools/d8" --min-api 24 --lib "$android_jar" --output "$tmp/dex" "$tmp/java/com/sync30/velumi/preview49/UpdateInstaller.class"
 echo 'Importing the isolated Godot game…' 
 run_godot "$here/.cache/import-android.log" --import
 echo 'Exporting Android ARM64…'
@@ -73,14 +73,14 @@ else
   "$tools/apksigner" sign --ks "$GODOT_ANDROID_KEYSTORE_RELEASE_PATH" --ks-key-alias "$GODOT_ANDROID_KEYSTORE_RELEASE_USER" --ks-pass env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD --key-pass env:GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD --out "$tmp/game.apk" "$tmp/aligned.apk"
   "$tools/apksigner" verify --verbose --print-certs "$tmp/game.apk" > "$tmp/cert"
   grep -q -E '^Verified using v[23] scheme .*: true' "$tmp/cert"
-  if ! grep -Fxq 'Signer #1 certificate SHA-256 digest: ff93390e0302f6962380d21d5763bac5c3430e3d276aeaa9f4c85da338dde21b' "$tmp/cert"; then
+  if ! grep -Fxq 'Signer #1 certificate SHA-256 digest: 4a6c537a4f6906ab19e6fe77495673e3f7310610ae2069b003ce2b1898ca987d' "$tmp/cert"; then
     echo 'Unexpected VELUMI preview certificate. Check the signing key before attempting an update.' >&2
     exit 1
   fi
 fi
 "$tools/zipalign" -c -P 16 4 "$tmp/game.apk"
 "$tools/aapt" dump badging "$tmp/game.apk" > "$tmp/badging"
-grep -q "^package: name='com.sync30.velumi.preview'" "$tmp/badging"
+grep -q "^package: name='com.sync30.velumi.preview49'" "$tmp/badging"
 grep -q "^native-code: 'arm64-v8a'$" "$tmp/badging"
 grep -q "uses-feature: name='android.hardware.screen.portrait'" "$tmp/badging"
 for perm in INTERNET REQUEST_INSTALL_PACKAGES; do
@@ -89,8 +89,8 @@ done
 "$tools/aapt" dump xmltree "$tmp/game.apk" AndroidManifest.xml > "$tmp/manifest"
 "$tools/aapt" dump xmltree "$tmp/game.apk" res/xml/godot_provider_paths.xml > "$tmp/paths"
 grep -q 'files-path' "$tmp/paths"
-grep -A4 'androidx.core.content.FileProvider' "$tmp/manifest" | grep -q 'com.sync30.velumi.preview.fileprovider'
-# The 4.9 template may already use a distinct AndroidX Startup authority.
+grep -A4 'androidx.core.content.FileProvider' "$tmp/manifest" | grep -q 'com.sync30.velumi.preview49.fileprovider'
+# The 4.9 template needs distinct AndroidX Startup and FileProvider authorities.
 python3 - "$tmp/manifest" <<'PY_AUTHORITY'
 import sys,re
 text=open(sys.argv[1]).read()
@@ -103,11 +103,11 @@ for provider in providers:
     if name and authority: auth[name.group(1)]=authority.group(1)
 file_provider=auth.get("androidx.core.content.FileProvider")
 startup_provider=auth.get("androidx.startup.InitializationProvider")
-assert file_provider=="com.sync30.velumi.preview.fileprovider",auth
+assert file_provider=="com.sync30.velumi.preview49.fileprovider",auth
 assert startup_provider and startup_provider!=file_provider,auth
 PY_AUTHORITY
 "$tools/dexdump" "$tmp/dex/classes.dex" > "$tmp/dexinfo"
-grep -q 'Lcom/sync30/velumi/preview/UpdateInstaller;' "$tmp/dexinfo"
+grep -q 'Lcom/sync30/velumi/preview49/UpdateInstaller;' "$tmp/dexinfo"
 grep -q '(Landroid/app/Activity;Ljava/lang/String;)Ljava/lang/String;' "$tmp/dexinfo"
 python3 - "$tmp/game.apk" "$tmp/scene" "$tmp/dex/classes.dex" <<'PY'
 import pathlib, sys, zipfile

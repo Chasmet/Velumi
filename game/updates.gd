@@ -3,7 +3,7 @@ extends Node
 ## Le pont Android contrôle encore le package, le signataire et le code de version.
 signal install_requested(absolute_path: String)
 
-const LATEST := "https://api.github.com/repos/Chasmet/Velumi/releases/latest"
+const LATEST := "https://api.github.com/repos/Chasmet/Velumi/releases?per_page=30"
 const RELEASES := "https://github.com/chasmet/velumi/releases/download/"
 const SETTINGS := "user://updates.cfg"
 const FOLDER := "user://updates"
@@ -218,12 +218,33 @@ func _newer(remote: String) -> bool:
 	return false
 
 func _read_release(data: PackedByteArray) -> void:
-	var release = JSON.parse_string(data.get_string_from_utf8())
-	if not release is Dictionary or release.get("draft",false) or release.get("prerelease",false):
+	var entries = JSON.parse_string(data.get_string_from_utf8())
+	var release: Dictionary = {}
+	if entries is Array:
+		for entry in entries:
+			if not entry is Dictionary or entry.get("draft",false) or not str(entry.get("tag_name","")).begins_with("preview49-v"):
+				continue
+			var candidate := str(entry.get("tag_name","")).trim_prefix("preview49-v")
+			if _version_parts(candidate).is_empty():
+				continue
+			if release.is_empty():
+				release=entry
+			else:
+				var previous := _version_parts(str(release.get("tag_name","")).trim_prefix("preview49-v"))
+				var parts := _version_parts(candidate)
+				for idx in 3:
+					if parts[idx]!=previous[idx]:
+						if parts[idx]>previous[idx]:
+							release=entry
+						break
+	if release.is_empty():
+		_finish("Aucune publication pour le canal Test 4.9")
+		return
+	if not release is Dictionary or release.get("draft",false):
 		_finish("Publication non valide")
 		return
 	var tag := str(release.get("tag_name",""))
-	var ver := tag.trim_prefix("v")
+	var ver := tag.trim_prefix("preview49-v")
 	if _version_parts(ver).is_empty():
 		_finish("Version non reconnue")
 		return
@@ -362,3 +383,4 @@ func _finish(message: String) -> void:
 
 func _exit_tree() -> void:
 	_finish("")
+
