@@ -7,24 +7,36 @@ var hero
 var player=Vector3.ZERO
 var yaw=0.
 var pitch=.28
+var scene_output:=TextureRect.new()
 func _ready():
- var container=SubViewportContainer.new()
- add_child(container)
- container.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
- container.anchor_bottom=.6
- container.mouse_filter=Control.MOUSE_FILTER_IGNORE
- container.stretch=true
- container.add_child(view)
+ # The scene follows the physical screen size; the HUD keeps its layout.
+ physics_interpolation_mode=Node.PHYSICS_INTERPOLATION_MODE_OFF
+ add_child(scene_output)
+ scene_output.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+ scene_output.anchor_bottom=.6
+ scene_output.expand_mode=TextureRect.EXPAND_IGNORE_SIZE
+ scene_output.stretch_mode=TextureRect.STRETCH_SCALE
+ scene_output.mouse_filter=Control.MOUSE_FILTER_IGNORE
+ scene_output.texture_filter=CanvasItem.TEXTURE_FILTER_LINEAR
+ var resolve:=ShaderMaterial.new()
+ resolve.shader=preload("res://nature/scene_aa.gdshader")
+ scene_output.material=resolve
+ add_child(view)
+ scene_output.texture=view.get_texture()
  view.render_target_update_mode=SubViewport.UPDATE_ALWAYS
  view.add_child(world)
  world.setup()
  world.add_child(camera)
  camera.current=true
+ camera.physics_interpolation_mode=Node.PHYSICS_INTERPOLATION_MODE_ON
  camera.fov=59.
  camera.near=.042
  camera.far=56.
  init_game()
  load_graphics()
+ scene_output.resized.connect(resize_scene)
+ get_viewport().size_changed.connect(resize_scene)
+ resize_scene.call_deferred()
 var snd=preload("res://sound.gd").new()
 var hp=100
 var xp=0
@@ -289,6 +301,7 @@ func build_cast():
  snd.region(chapter)
  prepare_chapter_story()
  hero=world.prop("Veloluni",world.at(0.,0.),1.,PI,"Idle_Breathing")
+ hero.physics_interpolation_mode=Node.PHYSICS_INTERPOLATION_MODE_ON
  preload("res://outfit.gd").new().dress(hero)
  var rigs=hero.find_children("*","Skeleton3D",true,false)
  if not rigs.is_empty():
@@ -491,6 +504,7 @@ func reset(restore):
   hero.rotation.y=yaw
   highlight.visible=false
   world.play(hero,"Celebrate")
+ hero.reset_physics_interpolation()
  update_camera(.1,true)
  ui()
 func escorting():
@@ -551,6 +565,7 @@ func respawn():
   e.ring.visible=false
   e.time=.7
  world.play(hero,"Idle_Breathing")
+ hero.reset_physics_interpolation()
 func persist(manual=false):
  if testing or snap or mode in ["home","transition","credits","settings"]: return
  var cfg=ConfigFile.new()
@@ -719,6 +734,7 @@ func action(id):
    "graphics":
     quality=(quality+1)%3
     apply_graphics()
+    view.render_target_update_mode=SubViewport.UPDATE_ONCE
     if not testing:
      var prefs=ConfigFile.new()
      prefs.set_value("video","quality",quality)
@@ -1053,6 +1069,9 @@ func move_axis(axis,dt):
  if chapter in [8,9] and depth>(.26 if chapter==8 else 1.2) and ground and lava_clock<=0.:
   hp=maxi(0,hp-(12 if chapter==8 else 18))
   player=last_solid.lerp(world.at(world.path(-last_solid.z),-last_solid.z),.59)
+  hero.position=player
+  hero.reset_physics_interpolation()
+  update_camera(0.,true)
   lava_clock=1.3
   velocity=Vector3.ZERO
   snd.fx("hurt")
@@ -1132,13 +1151,40 @@ func load_graphics():
  if not testing and prefs.load("user://graphics.cfg")==OK:
   quality=clampi(int(prefs.get_value("video","quality",1)),0,2)
  apply_graphics()
+# Measure sustained frame cost, never scale the controls, and keep Ultra native.
+var pacing=preload("res://pacing.gd").new()
+var camera_ray:=PhysicsRayQueryParameters3D.new()
+func _process(delta):
+ if testing: return
+ if mode!="game":
+  pacing.pause()
+  return
+ if pacing.feed(delta): view.scaling_3d_scale=pacing.scale_value
+func resize_scene():
+ if scene_output.size.x<1. or scene_output.size.y<1.: return
+ var logical:=scene_output.size
+ var screen_size:=logical*get_viewport().get_final_transform().get_scale()
+ var next:Vector2i=pacing.target_size(screen_size)
+ if view.size==next: return
+ view.size=next
+ pacing.pause()
+ if mode!="game" and mode!="home": view.render_target_update_mode=SubViewport.UPDATE_ONCE
 func apply_graphics():
- view.scaling_3d_scale=[.70,.90,1.0][quality]
- view.msaa_3d=Viewport.MSAA_DISABLED if quality<2 else Viewport.MSAA_2X
+ pacing.configure(quality)
+ resize_scene()
+ view.scaling_3d_scale=pacing.scale_value
+ view.mesh_lod_threshold=[1.8,1.25,1.][quality]
+ # Geometry AA stays on in every mode. A low-cost directional resolve also
+ # treats high-contrast shader and texture edges after the 3D scene is rendered.
+ view.msaa_3d=Viewport.MSAA_4X if quality==2 else Viewport.MSAA_2X
+ view.screen_space_aa=Viewport.SCREEN_SPACE_AA_DISABLED
+ view.texture_mipmap_bias=[.35,.20,.10][quality]
+ scene_output.material.set_shader_parameter("strength",[.88,.78,.62][quality])
  camera.far=[52.,65.,79.][quality]
  world.set_graphics_quality(quality)
  world.sun.directional_shadow_max_distance=[14.,23.,31.][quality]
  world.sun.directional_shadow_mode=DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if quality<2 else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+ world.sun.directional_shadow_blend_splits=true
 func update_camera(dt,warp=false):
  var back=Vector3.BACK.rotated(UP,yaw)
  var aim=player+UP*.91
@@ -1155,8 +1201,10 @@ func update_camera(dt,warp=false):
    length=minf(length,maxf(.91,(along-sqrt(r*r-perp))/maxf(.46,cos(pitch))))
  # A ray prevents the camera clipping the actual solid GLB surfaces.
  if world.is_inside_tree() and not testing:
-  var ray=PhysicsRayQueryParameters3D.create(aim,aim+d*length,2)
-  var hit=world.get_world_3d().direct_space_state.intersect_ray(ray)
+  camera_ray.from=aim
+  camera_ray.to=aim+d*length
+  camera_ray.collision_mask=2
+  var hit=world.get_world_3d().direct_space_state.intersect_ray(camera_ray)
   if not hit.is_empty(): length=minf(length,maxf(.53,aim.distance_to(hit.position)-.16))
  var p=aim+d*length
  p.y=maxf(p.y,world.ground(p.x,-p.z)+.37)
@@ -1165,6 +1213,7 @@ func update_camera(dt,warp=false):
   camera.position+=Vector3(sin(age*117.),cos(age*94.),0.)*nudge
   nudge=maxf(0.,nudge-dt*.72)
  if camera.position.distance_to(aim)>.03: camera.look_at(aim)
+ if warp: camera.reset_physics_interpolation()
 func _physics_process(dt):
  if not hero: return
 
@@ -1212,10 +1261,12 @@ func step(dt):
    say("Deux touches sur Saut pour planer",2.8)
    next_hint=true
   if stage==0 and player.z< -9.: say("Touche Vue pour retrouver "+guide.name,.42)
-  highlight.visible=stage!=2 and horizontal(waypoint(),player)<21.
-  if guiding and waypoint()==goal(): point_at_goal()
-  guiding=waypoint()!=goal()
-  highlight.position=waypoint()+UP*((1.855 if stage==0 else ((3.98 if sector==8 else 2.81) if stage==3 else 1.22))+.081*sin(age*2.9))
+  var marker=waypoint()
+  highlight.visible=stage!=2 and horizontal(marker,player)<21.
+  var detour=marker!=goal()
+  if guiding and not detour: point_at_goal()
+  guiding=detour
+  highlight.position=marker+UP*((1.855 if stage==0 else ((3.98 if sector==8 else 2.81) if stage==3 else 1.22))+.081*sin(age*2.9))
   highlight.rotation.y=age*1.35
   for i in seeds.size():
    var s=seeds[i]
@@ -1228,7 +1279,7 @@ func step(dt):
   if escorting(): world.moving_actors.append(sage.position)
   world.living(player,dt)
   update_camera(dt)
- elif mode in ["victory","dialogue","settings","credits"]:
+ elif mode in ["victory","dialogue"]:
   world.living(player,dt)
   highlight.visible=false
  ui()
@@ -1242,21 +1293,22 @@ func progress():
  for e in enemies:
   if not e.boss and e.hp<=0: killed+=1
  return [found,killed,mini(1,crafted),flight_records]
+var last_screen=""
 func ui():
- var delta=waypoint()-player
- var dist=horizontal(player,waypoint())
+ var marker=waypoint()
+ var target=goal()
+ var delta=marker-player
+ var dist=horizontal(player,marker)
  var label="Retrouve "+guide.name
  if stage==1: label=task_names[count]
  elif stage==2: label=guardian.name+("  ·  Forme %d/3"%phase if chapter==10 and sector==8 else "  ·  Brise la brume") if last_enemy>=0 else "Rejoins "+guardian.name
  elif stage>=3: label="Rallume le sanctuaire" if sector==8 else "Franchis le passage"
- if waypoint()!=goal(): label="Rejoins le pont" if count==1 else "Retraverse le pont"
- if horizontal(player,goal())<=2.24 and stage!=2:
+ if marker!=target: label="Rejoins le pont" if count==1 else "Retraverse le pont"
+ if horizontal(player,target)<=2.24 and stage!=2:
   var verbs={"fly":"Saute et plane dans l’anneau","hit2":"Attaque  ·  %d/2"%hits,"hit3":"Attaque  ·  %d/3"%hits,"jump":"Saute vers la lueur","guard":"Attaque la sentinelle" if guard() else "Agir  ·  Libère le poste","dive":"Agir  ·  Plonger"}
   label=["Agir  ·  Parler à "+guide.name,verbs.get(task_type(),"Agir  ·  "+label),"","Agir  ·  "+label,"Sanctuaire restauré"][stage]
  elif chest_in_reach(): label="Agir  ·  Ouvre le coffre"
  if stage==1 and sector==6: label+="  ·  %d s"%int(elapsed)
- var a=progress()
- var optional=["%d/4 · Cueillir quatre baies de lune"%mini(a[0],4),"%d/3 · Repousser trois sentinelles"%mini(a[1],3),"%d/1 · Fabriquer un élixir de soin"%a[2],"%d/1 · Planer sur quatre mètres"%a[3]]
  var name_shown=""
  var percent=-1
  if last_enemy>=0 and last_enemy<enemies.size():
@@ -1264,9 +1316,26 @@ func ui():
   if e.hp>0:
    name_shown=e.data.name
    percent=ceili(100.*e.hp/e.maxhp)
- var state={"hp":hp,"stamina":int(stamina),"level":1+floori(xp/100.),"xp":xp%100,"mode":mode,"speaker":guide.name,"speech":story[mini(line,story.size()-1)],"essence":count,"title":title,"chapter":chapter,"player_uv":map_uv(player),"goal_uv":map_uv(waypoint()),"air":"Replier" if glide else ("Planer" if not ground else "Saut"),"boss_hp":percent,"sound":sound,"sprint":sprint,"objective":label,"distance":dist,"angle":atan2(delta.x,-delta.z)+yaw,"toast":notice if timer>0. else ""}
- state.merge({"optional":optional,"ending":ending,"slots":slots,"resume_slot":resume_slot,"difficulty":["Détente","Aventure","Expert"][difficulty],"mission":[1,2+count,5,6,6][stage],"boss":name_shown,"resources":resources})
- state.merge({"sector":sector,"sector_name":sector_name,"subgoal":mini(count+1,3),"choices":choices(),"points":points,"skills":skills.duplicate(),"route":route})
+ var state={"hp":hp,"stamina":int(stamina),"level":1+floori(xp/100.),"xp":xp%100,
+  "mode":mode,"air":"Replier" if glide else ("Planer" if not ground else "Saut"),
+  "boss_hp":percent,"boss":name_shown,"sprint":sprint,"objective":label,"distance":dist,
+  "angle":atan2(delta.x,-delta.z)+yaw,"toast":notice if timer>0. else "",
+  "sector":sector,"sector_name":sector_name,"subgoal":mini(count+1,3),"points":points}
+ if last_screen!=mode:
+  last_screen=mode
+  if mode=="home": view.render_target_update_mode=SubViewport.UPDATE_DISABLED
+  elif mode in ["game","victory","dialogue"]: view.render_target_update_mode=SubViewport.UPDATE_ALWAYS
+  else: view.render_target_update_mode=SubViewport.UPDATE_ONCE
+ if mode=="game":
+  hud.sync(state)
+  return
+ var a=progress()
+ var optional=["%d/4 · Cueillir quatre baies de lune"%mini(a[0],4),"%d/3 · Repousser trois sentinelles"%mini(a[1],3),"%d/1 · Fabriquer un élixir de soin"%a[2],"%d/1 · Planer sur quatre mètres"%a[3]]
+ state.merge({"speaker":guide.name,"speech":story[mini(line,story.size()-1)],"essence":count,
+  "title":title,"chapter":chapter,"player_uv":map_uv(player),"goal_uv":map_uv(marker),
+  "sound":sound,"optional":optional,"ending":ending,"slots":slots,"resume_slot":resume_slot,
+  "difficulty":["Détente","Aventure","Expert"][difficulty],"mission":[1,2+count,5,6,6][stage],
+  "resources":resources,"choices":choices(),"skills":skills.duplicate(),"route":route})
  if mode=="victory":
   state.results="%d adversaires vaincus   ·   %d coffres ouverts"%[saved_kills,loot]
  if mode=="transition":
@@ -1283,8 +1352,6 @@ func ui():
    if c.node.visible: state.chests.append(map_uv(c.p))
  state["graphics"]=["Économique","Élevé","Ultra"][quality]
  if updates and mode in ["settings","home"]: state.merge(updates.state())
- var render_mode=SubViewport.UPDATE_DISABLED if mode=="home" else SubViewport.UPDATE_ALWAYS
- if view.render_target_update_mode!=render_mode: view.render_target_update_mode=render_mode
  hud.sync(state)
 func shot():
  snd.shutdown()

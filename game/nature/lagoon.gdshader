@@ -11,8 +11,11 @@ void fragment(){
  vec2 coord=wp.xz*vec2(.12,.31);
  float a=texture(noise_tex,coord+vec2(TIME*.01,TIME*.056)).r;
  float b=texture(noise_tex,coord*1.77+vec2(a*.11,-TIME*.05)).r;
- float ridge=smoothstep(.56,.7,b);
- float foam=smoothstep(.53,.69,a+b*.08)*(1.-smoothstep(.0,.33,COLOR.r));
+ float blur=clamp(fwidth(b)*.6,0.,.08);
+ float ridge=smoothstep(.56-blur,.7+blur,b);
+ float crest=a+b*.08;
+ float foam_blur=clamp(fwidth(crest)*.6,0.,.08);
+ float foam=smoothstep(.53-foam_blur,.69+foam_blur,crest)*(1.-smoothstep(.0,.33,COLOR.r));
  float fres=pow(1.-clamp(dot(NORMAL,VIEW),0.,1.),2.);
  NORMAL_MAP=vec3(.3+.32*a,.34+.34*b,1.);
  if(zone==8){
@@ -26,6 +29,7 @@ void fragment(){
   EMISSION=high*(foam*.6+ridge*.19+.08);
  }
  METALLIC=.19;
- ROUGHNESS=.23;
- SPECULAR=.69;
+ ROUGHNESS=.29;
+ SPECULAR=.55;
 }
+

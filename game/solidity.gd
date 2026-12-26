@@ -3,7 +3,8 @@ extends Node3D
 const SOLID_LAYER=2
 const DECK_LAYER=4
 var world: Node3D
-var capsules: Dictionary={}
+var queries: Dictionary={}
+var deck_ray:=PhysicsRayQueryParameters3D.new()
 var mesh_shapes: Dictionary={}
 var deck_sites: Array[Vector3]=[]
 var native_motion:=true
@@ -52,27 +53,26 @@ func prop(node:Node3D,code:String) -> void:
   var xf:=global_transform.affine_inverse()*m.global_transform
   collider(shape,xf,DECK_LAYER if walkable else SOLID_LAYER)
 
-func capsule(radius:float)->CapsuleShape3D:
- var k:=roundi(radius*100.)
- if not capsules.has(k):
+func motion_query(radius:float)->PhysicsShapeQueryParameters3D:
+ if not queries.has(radius):
   var c:=CapsuleShape3D.new()
   c.radius=radius
   c.height=maxf(radius*2.,.84)
-  capsules[k]=c
- return capsules[k]
+  var q:=PhysicsShapeQueryParameters3D.new()
+  q.shape=c
+  q.margin=.008
+  q.collision_mask=SOLID_LAYER
+  q.collide_with_areas=false
+  queries[radius]=q
+ return queries[radius]
 
 func safe_fraction(origin:Vector3,motion:Vector3,radius:float)->float:
  if not native_motion or not is_inside_tree() or motion.length_squared()<.0000001: return 1.
  var state:=get_world_3d().direct_space_state
  if not state: return 1.
- var shape:=capsule(radius)
- var q:=PhysicsShapeQueryParameters3D.new()
- q.shape=shape
- q.transform=Transform3D(Basis.IDENTITY,origin+Vector3.UP*(shape.height*.5+.065))
+ var q:=motion_query(radius)
+ q.transform=Transform3D(Basis.IDENTITY,origin+Vector3.UP*(maxf(radius,.42)+.065))
  q.motion=motion
- q.margin=.008
- q.collision_mask=SOLID_LAYER
- q.collide_with_areas=false
  var hits:=state.cast_motion(q)
  return hits[0] if hits.size()>=2 else 1.
 
@@ -105,8 +105,10 @@ func walk_height(p:Vector3,previous_y:float,step_height:float)->float:
    break
  if not near: return floor_value
  var upper:=maxf(previous_y+step_height,floor_value+.03)
- var ray:=PhysicsRayQueryParameters3D.create(Vector3(p.x,upper,p.z),Vector3(p.x,floor_value-.10,p.z),DECK_LAYER)
- var hit:=get_world_3d().direct_space_state.intersect_ray(ray)
+ deck_ray.from=Vector3(p.x,upper,p.z)
+ deck_ray.to=Vector3(p.x,floor_value-.10,p.z)
+ deck_ray.collision_mask=DECK_LAYER
+ var hit:=get_world_3d().direct_space_state.intersect_ray(deck_ray)
  if not hit.is_empty() and hit.normal.y>.42:
   return maxf(floor_value,hit.position.y)
  return floor_value

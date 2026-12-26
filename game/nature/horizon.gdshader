@@ -10,6 +10,10 @@ float hash(vec2 p){
 void sky(){
  vec3 d=EYEDIR;
  float h=max(d.y,0.);
+ if(AT_CUBEMAP_PASS){
+  // Radiance is unused by this game's lighting. Keep this pass inexpensive.
+  COLOR=mix(horizon,zenith,smoothstep(.0,.89,h));
+ }else{
  vec2 u=d.xz/(abs(d.y)+.11);
  vec3 c=mix(horizon,zenith,smoothstep(.0,.89,pow(h,.61)));
  float clouds=texture(weather,u*.082+vec2(TIME*.002,0.)).r;
@@ -30,4 +34,6 @@ void sky(){
   c+=tint*(1.9*(1.-smoothstep(.062,.065,sun))+.86*exp(-sun*7.));
  }
  COLOR=c;
+ }
 }
+

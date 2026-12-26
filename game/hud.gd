@@ -25,6 +25,20 @@ var _em: Font
 var _skin: Dictionary = {}
 var _signature := 0
 var _transition_time := 0.
+# Each CanvasItem retains its draw commands until its own content changes.
+# The static panel stays in this Control, including all button hit regions.
+var _ink: CanvasItem
+var _meters: Node2D
+var _objective: Node2D
+var _distance: Node2D
+var _arrow: Node2D
+var _directions: Node2D
+var _knob: Node2D
+var _layers: Array[Node2D] = []
+var _meters_key := 0
+var _objective_key := 0
+var _distance_label := ""
+var _direction_mask := 0
 const SAND := Color("efdbad")
 const GOLD := Color("bf9d62")
 const DULL := Color("736044")
@@ -59,6 +73,13 @@ func _ready() -> void:
 	_skin.lit = _gradient(["397268", "2b5149", "183f38", "10322d"],true)
 	_skin.rim = _gradient(["fff2c4","ba9a5d","604125","c7a46a","765332","d7b87d"],false)
 	_skin.bevel = _gradient(["8aafa0","465f54","142825","182f29","314f42"],false)
+	_ink = self
+	_meters = _hud_layer(_draw_meters)
+	_objective = _hud_layer(_draw_objective)
+	_distance = _hud_layer(_draw_distance)
+	_arrow = _hud_layer(_draw_arrow)
+	_directions = _hud_layer(_draw_directions)
+	_knob = _hud_layer(_draw_knob)
 	resized.connect(_layout)
 	_layout()
 
@@ -80,6 +101,20 @@ func _gradient(palette: Array, radial: bool) -> GradientTexture2D:
 	tex.fill_to = Vector2(.92,.89) if radial else Vector2(.66,1)
 	return tex
 
+func _hud_layer(paint: Callable) -> Node2D:
+	var layer := Node2D.new()
+	layer.draw.connect(_paint_layer.bind(layer,paint))
+	_layers.append(layer)
+	add_child(layer)
+	return layer
+
+func _paint_layer(layer: Node2D, paint: Callable) -> void:
+	if _mode != "game":
+		return
+	_ink = layer
+	paint.call()
+	_ink = self
+
 func _layout() -> void:
 	if _mode=="home":
 		_zoom = maxf(.01,minf(size.x/720.,size.y/1260.))
@@ -91,8 +126,39 @@ func _layout() -> void:
 		_h = size.y*.4/_zoom
 	_jr = clampf((_h-182.)*.326,99.,129.)
 	_joy = Vector2(157.,173.+(_h-173.)*.472-clampf((545.-_h)*.16,0.,10.))
+	for layer in _layers:
+		layer.visible = _mode=="game"
+		if layer.visible:
+			layer.position = _origin
+			layer.scale = Vector2.ONE*_zoom
+			layer.queue_redraw()
+	if _arrow:
+		_arrow.position = _origin+Vector2(47,145)*_zoom
 	_reset_touch()
-	queue_redraw()
+
+func _sync_game() -> void:
+	var buttons_key := hash([_state.get("air"),_state.get("sprint"),int(_state.get("points",0))>0])
+	if buttons_key != _signature:
+		_signature = buttons_key
+		queue_redraw()
+	var meters_key := hash([_state.get("hp"),_state.get("stamina"),_state.get("xp"),_state.get("level")])
+	if meters_key != _meters_key:
+		_meters_key = meters_key
+		_meters.queue_redraw()
+	var objective_key := hash([_state.get("objective"),_state.get("toast"),_state.get("boss"),_state.get("boss_hp"),
+		_state.get("sector"),_state.get("sector_name"),_state.get("subgoal")])
+	if objective_key != _objective_key:
+		_objective_key = objective_key
+		_objective.queue_redraw()
+		_distance.queue_redraw()
+	var d := float(_state.get("distance",-1.))
+	var label := ""
+	if d>=0 and int(_state.get("boss_hp",-1))<0 and str(_state.get("toast","")).is_empty():
+		label = ("%.1f m" % d if d<10 else "%d m" % roundi(d)).replace(".",",")
+	if label != _distance_label:
+		_distance_label = label
+		_distance.queue_redraw()
+	_arrow.rotation = float(_state.get("angle",0.))
 
 func sync(state: Dictionary) -> void:
 	var next := str(state.get("mode","game"))
@@ -104,7 +170,10 @@ func sync(state: Dictionary) -> void:
 		_buttons.clear()
 		_layout()
 	_state = state
-	# Keep the expensive ornamental draw list while only the world is moving.
+	if next=="game" and _arrow:
+		_sync_game()
+		return
+	# Menus are retained until their displayed state changes.
 	var sig := hash([_mode, state.get("hp"),state.get("stamina"),state.get("xp"),state.get("level"),
 		state.get("objective"),int(float(state.get("distance",0.0))*10),int(float(state.get("angle",0.0))*80),
 		state.get("essence"),state.get("air"),state.get("sprint"),state.get("speaker"),state.get("speech"),state.get("boss_hp"),
@@ -144,6 +213,8 @@ func _reset_touch() -> void:
 	_look_id = -100
 	stick = Vector2.ZERO
 	_held.clear()
+	if _knob:
+		_position_stick(true)
 	queue_redraw()
 
 func _notification(what: int) -> void:
@@ -167,10 +238,11 @@ func _press(id: int, pos: Vector2, down: bool) -> void:
 		if id == _stick_id:
 			_stick_id = -100
 			stick = Vector2.ZERO
+			_position_stick(true)
 		if id == _look_id:
 			_look_id = -100
-		_held.erase(id)
-		queue_redraw()
+		if _held.erase(id):
+			queue_redraw()
 		return
 	var p := (pos-_origin)/_zoom
 	if p.y<0:
@@ -180,6 +252,7 @@ func _press(id: int, pos: Vector2, down: bool) -> void:
 	if _mode=="game" and p.distance_to(_joy)<_jr+24 and _stick_id == -100:
 		_stick_id = id
 		_move_stick(p)
+		_knob.queue_redraw()
 		return
 	for key in _buttons:
 		var region: Variant = _buttons[key]
@@ -201,7 +274,16 @@ func _press(id: int, pos: Vector2, down: bool) -> void:
 func _move_stick(p: Vector2) -> void:
 	var raw := ((p-_joy)/(_jr*.63)).limit_length(1.)
 	stick = raw.normalized() * clampf((raw.length()-.09)/.91,0.,1.)
-	queue_redraw()
+	_position_stick(false)
+
+func _position_stick(reset: bool) -> void:
+	_knob.position = _origin+(_joy+stick*_jr*.60)*_zoom
+	var mask := int(stick.x>.66) | (int(stick.y>.66)<<1) | (int(stick.x<-.66)<<2) | (int(stick.y<-.66)<<3)
+	if mask != _direction_mask or reset:
+		_direction_mask = mask
+		_directions.queue_redraw()
+	if reset:
+		_knob.queue_redraw()
 
 func _drag(id: int, pos: Vector2, rel: Vector2) -> void:
 	if id == _stick_id:
@@ -210,16 +292,16 @@ func _drag(id: int, pos: Vector2, rel: Vector2) -> void:
 		camera_drag.emit(rel)
 
 func _stroke(points: Array, color: Color, width := 1.5) -> void:
-	draw_polyline(PackedVector2Array(points),color,width,true)
+	_ink.draw_polyline(PackedVector2Array(points),color,width,true)
 
 func _shape(points: Array, color: Color) -> void:
-	draw_colored_polygon(PackedVector2Array(points),color)
+	_ink.draw_colored_polygon(PackedVector2Array(points),color)
 
 func _line(a: Vector2,b: Vector2,c: Color,w := 1.4) -> void:
-	draw_line(a,b,c,w,true)
+	_ink.draw_line(a,b,c,w,true)
 
 func _ring(c: Vector2,r: float,color: Color,w := 1.5,from := 0.,to := TAU) -> void:
-	draw_arc(c,r,from,to,clampi(int(r*(to-from)/4.),12,150),color,w,true)
+	_ink.draw_arc(c,r,from,to,clampi(int(r*(to-from)/4.),12,150),color,w,true)
 
 func _gem(c: Vector2,rx: float,ry: float,color: Color) -> void:
 	_shape([c-Vector2(0,ry),c+Vector2(rx,0),c+Vector2(0,ry),c-Vector2(rx,0)],color)
@@ -232,7 +314,7 @@ func _disc(c: Vector2,r: float,tex: Texture2D) -> void:
 		var u := Vector2.from_angle(TAU*i/count)
 		points.append(c+u*r)
 		uvs.append(Vector2(.5,.5)+u*.5)
-	draw_polygon(points,PackedColorArray([Color.WHITE]),uvs,tex)
+	_ink.draw_polygon(points,PackedColorArray([Color.WHITE]),uvs,tex)
 
 func _txt(s: String, x: float,y: float, w: float, px: int, color: Color,align := CENTRE,bold := false) -> void:
 	var f := _em if bold else _font
@@ -245,8 +327,8 @@ func _txt(s: String, x: float,y: float, w: float, px: int, color: Color,align :=
 			t = t.left(-1)
 		t += "…"
 	var pt := Vector2(x,y+(f.get_ascent(fs)-f.get_descent(fs))*.5)
-	draw_string(f,pt+Vector2(0,1.3),t,align,w,fs,Color("00000080"))
-	draw_string(f,pt,t,align,w,fs,color)
+	_ink.draw_string(f,pt+Vector2(0,1.3),t,align,w,fs,Color("00000080"))
+	_ink.draw_string(f,pt,t,align,w,fs,color)
 
 func _paragraph(s: String,y: float,room: float,px: int,w := 600.,ink := WHITE) -> void:
 	var lines := PackedStringArray()
@@ -272,8 +354,8 @@ func _paragraph(s: String,y: float,room: float,px: int,w := 600.,ink := WHITE) -
 func _capsule(a: Vector2,b: Vector2,w: float,col: Color) -> void:
 	if a.distance_to(b)>.01:
 		_line(a,b,col,w)
-	draw_circle(a,w*.5,col,true,-1,true)
-	draw_circle(b,w*.5,col,true,-1,true)
+	_ink.draw_circle(a,w*.5,col,true,-1,true)
+	_ink.draw_circle(b,w*.5,col,true,-1,true)
 
 func _leaf(p: Vector2,d: Vector2,w: float,c: Color) -> void:
 	var n := d.normalized().orthogonal()*w
@@ -286,7 +368,7 @@ func _sprig(p: Vector2,d: Vector2,signum: float,col: Color) -> void:
 	for i in 23:
 		var t := i/22.
 		pts.append(p+d*t+n*sin(PI*t)*d.length()*.13)
-	draw_polyline(pts,col,1.8,true)
+	_ink.draw_polyline(pts,col,1.8,true)
 	for j in 5:
 		var v := 3+4*j
 		var forward := (pts[v+1]-pts[v]).normalized()
@@ -368,15 +450,9 @@ func _status() -> void:
 	_gem(q+Vector2(0,40),8.,6.,GOLD)
 	_gem(q+Vector2(0,40),4.,3.,TEAL)
 	_txt("NIV.",116,46,57,17,SAND,CENTRE,true)
-	_txt("%02d" % int(_state.get("level",1)),114,76,61,29,WHITE,CENTRE,true)
 	_icon("heart",Vector2(201,38),12.,Color("ea8071"))
 	_icon("spark",Vector2(201,64),12.,Color("65d9e7"))
 	_txt("XP",181,89,40,15,GOLD,CENTRE,true)
-	var hp := float(_state.get("hp",100))
-	_bar(226,38,132,hp,Color("d76558"),12.)
-	_bar(226,64,185,float(_state.get("stamina",100)),Color("3fafbe"),11.)
-	_bar(226,89,185,float(_state.get("xp",0)),Color("76c592"),6.)
-	_txt(str(int(hp)),369,37,49,20,WHITE,CENTRE,true)
 	_line(Vector2(440,26),Vector2(440,96),Color("485344"),1.3)
 	for j in 3:
 		_medallion(["bag","map","pause"][j],Vector2(489.+j*87,63.),33.)
@@ -385,10 +461,20 @@ func _status() -> void:
 	_line(Vector2(16,117),Vector2(704,117),DULL,1.3)
 	_line(Vector2(40,174),Vector2(680,174),EDGE,1.5)
 	var at := Vector2(47,145)
-	var angle := float(_state.get("angle",0.))
-	var up := Vector2.UP.rotated(angle)
 	_ring(at,17.,Color("6b8c76"),1.3)
-	_shape([at+up*15,at-up*9+up.orthogonal()*8,at-up*5,at-up*9-up.orthogonal()*8],TEAL)
+
+func _draw_arrow() -> void:
+	_shape([Vector2(0,-15),Vector2(-8,9),Vector2(0,5),Vector2(8,9)],TEAL)
+
+func _draw_meters() -> void:
+	_txt("%02d" % int(_state.get("level",1)),114,76,61,29,WHITE,CENTRE,true)
+	var hp := float(_state.get("hp",100))
+	_bar(226,38,132,hp,Color("d76558"),12.)
+	_bar(226,64,185,float(_state.get("stamina",100)),Color("3fafbe"),11.)
+	_bar(226,89,185,float(_state.get("xp",0)),Color("76c592"),6.)
+	_txt(str(int(hp)),369,37,49,20,WHITE,CENTRE,true)
+
+func _draw_objective() -> void:
 	var message := str(_state.get("toast",""))
 	var boss := int(_state.get("boss_hp",-1))
 	var y := 145.
@@ -408,9 +494,10 @@ func _status() -> void:
 		_txt(message,82,y,602,22,WHITE if y>145. else TEAL,LEFT,true)
 	else:
 		_txt(str(_state.get("objective","")),82,y,494,22,WHITE,LEFT,true)
-		var d := float(_state.get("distance",-1))
-		if d>=0:
-			_txt(("%.1f m" % d if d<10 else "%d m" % roundi(d)).replace(".",","),584,y,99,21,SAND,RIGHT,true)
+
+func _draw_distance() -> void:
+	if not _distance_label.is_empty():
+		_txt(_distance_label,584,156. if _state.has("sector") else 145.,99,21,SAND,RIGHT,true)
 
 func _badge(p: Vector2) -> void:
 	draw_circle(p,12.,INK,true,-1,true)
@@ -421,33 +508,12 @@ func _badge(p: Vector2) -> void:
 func _controller() -> void:
 	var c := _joy
 	var r := _jr
-	var held := _stick_id != -100
 	draw_circle(c,r+8,Color("061310"),true,-1,true)
 	_ring(c,r+5,Color("314d42"),2.)
 	_disc(c,r,_skin.disc)
 	_ring(c,r,Color("537563"),2.0)
 	_ring(c,r-9,Color("325649"),1.6)
 	_ring(c,r-23,Color("1c3e36"),1.4)
-	for j in 4:
-		var a := j*PI*.5
-		var dir := Vector2.from_angle(a)
-		var at := c+dir*(r-5.)
-		var cross := dir.orthogonal()
-		var col := TEAL if held and stick.dot(dir)>.66 else Color("8cceae")
-		_ring(c,r-4.,col,2.3,a+.13,a+PI*.5-.13)
-		_shape([at+dir*11.,at+cross*7.,at-dir*11.,at-cross*7.],Color("477966"))
-		_shape([at+dir*7.,at+cross*3.,at-dir*6.,at-cross*3.],col)
-		_stroke([at-dir*33.+cross*10.,at-dir*24.,at-dir*33.-cross*10.],col,2.6)
-	var k := c+stick*r*.60
-	var kr := r*.402
-	draw_circle(k+Vector2(0,5),kr+6.,Color("020e0c88"),true,-1,true)
-	_disc(k,kr+4,_skin.bevel)
-	_disc(k,kr,_skin.knob)
-	_ring(k,kr-4,Color("668579"),1.3)
-	_ring(k,kr+3.,TEAL if held else Color("a6bbaa"),1.7,-2.90,-.34)
-	_gem(k,10.,15.,Color("a7c7af"))
-	_gem(k,6.,11.,Color("2b4d43"))
-	_gem(k,3.,6.,TEAL)
 	var t := clampf((_h-180.)/396.,.77,1.08)
 	var y := 174.+(_h-174.)*.438
 	_medallion("jump",Vector2(539,y-104*t),52*t,str(_state.get("air","Saut")))
@@ -456,6 +522,33 @@ func _controller() -> void:
 	_medallion("attack",Vector2(539,minf(y+108*t,_h-58.-61*t)),61*t,"Attaque")
 	_medallion("center",Vector2(337,y+104*t),35*t,"Vue")
 	_txt("Déplacer",58,c.y+r+32.,198,19,DIM)
+
+func _draw_directions() -> void:
+	var c := _joy
+	var r := _jr
+	for j in 4:
+		var a := j*PI*.5
+		var dir := Vector2.from_angle(a)
+		var at := c+dir*(r-5.)
+		var cross := dir.orthogonal()
+		var col := TEAL if _direction_mask & (1<<j) else Color("8cceae")
+		_ring(c,r-4.,col,2.3,a+.13,a+PI*.5-.13)
+		_shape([at+dir*11.,at+cross*7.,at-dir*11.,at-cross*7.],Color("477966"))
+		_shape([at+dir*7.,at+cross*3.,at-dir*6.,at-cross*3.],col)
+		_stroke([at-dir*33.+cross*10.,at-dir*24.,at-dir*33.-cross*10.],col,2.6)
+
+func _draw_knob() -> void:
+	var held := _stick_id != -100
+	var k := Vector2.ZERO
+	var kr := _jr*.402
+	_ink.draw_circle(k+Vector2(0,5),kr+6.,Color("020e0c88"),true,-1,true)
+	_disc(k,kr+4,_skin.bevel)
+	_disc(k,kr,_skin.knob)
+	_ring(k,kr-4,Color("668579"),1.3)
+	_ring(k,kr+3.,TEAL if held else Color("a6bbaa"),1.7,-2.90,-.34)
+	_gem(k,10.,15.,Color("a7c7af"))
+	_gem(k,6.,11.,Color("2b4d43"))
+	_gem(k,3.,6.,TEAL)
 
 func _medallion(id: String,c: Vector2,r: float,caption := "") -> void:
 	_buttons[id] = [c,maxf(r+10.,42.)]
@@ -765,7 +858,7 @@ func _home() -> void:
 	elif _state.get("can_update",false): footer="Mise à jour disponible"
 	if footer!="SYNC 30 NUMÉRIQUE": color=TEAL
 	_home_label(footer,70,y+739*sy,470,18,color,CENTRE,true)
-	_home_label("v"+str(_state.get("version","0.4.0")),564,y+739*sy,102,17,SAND,RIGHT)
+	_home_label("v"+str(_state.get("version","0.5.2")),564,y+739*sy,102,17,SAND,RIGHT)
 	for side in [-1,1]:
 		var edge: float = 360.+side*339.
 		_stroke([Vector2(edge,y+119*sy),Vector2(edge,y+710*sy),Vector2(edge-side*15,y+765*sy),Vector2(360.+side*20,y+765*sy)],DULL,1.5)

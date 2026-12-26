@@ -31,7 +31,7 @@ func run():
  check(g.mode=="home","Accueil")
  var h=g.hud
  var version=ProjectSettings.get_setting("application/config/version")
- check(version=="0.4.0","Version")
+ check(version=="0.5.2","Version")
  # Affichage d'une sauvegarde simulée pour contrôler le dessin, sans écrire de fichiers.
  g.slots=["Chapitre 3 · Secteur 5/8","Nouvelle partie","Nouvelle partie"]
  g.resume_slot=1
@@ -71,3 +71,4 @@ func run():
  g.snd.shutdown()
  for i in 3: await process_frame
  quit(2 if failures else 0)
+

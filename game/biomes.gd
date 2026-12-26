@@ -94,7 +94,9 @@ func setup(world,id):
  w.sun.rotation_degrees=Vector3(-37.-float(ch%3)*8.,128.+ch*3.,0.)
  w.apply_atmosphere()
  var sky=Sky.new()
- sky.process_mode=Sky.PROCESS_MODE_REALTIME
+ # Ambient lighting is a fixed color and sky reflections are disabled. Keep
+ # the background animated without forcing a 256-pixel radiance cubemap.
+ sky.process_mode=Sky.PROCESS_MODE_INCREMENTAL
  sky.radiance_size=Sky.RADIANCE_SIZE_32
  var s=ShaderMaterial.new()
  s.shader=load("res://nature/horizon.gdshader")
@@ -391,7 +393,7 @@ func climate():
  for i in mm.instance_count:
   mm.set_instance_transform(i,w.xf(Vector3(w.r(-7.,7.),w.r(-3.,6.),w.r(-9.,4.)),size*w.r(.34,1.),0.))
  weather.multimesh=mm
- weather.custom_aabb=AABB(Vector3(-9.,-4.,-10.),Vector3(18.,12.,16.))
+ weather.custom_aabb=AABB(Vector3(-12.,-7.,-14.),Vector3(24.,17.,28.))
  weather.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
  var mat=ShaderMaterial.new()
  mat.shader=load("res://nature/drift.gdshader")
@@ -400,7 +402,8 @@ func climate():
  weather.material_override=mat
  w.add_child(weather)
 func living(p,_delta):
- weather.position=p.snapped(Vector3(4.,4.,4.))
+ weather.position=p
+ weather.material_override.set_shader_parameter(&"origin",p)
  if lamp: lamp.position=p+UP*1.64+Vector3.FORWARD*.36
  for a in animal:
   if absf(p.z-a[1].z)>18.: continue

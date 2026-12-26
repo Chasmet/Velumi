@@ -4,7 +4,7 @@ set -euo pipefail
 umask 077
 here=$(cd "$(dirname "$0")" && pwd)
 source_dir=$(realpath "${1:-$here/../game}")
-out=$(realpath -m "${2:-$here/.cache/dist/VELUMI-0.5.0-arm64.apk}")
+out=$(realpath -m "${2:-$here/.cache/dist/VELUMI-0.5.2-arm64.apk}")
 export ANDROID_HOME="${ANDROID_HOME:-$here/.cache/sdk}"
 export JAVA_HOME="${JAVA_HOME:-$(dirname "$(dirname "$(readlink -f "$(command -v java)")")")}"
 export XDG_DATA_HOME="${VELUMI_GODOT_DATA:-$here/.cache/data}"
@@ -33,6 +33,7 @@ tmp=$(mktemp -d "$here/.cache/export.XXXXXXXX")
 trap 'rm -rf -- "$tmp"' EXIT
 mkdir "$tmp/scene"
 tar -C "$source_dir" --exclude='.godot' --exclude='.git' --exclude='*.keystore' --exclude='*.jks' --exclude='*.apk' --exclude='*.p12' --exclude='*.pass' --exclude='*.aab' -cf - . | tar -C "$tmp/scene" -xf -
+python3 "$here/share-textures.py" --stage "$tmp/scene"
 cat > "$XDG_CONFIG_HOME/godot/editor_settings-4.9.tres" <<SETTINGS
 [gd_resource type="EditorSettings" format=3]
 

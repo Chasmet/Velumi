@@ -1,8 +1,8 @@
 shader_type spatial;
 render_mode cull_disabled, diffuse_lambert, specular_schlick_ggx;
 uniform sampler2D base_tex : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
-uniform sampler2D moss : source_color, repeat_enable, filter_linear_mipmap;
-uniform sampler2D detail : hint_normal, repeat_enable, filter_linear_mipmap;
+uniform sampler2D moss : source_color, repeat_enable, filter_linear_mipmap_anisotropic;
+uniform sampler2D detail : hint_normal, repeat_enable, filter_linear_mipmap_anisotropic;
 uniform sampler2D clouds : repeat_enable, filter_linear_mipmap;
 uniform int kind = 0;
 uniform vec3 foliage:source_color=vec3(1.);
@@ -19,15 +19,21 @@ void vertex(){
   vec3 bend=vec3(0.);
   if (contacts[0].w>0. && abs(wp.z-contacts[0].z)<6. && abs(wp.y-contacts[0].y)<2.5) {
    for(int i=0;i<8;i++){
-    vec2 away=wp.xz-vec2(contacts[i].x,contacts[i].z);
-    float dist=length(away);
+    if(contacts[i].w<=0.) break;
+    vec2 away=wp.xz-contacts[i].xz;
+    float d2=dot(away,away);
+    if(d2>=.6724) continue;
+    float dist=sqrt(d2);
     float h=abs(wp.y-contacts[i].y);
     float force=(1.-smoothstep(.10,.82,dist))*(1.-smoothstep(.85,1.65,h))*contacts[i].w;
     vec2 dir=away/max(.07,dist);
     bend+=vec3(dir.x*.19,-.12,dir.y*.19)*force;
    }
    bend=clamp(bend,vec3(-.25,-.19,-.25),vec3(.25,.0,.25));
-   VERTEX+=inverse(mat3(MODEL_MATRIX))*bend*pow(UV.y,1.25);
+   // Procedural leaves use orthogonal axes with nonuniform scaling.
+   mat3 axes=mat3(MODEL_MATRIX);
+   vec3 norm2=vec3(dot(axes[0],axes[0]),dot(axes[1],axes[1]),dot(axes[2],axes[2]));
+   VERTEX+=(bend*axes)/max(norm2,vec3(.000001))*pow(UV.y,1.25);
   }
  }
 }
@@ -54,7 +60,9 @@ void fragment(){
   }
   c=mix(b,m*vec3(.85,1.19,.73),lichen);
   NORMAL_MAP=n;
-  NORMAL_MAP_DEPTH=0.78;
+  // Normal maps fade gradually when a texel spans less than a screen pixel.
+  float footprint=max(length(dFdx(UV)),length(dFdy(UV)))*float(textureSize(detail,0).x);
+  NORMAL_MAP_DEPTH=.78*mix(1.,.32,smoothstep(2.,9.,footprint));
  } else {
   c*=mix(0.56,1.29,UV.y)*foliage;
   if (!FRONT_FACING){ NORMAL=-NORMAL; }

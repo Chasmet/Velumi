@@ -9,8 +9,8 @@ La clé permanente a été créée le 26/12/2026. **Ne jamais committer la clé 
 ## Compilation et diffusion
 Installer Godot 4.9 Dev 1 et ses templates officiels, Android SDK (platform-tools, cmdline-tools/latest, platforms/android-36, build-tools/36.1.0), Java 17/21. Configurer les variables de signature privées en local, ou les secrets chiffrés GitHub Actions `VELUMI_PREVIEW49_KEYSTORE_BASE64`, `VELUMI_PREVIEW49_ALIAS`, `VELUMI_PREVIEW49_PASSWORD`. Le script de compilation exige la correspondance du certificat. Ne jamais produire une nouvelle clé pour une mise à jour.
 
-`buildfiles/build-android.sh game dist/VELUMI-0.5.0-arm64.apk`
+`buildfiles/build-android.sh game dist/VELUMI-0.5.2-arm64.apk`
 
 `assemble-preview.py` corrige les attributs Vulkan de type texte dans le manifeste binaire généré par Godot 4.9 Dev 1, distingue les autorités AndroidX, ajoute le DEX de vérification/téléchargement, puis le script aligne et signe l'APK. Ne pas supprimer cette correction avant validation d'une nouvelle version du moteur.
 
-Le canal utilise les tags **preview49-vX.Y.Z** sur les prépublications GitHub (asset VELUMI-X.Y.Z-arm64.apk, versionCode et SHA256 dans les notes). L'ancienne release latest et Google Play restent inchangés. Chaque nouvelle mise à jour doit augmenter simultanément versionCode et version/name, et conserver le package + certificat. Le fichier 0.5.0 délivré directement a été contrôlé avec apksigner v2/v3 et zipalign, et contient 106 GLB. Les performances graphiques sur téléphone restent à valider.
+Le canal utilise les tags **preview49-vX.Y.Z** sur les prépublications GitHub (asset VELUMI-X.Y.Z-arm64.apk, versionCode et SHA256 dans les notes). L'ancienne release latest et Google Play restent inchangés. Chaque nouvelle mise à jour doit augmenter simultanément versionCode et version/name, et conserver le package + certificat. Le fichier 0.5.2 délivré directement a été contrôlé avec apksigner v2/v3 et zipalign, et contient 106 GLB. Les performances graphiques sur téléphone restent à valider.

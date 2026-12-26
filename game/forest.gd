@@ -22,6 +22,7 @@ var rng:=RandomNumberGenerator.new()
 var blockers:Array[Vector4]=[]
 var local_blocks:Dictionary={}
 var mats:Array[ShaderMaterial]=[]
+static var _shared_noise:ImageTexture
 var noises:ImageTexture
 var ambient:Environment
 var sun:DirectionalLight3D
@@ -124,7 +125,7 @@ func resolve(p:Vector3,rad:float)->Vector3:
  for b in nearby(p.z):
   if absf(p.z-b.y)>b.z+rad or p.y>b.w: continue
   var v=Vector2(p.x-b.x,p.z-b.y)
-  if v.length_squared()<pow(rad+b.z,2):
+  if v.length_squared()<(rad+b.z)*(rad+b.z):
    v=v.normalized()*(b.z+rad)
    p.x=b.x+v.x
    p.z=b.y+v.y
@@ -136,13 +137,16 @@ func sweep(origin:Vector3,target:Vector3,rad:float)->Vector3:
  var distance:=Vector2(target.x-origin.x,target.z-origin.z).length()
  var steps:=clampi(ceili(distance/maxf(.08,rad*.55)),1,64)
  var p:=origin
+ var stride:=(target-origin)/steps
  for i in steps:
   var target_step:=origin.lerp(target,float(i+1)/steps)
   # Advance using remaining delta rather than re-entering the same blocker.
-  var wanted:=p+(target-origin)/steps
+  var wanted:=p+stride
   wanted.y=target_step.y
   wanted=solidity.slide(p,wanted,rad)
-  p=resolve(wanted,rad)
+  var resolved:=resolve(wanted,rad)
+  if resolved==p and origin.y==target.y: break
+  p=resolved
  return p
 func navigate(origin:Vector3,target:Vector3,rad:float)->Vector3:
  var direct:=sweep(origin,target,rad)
@@ -181,6 +185,16 @@ func prop(code,p,k=1.,yaw=0.,clip="",dist=33.):
  for m in obj.find_children("*","MeshInstance3D",true,false):
   m.visibility_range_end=dist
   m.visibility_range_end_margin=1.
+  if code=="Veloluni": m.lod_bias=2.
+  for surface in m.mesh.get_surface_count():
+   var material=m.get_active_material(surface)
+   if material is BaseMaterial3D and material.albedo_texture:
+    material.texture_filter=BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+  if code=="E019" and m.mesh.get_surface_count()==2:
+   var falls:=ShaderMaterial.new()
+   falls.shader=preload("res://nature/falls.gdshader")
+   falls.set_shader_parameter("flow_map",noises)
+   m.set_surface_override_material(1,falls)
   if decorating:
    m.lod_bias=.72
    if dist<17.: m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -199,7 +213,7 @@ func prop(code,p,k=1.,yaw=0.,clip="",dist=33.):
 func play(obj,clip,loop=true,rate=1.):
  var a=obj.get_meta("anim")
  if a.current_animation==clip and loop:
-  a.speed_scale=rate
+  if absf(a.speed_scale-rate)>.004: a.speed_scale=rate
   return
  if a.has_animation(clip):
   a.get_animation(clip).loop_mode=Animation.LOOP_LINEAR if loop else Animation.LOOP_NONE
@@ -217,13 +231,16 @@ func setup():
  if chapter==1 and sector==1: stops=[91.,109.]
  if chapter==9: stops=[16.,47.72,79.53,95.43]
  rng.seed=289501+(sector-1)*8324
- var f=FastNoiseLite.new()
- f.frequency=.047
- f.fractal_octaves=4
- f.seed=257
- var im=f.get_seamless_image(256,256,false,false,1.)
- im.generate_mipmaps()
- noises=ImageTexture.create_from_image(im)
+ # All sectors share the same seamless cloud field.
+ if _shared_noise==null:
+  var f=FastNoiseLite.new()
+  f.frequency=.047
+  f.fractal_octaves=4
+  f.seed=257
+  var im=f.get_seamless_image(256,256,false,false,1.)
+  im.generate_mipmaps()
+  _shared_noise=ImageTexture.create_from_image(im)
+ noises=_shared_noise
  for i in 4:
   var m=ShaderMaterial.new()
   m.shader=load(BASED+"forest.gdshader")
@@ -246,8 +263,8 @@ func setup():
  ambient.fog_enabled=true
  ambient.fog_mode=Environment.FOG_MODE_DEPTH
  ambient.fog_light_color=Color("abbec0")
- ambient.fog_sun_scatter=.53
- ambient.fog_depth_begin=2.1
+ ambient.fog_sun_scatter=.42
+ ambient.fog_depth_begin=3.4
  ambient.fog_depth_end=38.
  ambient.fog_depth_curve=1.4
  ambient.fog_density=1.
@@ -272,6 +289,19 @@ func setup():
   zone.setup(self,chapter)
  else:
   apply_atmosphere()
+  var sky:=Sky.new()
+  sky.radiance_size=Sky.RADIANCE_SIZE_32
+  var canopy:=ProceduralSkyMaterial.new()
+  canopy.sky_top_color=Color("679cc1").lerp(ambient.fog_light_color,.21)
+  canopy.sky_horizon_color=ambient.background_color
+  canopy.ground_horizon_color=ambient.background_color
+  canopy.ground_bottom_color=ambient.fog_light_color
+  canopy.sun_angle_max=8.
+  sky.sky_material=canopy
+  ambient.sky=sky
+  ambient.background_mode=Environment.BG_SKY
+  ambient.fog_sky_affect=.26
+  ambient.reflected_light_source=Environment.REFLECTION_SOURCE_DISABLED
   terrain()
   flora()
   ruins()
@@ -389,6 +419,8 @@ func start():
 func tube(st,pts,radii,n=10):
  var rows=[]
  var phase=r(0.,6.)
+ # Éviter les motifs de cinq lobes sur une section à cinq côtés.
+ var lobes=5. if n>5 else 2.
  var leng=0.
  var v=Vector3.RIGHT
  for i in pts.size():
@@ -400,9 +432,9 @@ func tube(st,pts,radii,n=10):
   var row=[]
   for j in n+1:
    var theta=float(j)/n*TAU
-   var amp=1.+.113*sin(5.*theta+phase+i*.21)+.05*cos(theta*3.+phase+.43*i)
+   var amp=1.+.113*sin(lobes*theta+phase+i*.21)+.05*cos(theta*3.+phase+.43*i)
    var pt=pts[i]+(v*cos(theta)+w*sin(theta))*radii[i]*amp
-   row.append([pt,Vector2(float(j)/n*maxf(1.,radii[0]*2.7),-leng*.55),Color(.88+.12*sin(5.*theta),clampf(1.-pt.y*.955,.01,1.),.2)])
+   row.append([pt,Vector2(float(j)/n*maxf(1.,radii[0]*2.7),-leng*.55),Color(.88+.12*sin(lobes*theta),clampf(1.-pt.y*.955,.01,1.),.2)])
   rows.append(row)
   if not i: continue
   for j in n:
@@ -416,36 +448,49 @@ func finish(st):
  st.generate_tangents()
  return st.commit()
 func tree():
+ # Même nombre de racines, branches et tirages pour préserver le décor généré.
  var st=start()
- tube(st,[Vector3(0,-.7,0),Vector3.ZERO,Vector3(0,.55,0),Vector3(.1,1.3,0),Vector3(.2,3.,.1),Vector3(.01,5.,.3),Vector3(-.25,8.,.3),Vector3(-.45,12.,.9)],[1.35,1.16,.85,.67,.61,.52,.36,.15],17)
+ tube(st,[Vector3(0,-.7,0),Vector3.ZERO,Vector3(0,.55,0),Vector3(.1,1.3,0),Vector3(.2,3.,.1),Vector3(.01,5.,.3),Vector3(-.25,8.,.3),Vector3(-.45,12.,.9)],[1.35,1.16,.85,.67,.61,.52,.36,.15],14)
  for i in 9:
   var dir=Vector3.RIGHT.rotated(UP,i*.698+r(-.25,.25))
   var s=dir.cross(UP)*r(-.6,.6)
-  tube(st,[dir*.33+UP*r(.6,1.7),dir*.78+UP*.34,dir*1.25+s*.5+UP*.11,dir*1.68+s-UP*.025,dir*r(1.95,2.7)+s*1.4-UP*.24],[.31,.33,.213,.13,.048],7)
+  tube(st,[dir*.33+UP*r(.6,1.7),dir*.78+UP*.34,dir*1.35+s*.61+UP*.09,dir*r(1.95,2.7)+s*1.4-UP*.24],[.31,.33,.20,.048],5)
  for i in 8:
   var p=UP*r(3.4,8.)+Vector3(.02,0,.24)
   var d=Vector3.RIGHT.rotated(UP,i*2.4)
-  tube(st,[p,p+d*.69+UP*.55,p+d*1.45+UP*.94,p+d*2.24+UP*1.55,p+d*3.+UP*r(2.,2.8)],[.31,.26,.18,.12,.02],8)
+  tube(st,[p,p+d*1.45+UP*.94,p+d*3.+UP*r(2.,2.8)],[.31,.18,.02],5)
  return finish(st)
 func stone():
+ const SIDES=10
+ const BANDS=4
  var st=start()
- var ring=[]
- for i in 7:
-  var y=-PI*.496+i*PI*.992/6.
+ var prev=[]
+ for i in BANDS+1:
+  var y=-PI*.5+i*PI/BANDS
   var row=[]
-  for j in 11:
-   var ang=j*TAU/10.
-   var p=Vector3(cos(y)*cos(ang),sin(y),cos(y)*sin(ang))
-   p*=1.+.12*sin(3.*ang+y*2.)+.07*sin(5.*ang+y*4.)
-   p.y=clampf(p.y,-.89,.84)+.05*sin(p.x*4.+p.z*3.)
-   row.append([p,Vector2(float(j)/10.,1.-float(i)/6.)*1.7,Color(.86+.13*p.y,.7,.5)])
-  ring.append(row)
+  for j in SIDES+1:
+   var ang=(j%SIDES)*TAU/SIDES
+   var u=float(j)/SIDES
+   var p:Vector3
+   if i==0 or i==BANDS:
+    p=UP*(-.89 if i==0 else .84)
+    u+=(.5 if i==0 else -.5)/SIDES
+   else:
+    p=Vector3(cos(y)*cos(ang),sin(y),cos(y)*sin(ang))
+    p*=1.+.12*sin(3.*ang+y*2.)+.07*sin(5.*ang+y*4.)
+    p.y=clampf(p.y,-.89,.84)+.05*sin(p.x*4.+p.z*3.)
+   row.append([p,Vector2(u,1.-float(i)/BANDS)*1.7,Color(.86+.13*p.y,.7,.5)])
   if i:
-   for j in 10:
-    for c in [ring[i-1][j],row[j+1],row[j],ring[i-1][j],ring[i-1][j+1],row[j+1]]:
+   # Une seule face par secteur aux pôles, sans triangles plats ni ouverture.
+   for j in SIDES:
+    var face=[]
+    if i<BANDS: face.append_array([prev[j],row[j+1],row[j]])
+    if i>1: face.append_array([prev[j],prev[j+1],row[j+1]])
+    for c in face:
      st.set_uv(c[1])
      st.set_color(c[2])
      st.add_vertex(c[0])
+  prev=row
  return finish(st)
 func leaf(st,p,d,w,c):
  var n=d.cross(w).normalized()
@@ -488,7 +533,25 @@ func green(kind):
     leaf(st,p,end-p,w*.012,Color("7e9c3d"))
     for s in [-1,1]:
      leaf(st,p,d*.083+w*s*(.029+.082*sin(3.3*t))+UP*.03,d*.037,Color("3d7b34").lerp(Color("92b448"),t*.7))
- return st.commit()
+ # Retain all close-up leaves. Reuse their vertex data at distance, selecting
+ # evenly spaced fronds and preserving the stems and all nearby flowers.
+ st.index()
+ var full:ArrayMesh=st.commit()
+ if kind==2: return full
+ var arrays:=full.surface_get_arrays(0)
+ var indices:PackedInt32Array=arrays[Mesh.ARRAY_INDEX]
+ var mid:=PackedInt32Array()
+ var far:=PackedInt32Array()
+ for i in range(0,indices.size(),6):
+  var leaf_id:=floori(i/6.)
+  var stem:bool=kind==3 and leaf_id%3==0
+  var rank:=floori(leaf_id/3.) if kind==3 else leaf_id
+  if stem or rank%3!=1: mid.append_array(indices.slice(i,i+6))
+  if stem or rank%3==0: far.append_array(indices.slice(i,i+6))
+ var mesh:=ArrayMesh.new()
+ var error:float=.007 if kind==1 else .010
+ mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES,arrays,[],{error:mid,error*2.15:far})
+ return mesh
 func flora():
  var blooms=[]
  for j in 170:
@@ -570,11 +633,13 @@ func ruins():
   block(at(-5.96,34.),1.3)
   var boards=BoxMesh.new()
   boards.size=Vector3(.34,.18,1.78)
-  var wood=flat("75462a")
-  wood.albedo_texture=load(BASED+"bark_brown_02.jpg")
+  var wood:=ShaderMaterial.new()
+  wood.shader=preload("res://nature/boards.gdshader")
+  wood.set_shader_parameter("grain_map",load(BASED+"bark_brown_02.jpg"))
+  var deck:Array[Transform3D]=[]
   for i in 15:
-   var ob=geom(boards,wood,Vector3(-5.8+i*.36,ridge(32.)+.065,-32.))
-   ob.rotation.x=r(-.03,.03)
+   deck.append(Transform3D(Basis(Vector3.RIGHT,r(-.03,.03)),Vector3(-5.8+i*.36,ridge(32.)+.065,-32.)))
+  batch(boards,wood,deck,43.)
   solidity.deck_box(Vector3(-3.28,ridge(32.)+.065,-32.),Vector3(5.4,.18,1.78))
  for i in 34:
   var t=r(0.,116.)
@@ -606,7 +671,12 @@ func ambience():
   mm.set_instance_transform(i,xf(Vector3(r(-6.,6.),r(-2.,5.),r(-10.,3.)),Vector3.ONE*r(.38,1.),0.))
  motes=MultiMeshInstance3D.new()
  motes.multimesh=mm
- motes.material_override=flat("fff3a7",true)
+ var drift:=ShaderMaterial.new()
+ drift.shader=preload("res://nature/drift.gdshader")
+ drift.set_shader_parameter("tint",Color("fff3a7"))
+ drift.set_shader_parameter("speed",Vector3(.06,.095,.03))
+ motes.material_override=drift
+ motes.custom_aabb=AABB(Vector3(-12.,-7.,-14.),Vector3(24.,17.,28.))
  motes.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
  add_child(motes)
 func living(p,dt):
@@ -624,7 +694,7 @@ func living(p,dt):
   for entry in distant:
    entry[0].active=absf(p.z-entry[1])<entry[2]
  for animal in roamers:
-  if absf(p.z+animal[1])>18.: continue
+  if absf(p.z+animal[1])>18. or animal[6]>clock: continue
   var phase=clock*animal[4]+animal[1]
   var t=animal[1]+1.54*sin(phase)
   var x=path(t)+animal[2]*(animal[3]+.36*cos(phase))
@@ -632,21 +702,36 @@ func living(p,dt):
   var prev:Vector3=obj.position
   var wanted:Vector3=at(x,t)
   if not animal[5]:
-   wanted=sweep(prev,wanted,.14)
+   # The scripted patrol target can be metres away after culling or a blocked turn.
+   # Only cast the distance this animal can actually walk during the current tick.
+   wanted.y=prev.y
+   var target:=prev.move_toward(wanted,minf(1.65*dt,.12))
+   wanted=sweep(prev,target,.14)
+   if prev.distance_squared_to(wanted)<.000001 and target.distance_squared_to(prev)>.000025:
+    animal[6]=clock+.13
+    continue
    wanted.y=walk_height(wanted,prev.y)
   obj.position=wanted
-  if not animal[5] and int(clock*2.+animal[1])!=int((clock-dt)*2.+animal[1]) and prev.distance_to(wanted)>.018:
-   footfall(wanted,wanted-prev,int(clock*2.)%2==0,false,true)
+  if not animal[5]:
+   animal[7]+=prev.distance_to(wanted)
+   if animal[7]>=.39:
+    animal[7]=0.
+    animal[8]=not animal[8]
+    footfall(wanted,wanted-prev,animal[8],false,true)
   if animal[5]: obj.position.y=-.16
-  obj.rotation.y=atan2(-animal[2]*.36*sin(phase),-1.54*cos(phase))
+  var direction:=wanted-prev
+  if direction.length_squared()>.000001:
+   obj.rotation.y=lerp_angle(obj.rotation.y,atan2(direction.x,direction.z),1.-exp(-dt*9.))
 
  if zone:
   zone.living(p,dt)
   return
- motes.position=Vector3(0.,p.y*.6,roundf(p.z/10.)*10.)+Vector3(.54*sin(.59*clock),.24*cos(clock),.3*sin(clock))
+ motes.position=p
+ motes.material_override.set_shader_parameter(&"origin",p)
  for pair in wings:
   var a=pair[0]
   var b=pair[1]
+  if absf(p.z-b.z)>15.: continue
   var t=clock*1.45+b.z
   a.position=b+Vector3(1.16*sin(t),.27*sin(2.4*t),.68*cos(t))
   a.rotation.y=t+PI*.5
@@ -742,5 +827,5 @@ func creatures():
   if swimming: point.y=-.16
   var agent=prop(code,point,.51 if not swimming else .69,0.,"Swim" if swimming else "Walk",16.)
   agent.get_meta("anim").speed_scale=r(.69,1.17)
-  roamers.append([agent,t,side,radius,r(.39,.75),swimming])
+  roamers.append([agent,t,side,radius,r(.39,.75),swimming,0.,0.,false])
 
