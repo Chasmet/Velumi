@@ -138,7 +138,7 @@ func _layout() -> void:
 	_reset_touch()
 
 func _sync_game() -> void:
-	var buttons_key := hash([_state.get("air"),_state.get("interact_label"),_state.get("sprint"),int(_state.get("points",0))>0])
+	var buttons_key := hash([_state.get("defense"),_state.get("ready"),_state.get("counter"),_state.get("air"),_state.get("interact_label"),_state.get("sprint"),int(_state.get("points",0))>0])
 	if buttons_key != _signature:
 		_signature = buttons_key
 		queue_redraw()
@@ -175,7 +175,7 @@ func sync(state: Dictionary) -> void:
 		_sync_game()
 		return
 	# Menus are retained until their displayed state changes.
-	var sig := hash([_mode, state.get("hp"),state.get("stamina"),state.get("xp"),state.get("level"),
+	var sig := hash([_mode, state.get("adventure"),state.get("vibration"),state.get("hp"),state.get("stamina"),state.get("xp"),state.get("level"),
 		state.get("objective"),int(float(state.get("distance",0.0))*10),int(float(state.get("angle",0.0))*80),
 		state.get("essence"),state.get("air"),state.get("sprint"),state.get("speaker"),state.get("speech"),state.get("boss_hp"),
 		state.get("sound"),state.get("toast"),state.get("title"),state.get("player_uv") if next=="map" else null,
@@ -399,7 +399,7 @@ func _draw() -> void:
 		heading = 132.+(_h-484.)*.28
 	if _mode=="bag":
 		heading = 133.+(_h-484.)*.195
-	if _mode in ["settings","skills","map"]:
+	if _mode in ["settings","skills","map","trade","seal","equipment"]:
 		heading = 76.
 	if _mode=="transition":
 		heading = 1.
@@ -522,7 +522,8 @@ func _controller() -> void:
 	_medallion("jump",Vector2(539,y-104*t),52*t,str(_state.get("air","Saut")))
 	_medallion("sprint",Vector2(424,y),51*t,"Course")
 	_medallion("interact",Vector2(650,y),51*t,str(_state.get("interact_label","Agir")))
-	_medallion("attack",Vector2(539,minf(y+108*t,_h-58.-61*t)),61*t,"Attaque")
+	_medallion("attack",Vector2(539,minf(y+108*t,_h-58.-61*t)),61*t,"Riposte" if _state.get("counter",false) else "Attaque")
+	_medallion("defend",Vector2(343,y-94*t),38*t,str(_state.get("defense","Parade")))
 	_medallion("center",Vector2(337,y+104*t),35*t,"Vue")
 	_txt("Déplacer",58,c.y+r+32.,198,19,DIM)
 
@@ -556,7 +557,7 @@ func _draw_knob() -> void:
 func _medallion(id: String,c: Vector2,r: float,caption := "") -> void:
 	_buttons[id] = [c,maxf(r+10.,42.)]
 	var pressed := _held.values().has(id)
-	var active := pressed or (id=="sprint" and bool(_state.get("sprint",false))) or (id=="interact" and str(_state.get("interact_label","Agir"))!=L.t("Agir"))
+	var active := pressed or (id=="attack" and bool(_state.get("counter",false))) or (id=="sprint" and bool(_state.get("sprint",false))) or (id=="interact" and str(_state.get("interact_label","Agir"))!=L.t("Agir"))
 	if pressed:
 		c += Vector2(0,3.)
 	draw_circle(c+Vector2(0,3),r+4.,Color("030d0c"),true,-1,true)
@@ -570,7 +571,7 @@ func _medallion(id: String,c: Vector2,r: float,caption := "") -> void:
 		_gem(c-Vector2(0,r),6.,5.,Color("ebcc87"))
 		_gem(c-Vector2(0,r),3.,3.,Color("6be2c0"))
 	_icon(id,c+Vector2(0,1.8),r*.48,Color("051511"))
-	_icon(id,c,r*.48,TEAL if active else SAND)
+	_icon(id,c,r*.48,DULL if id=="defend" and not _state.get("ready",true) else (TEAL if active else SAND))
 	if caption:
 		_txt(caption,c.x-64.,c.y+r+20.,128.,18,TEAL if active else DIM,CENTRE,active)
 
@@ -588,6 +589,10 @@ func _icon(id: String,c: Vector2,r: float,col: Color) -> void:
 			_ring(Vector2(0,-29),48.,col,3.8,1.14,2.)
 			_line(Vector2(-18,10),Vector2(-18,3),col,2.)
 			_line(Vector2(18,10),Vector2(18,3),col,2.)
+		"defend":
+			_shape([Vector2(0,-23),Vector2(-20,-15),Vector2(-17,5),Vector2(-11,14),Vector2(0,23),Vector2(11,14),Vector2(17,5),Vector2(20,-15)],col)
+			_shape([Vector2(0,-17),Vector2(14,-12),Vector2(11,4),Vector2(0,17)],INK)
+			_gem(v,5,8,TEAL)
 		"attack":
 			_shape([Vector2(-8,2),Vector2(13,-19),Vector2(23,-22),Vector2(20,-12),Vector2(-1,9)],col)
 			_capsule(Vector2(-14,1),Vector2(-1,14),4.,col)
@@ -881,14 +886,15 @@ func _settings() -> void:
 		["voice_language","Voix",L.NAMES[L.LANGS.find(L.voice_language)]],
 		["graphics","Qualité graphique",L.t(str(_state.get("graphics","Élevé")))],
 		["audio","Audio",L.t("Son activé" if _state.get("sound",true) else "Son coupé")],
+		["vibration","Vibrations",L.t("Oui" if _state.get("vibration",true) else "Non")],
 		["toggle_update","Mise à jour automatique",L.t("Oui" if enabled else "Non")]]
 	for i in choices.size():
-		var y:=96.+i*(39.+extra*.045)
+		var y:=84.+i*(33.+extra*.040)
 		var entry: Array=choices[i]
-		_buttons[entry[0]]=Rect2(61,y-18.,598,36)
+		_buttons[entry[0]]=Rect2(61,y-16.,598,32)
 		_txt(entry[1],65,y,330,21,WHITE,LEFT,true)
 		_txt(entry[2]+"  ›",384,y,271,21,TEAL,RIGHT,true)
-		_line(Vector2(62,y+19),Vector2(658,y+19),EDGE,1.1)
+		_line(Vector2(62,y+16),Vector2(658,y+16),EDGE,1.1)
 	var status:=str(_state.get("update_status","")).strip_edges().replace("\n"," ")
 	if status.is_empty(): status="Mise à jour disponible" if ready_to_load else "Mises à jour de Velumi"
 	if status.length()>130: status=status.left(129)+"…"
@@ -955,11 +961,12 @@ func _journal(ch: int,title: String,info: String,notice: String) -> void:
 	_txt(L.t("Vie  %d / 100") % hp,497,seam+26,171,21,WHITE,LEFT,true)
 	var hint := "Fabrique un soin avec 2 ressources." if allow else ("Ta vie est au maximum." if hp==100 else "Il te faut 2 ressources pour te soigner.")
 	_txt(notice if notice else hint,50,361.+extra*.835,620,19,TEAL if notice else DIM)
-	_option("craft","Créer un soin",49,_h-75.,232,allow,allow)
-	_option("skills","Talents",287,_h-75.,188)
+	_option("craft","Créer un soin",39,_h-72.,166,allow,allow)
+	_option("skills","Talents",206,_h-72.,134)
 	if int(_state.get("points",0))>0:
-		_badge(Vector2(461.,_h-99.))
-	_option("resume","Retour",481,_h-75.,190,not allow)
+		_badge(Vector2(326.,_h-98.))
+	_option("equipment","Équipement",341,_h-72.,192)
+	_option("resume","Retour",534,_h-72.,147,not allow)
 
 func _panel() -> void:
 	var cx := 360.
@@ -978,6 +985,9 @@ func _panel() -> void:
 		return
 	if _mode=="bag":
 		_journal(ch,title,info,notice)
+		return
+	if _mode in ["equipment","trade","seal"]:
+		_adventure_panel()
 		return
 	if _mode=="skills":
 		_talents()
@@ -1055,6 +1065,50 @@ func _panel() -> void:
 				_option("next","Chapitre suivant",162,_h-79.,396,true)
 		_:
 			_option("resume","Retour",208,bottom,304,true)
+
+func _adventure_panel() -> void:
+	var a: Dictionary=_state.adventure
+	var extra:=_h-484.
+	var shop:=_mode=="trade"
+	var seal:=_mode=="seal"
+	var message:=str(_state.get("toast",""))
+	var head: String="Le sceau de pierre" if seal else ("Atelier" if shop else "Équipement")
+	_txt(head,52,44,380,30,SAND,LEFT,true)
+	_txt(L.t("Étape %d/3")%(int(a.step)+1) if seal else L.t("%d écus")%int(a.coins),434,44,235,23,TEAL,RIGHT,true)
+	_line(Vector2(52,76),Vector2(668,76),DULL,1.3)
+	if seal:
+		_txt("L’inscription sur la pierre",50,107.+extra*.11,620,20,DIM)
+		_txt(str(a.order),40,145.+extra*.19,640,27,SAND,CENTRE,true)
+		var rules:=["Lis de gauche à droite.","Lis de droite à gauche.","Commence au milieu, va à droite, puis reviens au début."]
+		_txt(rules[int(a.rule)],40,190.+extra*.32,640,21,WHITE)
+		for j in 3:
+			var at:=Vector2(157.+j*203,239.+extra*.45)
+			_gem(at,11.,17.,[Color("ffd068"),Color("77edbb"),Color("a8b7ff")][j])
+			_option("rune%d"%j,a.signs[j],at.x-98.,284.+extra*.58,196.)
+		_txt(message if message else "Touche les trois signes dans le bon ordre.",48,_h-135.,624,20,TEAL)
+		_option("resume","Retour",209,_h-74.,302)
+		return
+	for i in 3:
+		var y:=116.+extra*.09+i*(75.+extra*.15)
+		var level:=int(a.ranks[i])
+		var cost:=int(a.prices[i])
+		var ink: Color=[SAND,TEAL,Color("98cfff")][i]
+		_icon(["attack","defend","sprint"][i],Vector2(77,y),21.,ink)
+		_txt(a.items[i],120,y-13,192,23,WHITE,LEFT,true)
+		_txt(a.effects[i],120,y+14,320,18,DIM,LEFT)
+		for j in 5: _gem(Vector2(322+j*23,y-13),7.,9.,ink if level>j else DULL)
+		if shop:
+			var buy:=level<5 and cost<=int(a.coins)
+			_option("buy%d"%i,L.t("%d écus")%cost if level<5 else "Rang max.",453,y,215,buy,buy)
+		else:
+			_txt("%d / 5"%level,455,y,192,23,ink,RIGHT,true)
+	_line(Vector2(52,305.+extra*.5),Vector2(668,305.+extra*.5),EDGE,1.3)
+	_txt(str(a.quest),53,330.+extra*.56,538,21,WHITE,LEFT,true)
+	_txt("%d/%d"%[a.done,a.target],590,330.+extra*.56,78,21,TEAL,RIGHT,true)
+	var hint: String="Achète un rang pour l’équiper." if shop else "Le marchand t’attend au départ du secteur."
+	if int(a.done)>=int(a.target): hint="Contrat rempli · +25 écus et +70 XP"
+	_txt(message if message else hint,46,361.+extra*.66,628,19,TEAL)
+	_option("resume" if shop else "bag","Retour" if shop else "Journal",204,_h-72.,312,true)
 
 func _talents() -> void:
 	var ranks := Array(_state.get("skills",[]))
@@ -1188,6 +1242,13 @@ func _marker(kind: String,p: Vector2,close := false) -> void:
 			draw_rect(Rect2(p-Vector2(8,5),Vector2(16.,11.)),Color("7d4628"))
 			_line(p-Vector2(11,1),p+Vector2(11,-1),Color("edb976"),2.2)
 			draw_rect(Rect2(p-Vector2(2,2),Vector2(4,6)),WHITE)
+		"trader":
+			draw_circle(p,11.,INK,true,-1,true)
+			_ring(p,8.,TEAL,3.0)
+			_gem(p,3.,5.,TEAL)
+		"cave":
+			_shape([p+Vector2(-13,9),p+Vector2(-8,-7),p+Vector2(2,-13),p+Vector2(12,9)],Color("bfadff"))
+			draw_circle(p+Vector2(0,5),5.,INK,true,-1,true)
 		"path":
 			_stroke([p+Vector2(-11,6),p+Vector2(-4,-2),p+Vector2(3,2),p+Vector2(11,-7)],Color("c2be8b"),4.)
 
@@ -1233,7 +1294,12 @@ func _map(info: String) -> void:
 	var together := here.distance_to(ahead)<8. and a.grow(-25.).has_point(ahead)
 	var occupied := PackedVector2Array([here])
 	var pins := []
-	for group in [["goal",[goal]],["opponent",opponents],["chest",chests]]:
+	var groups: Array=[["goal",[goal]],["opponent",opponents],["chest",chests]]
+	if _state.has("adventure"):
+		var adv: Dictionary=_state.adventure
+		groups.insert(1,["trader",[adv.trader]])
+		if not adv.found: groups.insert(2,["cave",[adv.cave]])
+	for group in groups:
 		var kind: String = group[0]
 		for uv in group[1]:
 			var original := _uv_point(area,uv)
@@ -1257,12 +1323,11 @@ func _map(info: String) -> void:
 	if d>=0:
 		_txt(("%.1f m" % d if d<10 else "%d m" % roundi(d)).replace(".",","),390,194.+extra*.278,276,20,TEAL,LEFT,true)
 	_line(Vector2(389,213.+extra*.335),Vector2(664,213.+extra*.335),DULL,1.)
-	var labels := ["Veloluni",L.t("Ennemis  ·  %d") % opponents.size(),L.t("Coffres  ·  %d") % chests.size(),"Sentier"]
-	var markers := ["hero","opponent","chest","path"]
-	for i in 4:
-		if i==3 and path.size()<2:
-			break
-		var y := 235.+extra*.41+i*(36.+extra*.127)
+	var labels := ["Veloluni",L.t("Ennemis  ·  %d") % opponents.size(),L.t("Coffres  ·  %d") % chests.size(),"Marchand","Grotte"]
+	var markers := ["hero","opponent","chest","trader","cave"]
+	for i in 5:
+		if i==4 and _state.get("adventure",{}).get("found",false): continue
+		var y := 232.+extra*.41+i*(30.+extra*.11)
 		_marker(markers[i],Vector2(403.,y))
 		_txt(labels[i],431,y,232,21,WHITE,LEFT,true)
 	_option("resume","Retour",386,_h-77.,285,true)

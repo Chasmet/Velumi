@@ -106,7 +106,6 @@ func setup(world,id):
  if ch==9: w.sun.light_energy*=.78
  s.set_shader_parameter("horizon",Color(cfg[3]).lerp(tone,amount))
  s.set_shader_parameter("zenith",Color(cfg[4]).lerp(tone,amount*.79))
- s.set_shader_parameter("hour",w.atmosphere)
  s.set_shader_parameter("weather",w.noises)
  s.set_shader_parameter("zone",id)
  sky.sky_material=s
@@ -136,6 +135,7 @@ func landscape(liquid):
  var m=floor_mat
  if liquid:
   m=ShaderMaterial.new()
+  w.climate.water=m
   m.shader=load("res://nature/lagoon.gdshader")
   m.set_shader_parameter("noise_tex",w.noises)
   m.set_shader_parameter("zone",ch)

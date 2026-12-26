@@ -2254,5 +2254,273 @@
   "Grimper · Une touche ou avance": [
     "Climb · Tap or move forward",
     "Trepar · Pulsa o avanza"
+  ],
+  "Parade": [
+    "Parry",
+    "Parada"
+  ],
+  "Esquive": [
+    "Dodge",
+    "Esquivar"
+  ],
+  "Riposte": [
+    "Counter",
+    "Contraataque"
+  ],
+  "Parade réussie · Attaque !": [
+    "Parried · Attack now!",
+    "¡Parada perfecta! ¡Ataca!"
+  ],
+  "Parade à l’arrêt · Esquive en mouvement": [
+    "Stand still to parry · Move to dodge",
+    "Párate para bloquear · Muévete para esquivar"
+  ],
+  "Riposte !": [
+    "Counterattack!",
+    "¡Contraataque!"
+  ],
+  "Rage du gardien": [
+    "Guardian’s rage",
+    "Furia del guardián"
+  ],
+  "Charge !": [
+    "Charge!",
+    "¡Carga!"
+  ],
+  "Onde double !": [
+    "Double wave!",
+    "¡Doble onda!"
+  ],
+  "Tir ciblé !": [
+    "Targeted shot!",
+    "¡Disparo dirigido!"
+  ],
+  "Vibrations": [
+    "Vibration",
+    "Vibración"
+  ],
+  "Fermer": [
+    "Close",
+    "Cerrar"
+  ],
+  "Plonger": [
+    "Dive",
+    "Bucear"
+  ],
+  "Remonter": [
+    "Surface",
+    "Subir"
+  ],
+  "Tiroir · Ouvrir ou fermer": [
+    "Drawer · Open or close",
+    "Cajón · Abrir o cerrar"
+  ],
+  "Porte · Ouvrir ou fermer": [
+    "Door · Open or close",
+    "Puerta · Abrir o cerrar"
+  ],
+  "Nage · Agir pour plonger": [
+    "Swim · Act to dive",
+    "Nadar · Actúa para bucear"
+  ],
+  "Plongée · Agir pour remonter": [
+    "Dive · Act to surface",
+    "Bucear · Actúa para subir"
+  ],
+  "Rebord · Haut pour monter, Saut pour lâcher": [
+    "Ledge · Up to climb, Jump to drop",
+    "Saliente · Sube o salta para soltarte"
+  ],
+  "Pousse la caisse ou frappe pour la briser": [
+    "Push the crate or strike to break it",
+    "Empuja la caja o golpéala para romperla"
+  ],
+  "Avance pour pousser la pierre": [
+    "Walk forward to push the stone",
+    "Avanza para empujar la piedra"
+  ],
+  "Baisse la tête · Passage automatique": [
+    "Duck · Automatic passage",
+    "Agáchate · Paso automático"
+  ],
+  "Avance pour franchir le tronc": [
+    "Walk forward to vault the log",
+    "Avanza para saltar el tronco"
+  ],
+  "Attaque pour couper les feuilles": [
+    "Attack to cut leaves",
+    "Ataca para cortar las hojas"
+  ],
+  "Glissade · Dirige ta descente": [
+    "Sliding · Steer downhill",
+    "Deslizamiento · Controla el descenso"
+  ],
+  "Soleil": [
+    "Sun",
+    "Sol"
+  ],
+  "Feuille": [
+    "Leaf",
+    "Hoja"
+  ],
+  "Lune": [
+    "Moon",
+    "Luna"
+  ],
+  "Gantelets": [
+    "Gauntlets",
+    "Guanteletes"
+  ],
+  "Cuirasse": [
+    "Breastplate",
+    "Coraza"
+  ],
+  "Bottes": [
+    "Boots",
+    "Botas"
+  ],
+  "−1 dégât subi par rang": [
+    "−1 damage taken per rank",
+    "−1 de daño recibido por nivel"
+  ],
+  "−5 % de coût de course par rang": [
+    "−5% sprint cost per rank",
+    "−5 % de coste al correr por nivel"
+  ],
+  "La cueillette de Maelor · Ramasse 6 baies": [
+    "Maelor’s harvest · Gather 6 berries",
+    "La cosecha de Maelor · Recoge 6 bayas"
+  ],
+  "Les profondeurs · Nage sur 12 mètres": [
+    "The depths · Swim 12 metres",
+    "Las profundidades · Nada 12 metros"
+  ],
+  "Porté par le vent · Plane sur 15 mètres": [
+    "Tailwind · Glide for 15 metres",
+    "A favor del viento · Planea 15 metros"
+  ],
+  "La clef des ombres · Résous deux énigmes": [
+    "Shadow key · Solve two puzzles",
+    "La llave sombría · Resuelve dos enigmas"
+  ],
+  "Les réserves du désert · Ouvre 4 coffres": [
+    "Desert stores · Open 4 chests",
+    "Reservas del desierto · Abre 4 cofres"
+  ],
+  "Du givre aux sommets · Grimpe sur 5 mètres": [
+    "Frozen peaks · Climb 5 metres",
+    "Cumbres heladas · Escala 5 metros"
+  ],
+  "Les remèdes de Tivren · Prépare 2 soins": [
+    "Tivren’s remedies · Craft 2 elixirs",
+    "Remedios de Tivren · Crea 2 elixires"
+  ],
+  "Les braises · Repousse 10 ennemis": [
+    "The embers · Defeat 10 enemies",
+    "Las brasas · Vence a 10 enemigos"
+  ],
+  "Les vigies du ciel · Trouve 3 objets en hauteur": [
+    "Skywatch · Find 3 objects up high",
+    "Vigías del cielo · Encuentra 3 objetos en alto"
+  ],
+  "Le dernier rempart · Vaincs les deux gardiens": [
+    "Last stand · Defeat both guardians",
+    "Última defensa · Vence a los dos guardianes"
+  ],
+  "Contrat rempli · +25 écus et +70 XP": [
+    "Contract complete · +25 coins and +70 XP",
+    "Contrato cumplido · +25 monedas y +70 XP"
+  ],
+  "Relique · +20 écus et +45 XP": [
+    "Relic · +20 coins and +45 XP",
+    "Reliquia · +20 monedas y +45 XP"
+  ],
+  "Équipement amélioré": [
+    "Gear upgraded",
+    "Equipo mejorado"
+  ],
+  "La pierre résiste · Recommence": [
+    "The seal holds · Try again",
+    "El sello resiste · Inténtalo de nuevo"
+  ],
+  "Grotte ouverte · Entre et prends la relique": [
+    "Cave open · Go in and take the relic",
+    "Cueva abierta · Entra y recoge la reliquia"
+  ],
+  "Atelier · Acheter un équipement": [
+    "Workshop · Upgrade your gear",
+    "Taller · Mejora tu equipo"
+  ],
+  "Grotte · Briser le sceau": [
+    "Cave · Break the seal",
+    "Cueva · Rompe el sello"
+  ],
+  "Grotte · Prendre la relique": [
+    "Cave · Take the relic",
+    "Cueva · Recoge la reliquia"
+  ],
+  "Marchand": [
+    "Merchant",
+    "Mercader"
+  ],
+  "Sceau": [
+    "Seal",
+    "Sello"
+  ],
+  "Prendre": [
+    "Take",
+    "Recoger"
+  ],
+  "Grotte": [
+    "Cave",
+    "Cueva"
+  ],
+  "Équipement": [
+    "Gear",
+    "Equipo"
+  ],
+  "Le sceau de pierre": [
+    "The stone seal",
+    "El sello de piedra"
+  ],
+  "Atelier": [
+    "Workshop",
+    "Taller"
+  ],
+  "Étape %d/3": [
+    "Step %d/3",
+    "Paso %d/3"
+  ],
+  "%d écus": [
+    "%d coins",
+    "%d monedas"
+  ],
+  "L’inscription sur la pierre": [
+    "The stone inscription",
+    "La inscripción en la piedra"
+  ],
+  "Lis de gauche à droite.": [
+    "Read from left to right.",
+    "Lee de izquierda a derecha."
+  ],
+  "Lis de droite à gauche.": [
+    "Read from right to left.",
+    "Lee de derecha a izquierda."
+  ],
+  "Commence au milieu, va à droite, puis reviens au début.": [
+    "Start in the middle, go right, then back to the start.",
+    "Empieza en el centro, ve a la derecha y vuelve al inicio."
+  ],
+  "Touche les trois signes dans le bon ordre.": [
+    "Tap the three signs in the right order.",
+    "Toca los tres signos en el orden correcto."
+  ],
+  "Achète un rang pour l’équiper.": [
+    "Buy a rank to equip it.",
+    "Compra un nivel para equiparlo."
+  ],
+  "Le marchand t’attend au départ du secteur.": [
+    "The merchant waits at the start of the area.",
+    "El mercader te espera al inicio del sector."
   ]
 }

@@ -30,6 +30,7 @@ var wings=[]
 var motes:MultiMeshInstance3D
 var cache:Dictionary={}
 var clock:=0.
+var climate=preload("res://climate.gd").new()
 var surface_life=preload("res://terrain_life.gd").new()
 var solidity=preload("res://solidity.gd").new()
 var exploration=preload("res://exploration.gd").new()
@@ -188,6 +189,8 @@ func prop(code,p,k=1.,yaw=0.,clip="",dist=33.):
  add_child(obj)
  obj.position=p
  obj.scale*=k
+ if code.begins_with("P") or code.begins_with("X") or code.begins_with("B") or code in ["F034","F043","F044"]:
+  climate.casters.append([obj,1.56 if code.begins_with("B") else (.60 if code.begins_with("F") else .83)])
  obj.rotation.y=yaw
  for m in obj.find_children("*","MeshInstance3D",true,false):
   m.visibility_range_end=dist
@@ -301,12 +304,12 @@ func setup():
   apply_atmosphere()
   var sky:=Sky.new()
   sky.radiance_size=Sky.RADIANCE_SIZE_32
-  var canopy:=ProceduralSkyMaterial.new()
-  canopy.sky_top_color=Color("679cc1").lerp(ambient.fog_light_color,.21)
-  canopy.sky_horizon_color=ambient.background_color
-  canopy.ground_horizon_color=ambient.background_color
-  canopy.ground_bottom_color=ambient.fog_light_color
-  canopy.sun_angle_max=8.
+  var canopy:=ShaderMaterial.new()
+  canopy.shader=preload("res://nature/horizon.gdshader")
+  canopy.set_shader_parameter("zenith",Color("679cc1").lerp(ambient.fog_light_color,.21))
+  canopy.set_shader_parameter("horizon",ambient.background_color)
+  canopy.set_shader_parameter("zone",1)
+  canopy.set_shader_parameter("weather",noises)
   sky.sky_material=canopy
   ambient.sky=sky
   ambient.background_mode=Environment.BG_SKY
@@ -323,6 +326,7 @@ func setup():
   prop("E028",at(0.,145.,-.15),1.27)
   glint(at(0.,145.,1.61),Vector2.ONE*4.,Color("ffd678") if not zone else Color(zone.cfg[11]),.76)
  decorating=false
+ climate.setup(self)
 func set_graphics_quality(level:int):
  quality=level
  for node in find_children("*","GeometryInstance3D",true,false):
@@ -330,8 +334,10 @@ func set_graphics_quality(level:int):
   if g.visibility_range_end<=0.: continue
   if not g.has_meta("base_lod"): g.set_meta("base_lod",g.visibility_range_end)
   g.visibility_range_end=float(g.get_meta("base_lod"))*[.88,1.05,1.23][level]
- if not ambient.has_meta("base_fog"): ambient.set_meta("base_fog",ambient.fog_depth_end)
- ambient.fog_depth_end=float(ambient.get_meta("base_fog"))*[.88,1.,1.16][level]
+  if g is MultiMeshInstance3D and g.material_override==mats[3]:
+   g.lod_bias=[.66,1.,1.18][level]
+ climate.set_quality(level)
+ lod_z=INF
  sun.shadow_opacity=[.65,.76,.83][level]
 func apply_atmosphere():
  if atmosphere==0: return
@@ -351,6 +357,7 @@ func apply_atmosphere():
 
 func terrain():
  var river=ShaderMaterial.new()
+ climate.water=river
  river.shader=load(BASED+"water.gdshader")
  river.set_shader_parameter("ripples",noises)
  for wet in [false,true]:
@@ -414,6 +421,7 @@ func batch(mesh,mat,list,dist,sh=true):
  node.visibility_range_end_margin=2.
  if not sh: node.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
  add_child(node)
+ return node
 func xf(p,k,yaw):
  return Transform3D(Basis(UP,yaw).scaled_local(k),p)
 func scatter(mesh,mat,arr,dist,sh=true):
@@ -664,12 +672,26 @@ func ruins():
   var home=at(path(2.+j*11.),2.+j*11.,.92)
   wings.append([prop("I006" if j%2==0 else "I003",home,1.04,0.,"Flight",9.),home])
 func ambience():
+ var shaft_material:=ShaderMaterial.new()
+ shaft_material.shader=preload("res://nature/light.gdshader")
+ shaft_material.set_shader_parameter("shaft",true)
+ climate.rays=shaft_material
+ var shaft_mesh:=QuadMesh.new()
+ shaft_mesh.size=Vector2.ONE
  for t in [4.,11.,22.,33.,42.,53.,63.,74.,81.,95.,103.,116.,126.,138.,146.]:
+  var beams=[]
   for j in (2 if t>115. else 5):
    var p=Vector3(path(t)+r(-1.,4.),ridge(t)+4.,-t+r(-1.3,1.2))
-   var ray=glint(p,Vector2(r(.47,2.4),13.),"ffdf9a" if atmosphere==0 else SKY_TINT[atmosphere],r(.065,.19),true)
-   ray.rotation.z=-.61
-  glint(at(path(t)+2.5,t,6.1),Vector2.ONE*13.,"ffd490" if atmosphere==0 else SKY_TINT[atmosphere],.21 if t>115. else .55)
+   var width=r(.47,2.4)
+   var length=11.+r(.065,.19)*16.
+   beams.append(Transform3D(Basis(Vector3.BACK,-.61).scaled_local(Vector3(width,length,1.)),p))
+  climate.shafts.append(batch(shaft_mesh,shaft_material,beams,19.,false))
+  var halo=glint(at(path(t)+2.5,t,6.1),Vector2.ONE*13.,"ffd490" if atmosphere==0 else SKY_TINT[atmosphere],.21 if t>115. else .55)
+  var group:=1 if t>115. else 0
+  if climate.halos.size()>group:
+   halo.material_override=climate.halos[group]
+  else:
+   climate.halos.append(halo.material_override)
  var m=SphereMesh.new()
  m.radius=.012
  m.height=.024
@@ -693,18 +715,20 @@ func ambience():
  add_child(motes)
 func living(p,dt):
  clock+=dt
+ climate.tick(p,dt)
  var actors:Array=[p]
  for a in moving_actors:
   if actors.size()>=3: break
   if p.distance_to(a)<5.: actors.append(a)
  for animal in roamers:
   if actors.size()>=3: break
-  if p.distance_to(animal[0].position)<4.: actors.append(animal[0].position)
+  if animal[0].visible and p.distance_to(animal[0].position)<4.: actors.append(animal[0].position)
  surface_life.update_actors(actors,dt)
  if absf(lod_z-p.z)>1.65:
   lod_z=p.z
+  var animation_scale:float=[.90,1.05,1.23][quality]
   for entry in distant:
-   entry[0].active=absf(p.z-entry[1])<entry[2]
+   entry[0].active=absf(p.z-entry[1])<entry[2]*animation_scale
  for animal in roamers:
   if absf(p.z+animal[1])>18. or animal[6]>clock: continue
   var phase=clock*animal[4]+animal[1]
@@ -712,15 +736,43 @@ func living(p,dt):
   var x=path(t)+animal[2]*(animal[3]+.36*cos(phase))
   var obj=animal[0]
   var prev:Vector3=obj.position
+  var state:Dictionary=animal[9]
+  var away:=prev-Vector3(p)
+  away.y=0.
   var wanted:Vector3=at(x,t)
-  if not animal[5]:
+  if animal[5]:
+   # Keep swimmers submerged. Lobes of shore oscillate with the profile.
+   for i in 5:
+    if depth(wanted.x,t)>.14: break
+    wanted.x+=animal[2]*.31
+   obj.visible=depth(wanted.x,t)>.14
+   var dive:=away.length_squared()<1.8
+   play(obj,"Dive" if dive else "Swim",true,state.rate)
+   wanted.y=-minf(.41 if dive else .16,maxf(.08,depth(wanted.x,t)-.04))
+  else:
+   if away.length_squared()<1.48 and absf(p.y-prev.y)<1.25:
+    state.flee=clock+.86
+    state.dir=away.normalized() if away.length_squared()>.001 else Vector3.RIGHT*animal[2]
+   var fleeing:bool=clock<state.flee
+   var rest:bool=climate.night>.7 or climate.storm>.93
+   if not fleeing and (rest or fposmod(clock+animal[1],11.)<2.8):
+    play(obj,state.rest if rest else state.graze,true,state.rate)
+    continue
+   if fleeing: wanted=prev+state.dir*1.14
+   play(obj,"Run" if fleeing else "Walk",true,state.rate)
    # The scripted patrol target can be metres away after culling or a blocked turn.
    # Only cast the distance this animal can actually walk during the current tick.
    wanted.y=prev.y
-   var target:=prev.move_toward(wanted,minf(1.65*dt,.12))
+   var target:=prev.move_toward(wanted,minf((2.72 if fleeing else 1.65)*dt,.12))
+   if depth(target.x,-target.z)>.17 or absf(target.z+animal[1])>4.5:
+    state.flee=0.
+    play(obj,state.graze)
+    animal[6]=clock+.15
+    continue
    wanted=sweep(prev,target,.14)
    if prev.distance_squared_to(wanted)<.000001 and target.distance_squared_to(prev)>.000025:
-    animal[6]=clock+.13
+    play(obj,state.graze)
+    animal[6]=clock+.5
     continue
    wanted.y=walk_height(wanted,prev.y)
   obj.position=wanted
@@ -730,7 +782,6 @@ func living(p,dt):
     animal[7]=0.
     animal[8]=not animal[8]
     footfall(wanted,wanted-prev,animal[8],false,true)
-  if animal[5]: obj.position.y=-.16
   var direction:=wanted-prev
   if direction.length_squared()>.000001:
    obj.rotation.y=lerp_angle(obj.rotation.y,atan2(direction.x,direction.z),1.-exp(-dt*9.))
@@ -840,5 +891,8 @@ func creatures():
   if swimming: point.y=-.16
   var agent=prop(code,point,.51 if not swimming else .69,0.,"Swim" if swimming else "Walk",16.)
   agent.get_meta("anim").speed_scale=r(.69,1.17)
-  roamers.append([agent,t,side,radius,r(.39,.75),swimming,0.,0.,false])
+  var state={"flee":0.,"dir":Vector3.ZERO,"rate":agent.get_meta("anim").speed_scale,
+   "rest":{"F043":"Rest","F044":"Sleep","F034":"Curl"}.get(code,"Idle"),
+   "graze":{"F043":"Forage","F044":"Investigate","F034":"Sniff"}.get(code,"Idle")}
+  roamers.append([agent,t,side,radius,r(.39,.75),swimming,0.,0.,false,state])
 

@@ -1,5 +1,8 @@
 extends Control
 const L=preload("res://play/localization.gd")
+var adventure=preload("res://adventure.gd").new()
+var vibration=true
+var combat=preload("res://combat.gd").new()
 var world=preload("res://forest.gd").new()
 var hud=preload("res://hud.gd").new()
 var camera=Camera3D.new()
@@ -33,6 +36,7 @@ func _ready():
  camera.fov=59.
  camera.near=.042
  camera.far=56.
+ combat.setup(self)
  init_game()
  load_graphics()
  scene_output.resized.connect(resize_scene)
@@ -43,6 +47,7 @@ var hp=100
 var xp=0
 var stamina=100.
 var sound=true
+var audio_generation=0
 var sprint=false
 var mode="game"
 var notice=""
@@ -114,7 +119,9 @@ func init_game():
  L.initialize(testing or snap)
  if not testing:
   var audio_prefs=ConfigFile.new()
-  if audio_prefs.load("user://velumi_audio.cfg")==OK: sound=audio_prefs.get_value("audio","enabled",true)
+  if audio_prefs.load("user://velumi_audio.cfg")==OK:
+   sound=audio_prefs.get_value("audio","enabled",true)
+   audio_generation=audio_prefs.get_value("audio","generation",1)
  add_child(snd)
  snd.toggle(sound)
  add_child(hud)
@@ -185,6 +192,7 @@ var talents_awarded=0
 func enter_region(ch,restore=false,keep=false,sec=1):
  snd.stop_speech()
  var fresh=not keep and not restore
+ var time:float=world.climate.time if keep else 0.
  if ch!=chapter or sec!=sector:
   world.remove_child(camera)
   view.remove_child(world)
@@ -200,7 +208,11 @@ func enter_region(ch,restore=false,keep=false,sec=1):
   camera.current=true
   build_cast()
   apply_graphics()
+ world.climate.set_time(time)
  if fresh:
+  adventure.clear_progress()
+  var prefs=ConfigFile.new()
+  sound=prefs.get_value("audio","enabled",true) if not testing and prefs.load("user://velumi_audio.cfg")==OK else true
   skills=[0,0,0]
   xp=0
   points=0
@@ -308,13 +320,21 @@ func update_orders():
  else:
   task_names=["Dérobe le message","Vole la clé","Dépose le secret"]
   kinds=["letter","key","take"]
+var faces:Array=[]
+func expression(actor,target,speaker):
+ var rigs=actor.find_children("*","Skeleton3D",true,false)
+ if rigs.is_empty(): return
+ var face=preload("res://expression.gd").new()
+ rigs[0].add_child(face)
+ face.setup(rigs[0],target,snd,speaker)
+ faces.append(face)
 func build_cast():
  seeds.clear()
  berries.clear()
  enemies.clear()
  chests.clear()
  route.clear()
- region_light=world.sun.light_energy
+ region_light=world.climate.base_energy
  snd.region(chapter)
  prepare_chapter_story()
  hero=world.prop("Veloluni",world.at(0.,0.),1.,PI,"Idle_Breathing")
@@ -331,6 +351,9 @@ func build_cast():
  glider.visible=false
  sage=world.prop(guide.code,world.at(1.02 if bridge() else world.path(6.65)+.59,6.65),guide.size,-.25,guide.idle)
  Cast.align_body(sage,guide.code)
+ faces.clear()
+ expression(sage,hero,true)
+ expression(hero,sage,false)
  if sector!=2: world.block(sage.position,.245,1.3)
  altar=world.at(0.,145.)
  if sector==8:
@@ -399,6 +422,7 @@ func build_cast():
  var diamond=highlight.find_children("*","MeshInstance3D",true,false)[0]
  diamond.material_override=world.flat("ffdf70",true)
  shadow=blob()
+ adventure.build(self)
 func spawn_enemy(p,post,boss=false,variant=0):
  var i=enemies.size()
  var species=foe
@@ -444,7 +468,7 @@ func reset(restore):
  var cfg=ConfigFile.new()
  next_hint=false
  combat_hint=false
- world.sun.light_energy=region_light
+ world.climate.reset_light()
  timer=0.
  elapsed=0.
  trials=[false,false,false,false]
@@ -461,9 +485,14 @@ func reset(restore):
  combo=0
  var legacy=false
  if restore and cfg.load(SAVE)==OK:
+  adventure.read(cfg)
+  world.climate.set_time(cfg.get_value("game","sun_time",0.))
   legacy=cfg.get_value("game","format",1)==1
   var audio_prefs=ConfigFile.new()
-  sound=audio_prefs.get_value("audio","enabled",true) if audio_prefs.load("user://velumi_audio.cfg")==OK else cfg.get_value("game","sound",true)
+  # A global preference in Settings supersedes the older slot overrides.
+  sound=cfg.get_value("game","sound",true)
+  if cfg.get_value("game","audio_generation",0)<audio_generation and audio_prefs.load("user://velumi_audio.cfg")==OK:
+   sound=audio_prefs.get_value("audio","enabled",true)
   stage=clampi(cfg.get_value("game","stage",0),0,4)
   count=clampi(cfg.get_value("game","seeds",0),0,3)
   xp=cfg.get_value("game","xp",0)
@@ -495,6 +524,15 @@ func reset(restore):
   if stage==4:
    mode="victory"
    world.sun.light_energy=region_light*1.22
+ adventure.refresh()
+ world.exploration.traversal.restore_sector()
+ if restore and not cfg.has_section("adventure"):
+  # A 0.5.4 checkpoint can coincide with a new wall or the trader.
+  var offset=checkpoint-adventure.cave
+  if absf(offset.x)<2.06 and absf(offset.z)<2.19:
+   checkpoint=world.at(1.70,-checkpoint.z)
+  if checkpoint.distance_to(adventure.trader.position)<.49:
+   checkpoint=world.at(world.path(-checkpoint.z),-checkpoint.z)
  if sector==5: update_orders()
  for i in enemies.size():
   var e=enemies[i]
@@ -557,6 +595,7 @@ func escort(dt):
   world.play(sage,guide.walk)
  else: world.play(sage,guide.idle)
 func respawn():
+ combat.reset()
  world.exploration.reset()
  snd.stop_speech()
  player=checkpoint
@@ -601,6 +640,9 @@ func persist(manual=false):
  for i in berries.size(): fields["berry"+str(i)]=berries[i].node.visible
  for i in chests.size(): fields["chest"+str(i)]=chests[i].node.visible
  for k in fields: cfg.set_value("game",k,fields[k])
+ cfg.set_value("game","sun_time",world.climate.time)
+ cfg.set_value("game","audio_generation",audio_generation)
+ adventure.write(cfg)
  var ok=cfg.save(SAVE+".tmp")==OK
  if ok: ok=DirAccess.rename_absolute(ProjectSettings.globalize_path(SAVE+".tmp"),ProjectSettings.globalize_path(SAVE))==OK
  if ok and manual: checkpoint=cp
@@ -614,7 +656,7 @@ func _notification(what):
   if updates: updates.set_install_status("Touche Installer pour poursuivre après autorisation.")
  if what==NOTIFICATION_WM_GO_BACK_REQUEST or what==NOTIFICATION_WM_CLOSE_REQUEST:
   if what==NOTIFICATION_WM_CLOSE_REQUEST:
-   if mode in ["game","pause","map","bag","skills"]: persist(true)
+   if mode in ["game","pause","map","bag","skills","equipment","trade","seal"]: persist(true)
    snd.shutdown()
    await get_tree().create_timer(.12).timeout
    get_tree().quit()
@@ -630,11 +672,13 @@ func _input(e):
  var k=e.keycode
  if k==KEY_ESCAPE:
   action("pause" if mode=="game" else "resume")
+ elif mode in ["trade","seal"] and k in [KEY_1,KEY_2,KEY_3]:
+  action(("buy" if mode=="trade" else "rune")+str(k-KEY_1))
  elif mode=="dialogue" and k in [KEY_1,KEY_2,KEY_SPACE,KEY_E,KEY_ENTER]: action("choose_a" if k==KEY_1 else ("choose_b" if k==KEY_2 else "continue"))
  elif k==KEY_ENTER and mode in ["dead","victory"]: action("retry" if mode=="dead" else ("next" if chapter<10 else "home"))
  elif k in [KEY_M,KEY_B,KEY_I] and mode in ["map","bag"]: action("resume")
  else:
-  var bindings={KEY_E:"interact",KEY_F:"attack",KEY_J:"attack",KEY_SPACE:"jump",KEY_C:"center",KEY_M:"map",KEY_B:"bag",KEY_I:"bag",KEY_P:"pause",KEY_SHIFT:"sprint"}
+  var bindings={KEY_E:"interact",KEY_F:"attack",KEY_J:"attack",KEY_SPACE:"jump",KEY_C:"center",KEY_M:"map",KEY_B:"bag",KEY_I:"bag",KEY_P:"pause",KEY_SHIFT:"sprint",KEY_R:"defend"}
   if bindings.has(k): action(bindings[k])
 func look(delta):
  if mode!="game": return
@@ -707,6 +751,9 @@ func chest_in_reach():
  return null
 func open_chest(c):
  c.node.visible=false
+ adventure.coins+=6
+ if c.get("kind","") in ["roof","rock"]: adventure.event(self,"summit")
+ elif not c.has("kind"): adventure.event(self,"chest")
  loot+=1
  resources+=2
  xp+=35
@@ -722,6 +769,10 @@ func award():
   say("Point de talent gagné  ·  Journal > Talents",3.1)
 func action(id):
  if mode!="game":
+  if mode in ["equipment","trade","seal"] or id=="equipment":
+   adventure.command(self,id)
+   ui()
+   return
   match id:
    "skills":
     if mode=="bag": mode="skills"
@@ -752,6 +803,7 @@ func action(id):
      resources-=2
      hp=mini(100,hp+45)
      crafted+=1
+     adventure.event(self,"craft")
      snd.fx("collect")
      say("Élixir préparé  ·  +45 vie")
    "settings":
@@ -765,14 +817,16 @@ func action(id):
      read_slots()
    "voice_language":
     if mode=="settings": L.cycle(true)
+   "vibration":
+    if mode=="settings":
+     vibration=not vibration
+     if vibration: combat.haptic(32)
+     save_options()
    "graphics":
     quality=(quality+1)%3
     apply_graphics()
     view.render_target_update_mode=SubViewport.UPDATE_ONCE
-    if not testing:
-     var prefs=ConfigFile.new()
-     prefs.set_value("video","quality",quality)
-     prefs.save("user://graphics.cfg")
+    save_options()
    "toggle_update","check_update","install_update","cancel_update":
     if updates: updates.act(id)
    "resume":
@@ -782,8 +836,10 @@ func action(id):
    "audio":
     sound=not sound
     snd.toggle(sound)
-    if not testing:
+    if not testing and mode=="settings":
+     audio_generation+=1
      var audio_prefs=ConfigFile.new()
+     audio_prefs.set_value("audio","generation",audio_generation)
      audio_prefs.set_value("audio","enabled",sound)
      audio_prefs.save("user://velumi_audio.cfg")
     persist(true)
@@ -815,7 +871,9 @@ func action(id):
    if sprint and stamina<9.: sprint=false
   "center": point_at_goal()
   "interact": interact()
+  "defend": combat.defend()
   "jump":
+   if world.exploration.traversal.jump(self): return
    if not world.exploration.active.is_empty():
     world.exploration.release(self,true)
     world.play(hero,"Jump",false)
@@ -845,6 +903,8 @@ func interact():
  if not climb.is_empty() and stamina>4.:
   world.exploration.grab(self,climb,true)
   return
+ if adventure.interact(self,adventure.context(self)): return
+ if world.exploration.traversal.interact(self): return
  if horizontal(goal(),player)>2.24 or (world.exploration.reserved(player) and absf(goal().y-player.y)>1.65):
   var c=chest_in_reach()
   if c:
@@ -938,6 +998,8 @@ func strike():
  combo=(combo+1)%3
  attack_time=.39 if combo else .49
  lock=attack_time-.04
+ world.exploration.traversal.strike(self)
+ combat.noise()
  stamina-=5.
  glide=false
  glider.visible=false
@@ -953,7 +1015,11 @@ func strike():
  var target=null
  for e in enemies:
   var d=horizontal(player,e.obj.position)
-  if e.hp>0 and absf(player.y-e.obj.position.y)<(2.35 if e.boss else 1.3) and d<closest and d<(boss_range()-.1 if e.boss else 1.49) and (not e.boss or stage==2):
+  if e.hp<=0 or (e.boss and stage!=2): continue
+  if not combat.reflected.is_empty() and e.obj==combat.reflected.obj and d<6.4 and combat.sight(player,e.obj.position):
+   target=e
+   break
+  if absf(player.y-e.obj.position.y)<(2.35 if e.boss else 1.3) and d<closest and d<(boss_range()-.1 if e.boss else 1.49) and combat.sight(player,e.obj.position):
    closest=d
    target=e
  if target:
@@ -964,12 +1030,16 @@ func strike():
   if target.boss and sector==8 and chapter==5 and target.obj.position.y<world.floor_y(target.obj.position.x,-target.obj.position.z)-.2:
    say("Attends que Sablune ressorte",.5)
    return
+  power+=adventure.attack_bonus()+combat.counter_bonus(target)
   target.hp=maxi(0,target.hp-roundi(power*[1.45,1.,.79][difficulty]))
   if not target.hp and target.boss and sector==8 and chapter==10 and phase<3:
    phase+=1
    target.hp=target.maxhp
+   target.rage=false
+   target.cycle=0
    target.wind=0.
-   target.ring.visible=false
+   combat.hide_warning(target)
+   target.dash=0.
    target.obj.position=target.home+Vector3((1. if phase==2 else -1.)*1.6,0.,0.)
    target.stun=.85
    hp=mini(100,hp+40)
@@ -984,7 +1054,8 @@ func strike():
   snd.fx("hit")
   pulse(target.obj.position+UP*.44,"ffdb7b",1.3)
   if not target.hp:
-   target.ring.visible=false
+   combat.hide_warning(target)
+   target.dash=0.
    target.wind=0.
    if testing:
     target.obj.visible=false
@@ -996,6 +1067,7 @@ func strike():
     fall.tween_property(defeated,"rotation:z",-.72 if combo%2 else .72,.26).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
     fall.tween_callback(func(): defeated.visible=false)
    saved_kills+=1
+   adventure.on_kill(self,target.boss)
    fx.burst(world,target.obj.position+UP*.65,Color("ffcc81"),19)
    var reward=24 if tactic==2 and sector==5 else 12
    xp+=100 if target.boss else reward
@@ -1010,21 +1082,25 @@ func strike():
     persist()
    else: say("%s  •  +%d XP"%[target.data.name,reward],1.)
   elif not target.boss and target.wind<=0.:
-   target.stun=.22
+   target.stun=maxf(target.stun,.22)
    world.play(target.obj,target.data.hurt,false,1.4)
  fx.slash(world,player+UP*.43,hero.rotation.y,combo,Color("abffe3" if target else "fce19d"))
-func hurt(amount):
- if invul>0. or mode!="game" or player.y-world.floor_y(player.x,-player.z)>.39: return
+func hurt(amount,attacker:Dictionary={})->bool:
+ if mode!="game" or player.y-world.floor_y(player.x,-player.z)>.39: return false
+ if not attacker.is_empty() and not combat.sight(attacker.obj.position,player): return false
+ if combat.block(attacker) or invul>0.: return false
  var factor=[.5,1.,1.32][difficulty]*(1.-.08*skills[2])*(.8 if blessing==2 else 1.)
- hp=maxi(0,hp-roundi(amount*factor))
+ hp=maxi(0,hp-maxi(1,roundi(amount*factor)-adventure.armor()))
  invul=1.03
  nudge=.105
  snd.fx("hurt")
+ combat.haptic(42)
  lock=.24
  world.play(hero,"Hurt",false,1.34)
  if not hp:
   mode="dead"
   snd.fx("over")
+ return true
 func foes(dt):
  last_enemy=-1
  var nearest=9.
@@ -1035,17 +1111,20 @@ func foes(dt):
   var delta=player-a.position
   delta.y=0.
   var d=delta.length()
-  if d>16.: continue
-  var reach=boss_range() if e.boss else (1.38 if e.role==1 else 1.24)
-  var stealth=sector==5 and tactic==1 and attack_time<=0.
-  var leash=12. if e.boss else (1.85 if stealth else 6.4)
-  var in_range=horizontal(player,e.home)<leash
+  if d>16.:
+   if e.wind>0.:
+    e.wind=0.
+    combat.hide_warning(e)
+   e.alert=0.
+   continue
+  var in_range=combat.sense(e,d,dt)
   if in_range and (d<nearest or e.boss):
    last_enemy=i
    nearest=0. if e.boss else d
   e.time=maxf(0.,e.time-dt)
   e.stun=maxf(0.,e.stun-dt)
   e.hit=maxf(0.,e.hit-dt)
+  combat.enrage(e)
   var limit=(1.03 if chapter==1 or sector==4 else 1.54) if e.boss else .52
   if e.boss and chapter==5 and sector==8 and e.wind<=0.:
    a.position.y=world.floor_y(a.position.x,-a.position.z)-maxf(0.,sin(age*2.35)-.5)*1.3
@@ -1054,54 +1133,54 @@ func foes(dt):
    dst=world.sweep(a.position,dst,.26 if not e.boss else .48)
    a.position=world.at(dst.x,-dst.z)
    e.dash=maxf(0.,e.dash-dt*9.6)
-   if horizontal(player,a.position)<1.: hurt(17)
+   if horizontal(player,a.position)<1.: hurt(22 if e.boss else 17,e)
    continue
-  if d<limit and d>.01 and player.y<a.position.y+1.:
+  if d<limit and d>.01 and player.y<a.position.y+1. and not combat.dodging() and world.exploration.active.is_empty():
    var sep=(limit-d)*delta.normalized()
    player=world.sweep(player,player+sep,.19)
   if e.stun>0.: continue
   if e.wind>0.:
-   if e.boss and chapter in [3,9] and e.wind>.39: a.position=world.sweep(a.position,a.position+delta.normalized()*.76*dt,.48)
+   if e.boss and e.pattern==combat.AREA and chapter in [3,9] and e.wind>.39: a.position=world.sweep(a.position,a.position+delta.normalized()*.76*dt,.48)
    e.wind-=dt
-   e.ring.visible=true
-   e.ring.position=(a.position if e.role==0 else e.aim)+UP*.104
-   e.ring.scale=Vector3.ONE*(1.+.26*e.wind)
+   combat.show_warning(e)
    if e.wind<=0.:
-    e.ring.visible=false
+    combat.hide_warning(e)
+    var reach=combat.warning_range(e)
     world.play(a,e.data.attack,false,1.8)
-    e.time=(1.66-.18*(phase-1)) if e.boss else 1.55
+    e.time=(1.66-.18*(phase-1)-(.22 if e.rage else 0.)) if e.boss else 1.55
     e.stun=.56
-    if e.role==1:
-     fx.beam(world,a.position+UP*.74,e.aim+UP*.24,Color("ffac82"))
-     fx.burst(world,e.aim+UP*.17,Color("ff8569"))
-     if horizontal(player,e.aim)<reach: hurt(15)
-    elif e.role==2:
+    if e.pattern==combat.VOLLEY:
+     if combat.sight(a.position,e.aim):
+      fx.beam(world,a.position+UP*.74,e.aim+UP*.24,Color("d896ff"))
+      fx.burst(world,e.aim+UP*.17,Color("e587ff"))
+      if horizontal(player,e.aim)<reach: hurt(21 if e.boss else 15,e)
+    elif e.pattern==combat.RUSH:
      var dir=e.aim-a.position
      dir.y=0.
      e.dash=clampf(dir.length()+.46,.3,4.35)
      e.dir=dir.normalized()
     else:
      pulse(a.position+UP*.09,"ff7755",reach/.56)
-     if e.boss and chapter in [4,8] and not e.get("echo",false):
+     if e.boss and chapter in [4,8] and not e.echo:
       e.time=.03
       e.echo=true
      else: e.echo=false
-     if d<reach: hurt(26 if e.boss else 13)
-     if e.boss and chapter in [3,7,9] and d<reach and ground:
-      player=world.sweep(player,player+delta.normalized()*1.04,.2)
+     if d<reach and hurt(26 if e.boss else 13,e):
+      if e.boss and chapter in [3,7,9] and ground:
+       player=world.sweep(player,player+delta.normalized()*1.04,.2)
    continue
-  var dv=delta if in_range else (e.home-a.position)
+  var dv=(e.memory if in_range else e.home)-a.position
   dv.y=0.
   if dv.length()>.12: a.rotation.y=lerp_angle(a.rotation.y,atan2(dv.x,dv.z),minf(dt*6.,1.))
-  var distance=[reach*.9,5.7,3.8][e.role]
-  if in_range and d<distance and e.time<=0.:
-   e.wind=(.84 if chapter in [3,9] else 1.04) if e.boss else [.72,.88,.66][e.role]
-   e.aim=world.at(player.x,-player.z)
-   if e.boss and chapter==5: a.position.y=world.floor_y(a.position.x,-a.position.z)
-   world.play(a,e.data.anticipate,false,.88)
-  elif dv.length()>(distance*.68 if in_range else .18):
-   var next=a.position+dv.normalized()*(1.22 if e.boss else 1.58)*dt
-   next=world.navigate(a.position,next,.26 if not e.boss else .48)
+  var distance=[boss_range()*.9 if e.boss else 1.116,5.7,3.8][combat.pattern(e)]
+  var ready=in_range and combat.may_attack(e,d)
+  if ready and d<distance and e.time<=0.:
+   combat.begin(e)
+  elif dv.length()>(distance*.68 if ready else .18):
+   var radius=.48 if e.boss else .26
+   var speed=(1.46 if e.rage else 1.22) if e.boss else 1.58
+   var next=a.position+combat.plan(e,dv,radius,dt)*speed*dt
+   next=world.navigate(a.position,next,radius)
    a.position=world.at(next.x,-next.z)
    world.play(a,e.data.walk)
   else: world.play(a,e.data.idle)
@@ -1141,14 +1220,16 @@ func move_axis(axis,dt):
  if chapter==5 and fast: stamina=maxf(0.,stamina-5.8*dt)
  if dive_time>0.: top*=.16
  if attack_time>0.: top*=.31
- velocity=velocity.move_toward(d*top,dt*(6.8 if ground and chapter==6 else (21. if ground else 13.)))
- if glide or fast: stamina=maxf(0.,stamina-dt*(5. if glide else 10.))
+ if combat.dodging(): velocity=combat.dodge_velocity()
+ else: velocity=velocity.move_toward(d*top,dt*(6.8 if ground and chapter==6 else (21. if ground else 13.)))
+ if glide or fast: stamina=maxf(0.,stamina-dt*(5. if glide else adventure.sprint_cost()))
  elif attack_time<=0.: stamina=minf(100.,stamina+dt*15.3*(1.+.15*skills[1]))
  if stamina<=.01:
   sprint=false
   glide=false
   glider.visible=false
  var next=world.sweep(player,player+velocity*dt,.19)
+ next=world.exploration.traversal.resolve(self,next,dt)
  if chapter==2 and wet and ground and d.length()>.08:
   next=world.sweep(next,next+Vector3.RIGHT*sin(age*1.64)*.42*dt,.19)
  var base=world.walk_height(next,player.y,.36 if ground else .06)
@@ -1192,7 +1273,7 @@ func move_axis(axis,dt):
  if lock<=0.:
   if velocity.length()>.16:
    hero.rotation.y=lerp_angle(hero.rotation.y,atan2(velocity.x,velocity.z),minf(1.,dt*13.))
-  if ground:
+  if ground and not world.exploration.traversal.special_pose():
    var act="Idle_Breathing"
    if d.length()>.08: act="Sprint" if fast else ("Run" if d.length()>.56 else "Walk")
    if chapter==2 and wet: act="Swim"
@@ -1209,9 +1290,17 @@ func move_axis(axis,dt):
  shadow.scale=Vector3.ONE*maxf(.42,1.-.23*(player.y-base))
  shadow.rotation.x=atan((world.ground(player.x,-player.z+.12)-world.ground(player.x,-player.z-.12))/.24)
  shadow.rotation.z=atan((world.ground(player.x+.12,-player.z)-world.ground(player.x-.12,-player.z))/.24)
+ world.exploration.traversal.finish(self,dt)
+func save_options():
+ if testing or snap: return
+ var prefs=ConfigFile.new()
+ prefs.set_value("video","quality",quality)
+ prefs.set_value("controls","vibration",vibration)
+ prefs.save("user://graphics.cfg")
 func load_graphics():
  var prefs=ConfigFile.new()
  if not testing and prefs.load("user://graphics.cfg")==OK:
+  vibration=prefs.get_value("controls","vibration",true)
   quality=clampi(int(prefs.get_value("video","quality",1)),0,2)
  apply_graphics()
 # Measure sustained frame cost, never scale the controls, and keep Ultra native.
@@ -1293,7 +1382,10 @@ func step(dt):
   attack_time=maxf(0.,attack_time-dt)
   invul=maxf(0.,invul-dt)
   lock=maxf(0.,lock-dt)
+  combat.tick(dt)
+  var prev:Vector3=player
   move_axis(controls(),dt)
+  adventure.tick(self,prev,dt)
   if mode=="dead":
    ui()
    return
@@ -1308,6 +1400,7 @@ func step(dt):
   for berry in berries:
    if berry.node.visible and horizontal(player,berry.p)<.81 and absf(berry.p.y-player.y)<1.25:
     resources+=1
+    adventure.event(self,"berry")
     berry.node.visible=false
     snd.fx("collect")
     say("Baie de lune  ·  Soin dans le journal",1.2)
@@ -1318,12 +1411,12 @@ func step(dt):
     xp+=15
     say("Quête annexe terminée  ·  +15 XP",1.3)
   if player.z< -12. and not combat_hint and bridge():
-   say("Attaque à courte portée  •  saute pour esquiver",2.5)
+   say("Parade à l’arrêt · Esquive en mouvement",2.5)
    combat_hint=true
   if bridge() and stage==1 and player.z< -50. and not next_hint:
    say("Deux touches sur Saut pour planer",2.8)
    next_hint=true
-  if stage==0 and player.z< -9. and world.exploration.active.is_empty() and not world.exploration.reserved(player) and world.exploration.prompt(player).is_empty(): say(L.t("Touche Vue pour retrouver ")+guide.name,.42)
+  if stage==0 and player.z< -9. and adventure.context(self)=="" and world.exploration.active.is_empty() and not world.exploration.reserved(player) and world.exploration.prompt(player).is_empty(): say(L.t("Touche Vue pour retrouver ")+guide.name,.42)
   var marker=waypoint()
   highlight.visible=stage!=2 and horizontal(marker,player)<21.
   var detour=marker!=goal()
@@ -1374,10 +1467,15 @@ func ui():
  var nearby_item=chest_in_reach()
  if nearby_item and nearby_item.has("kind"): label=L.t("Agir · Récupérer l’objet")
  var climb_prompt=world.exploration.prompt(player)
- if not climb_prompt.is_empty():
+ var primary:bool=climb_prompt.begins_with("Nage ·") and (horizontal(player,target)<=2.24 or nearby_item!=null)
+ var ctx=adventure.context(self)
+ if not climb_prompt.is_empty() and not primary:
   label=L.t(climb_prompt)
   dist=-1.
  elif nearby_item and nearby_item.has("kind"): dist=-1.
+ if ctx!="":
+  label=L.t({"trade":"Atelier · Acheter un équipement","seal":"Grotte · Briser le sceau","relic":"Grotte · Prendre la relique"}[ctx])
+  dist=-1.
  if stage==1 and sector==6: label+="  ·  %d s"%int(elapsed)
  var name_shown=""
  var percent=-1
@@ -1391,8 +1489,14 @@ func ui():
   "boss_hp":percent,"boss":name_shown,"sprint":sprint,"objective":label,"distance":dist,
   "angle":atan2(delta.x,-delta.z)+yaw,"toast":notice if timer>0. else "",
   "sector":sector,"sector_name":sector_name,"subgoal":mini(count+1,3),"points":points}
+ state.defense=combat.label()
+ state.ready=combat.cooldown<=0. and stamina>=(12. if state.defense=="Esquive" else 8.)
+ state.counter=combat.counter>0.
+ if ctx!="": state.interact_label=L.t({"trade":"Marchand","seal":"Sceau","relic":"Prendre"}[ctx])
+ elif primary or (nearby_item and nearby_item.has("kind")): state.interact_label=L.t("Agir")
  if last_screen!=mode:
   last_screen=mode
+  for face in faces: face.talking=mode=="dialogue"
   if mode=="home": view.render_target_update_mode=SubViewport.UPDATE_DISABLED
   elif mode in ["game","victory","dialogue"]: view.render_target_update_mode=SubViewport.UPDATE_ALWAYS
   else: view.render_target_update_mode=SubViewport.UPDATE_ONCE
@@ -1420,6 +1524,8 @@ func ui():
    if e.hp>0: state.opponents.append(map_uv(e.obj.position))
   for c in chests:
    if c.node.visible: state.chests.append(map_uv(c.p))
+ if mode in ["equipment","trade","seal","bag","map"]: state.adventure=adventure.panel(self)
+ state["vibration"]=vibration
  state["language"]=L.language
  state["voice_language"]=L.voice_language
  state["graphics"]=["Économique","Élevé","Ultra"][quality]

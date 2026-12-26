@@ -8,6 +8,7 @@ var deck_ray:=PhysicsRayQueryParameters3D.new()
 var mesh_shapes: Dictionary={}
 var deck_sites: Array[Vector3]=[]
 var native_motion:=true
+var chamber:=Vector3.INF
 func setup(owner_world:Node3D) -> void:
  world=owner_world
 
@@ -79,7 +80,7 @@ func safe_fraction(origin:Vector3,motion:Vector3,radius:float,mask:int=SOLID_LAY
  # The legacy capsules/cylinders keep their tested pathing behaviour.
  # Precision architectural collision uses an independent native layer,
  # leaving a contact skin to prevent repeated motion casts tunnelling.
- if world.exploration.reserved(origin,.90) or world.exploration.reserved(origin+motion,.90):
+ if origin.distance_squared_to(chamber)<17. or world.exploration.reserved(origin,.90) or world.exploration.reserved(origin+motion,.90):
   q.collision_mask=8
   var structure:=state.cast_motion(q)
   if structure.size()>=2 and structure[0]<.9999:

@@ -18,6 +18,7 @@ const SOUNDS := {
 const STEPS := ["step", "step2", "step3"]
 const LIMIT_MS := {"step":115, "swing":75, "hit":55, "hurt":120, "talk":210, "save":290, "win":800, "over":800}
 var _forest := AudioStreamPlayer.new()
+var speech_bus:=-1
 var _speech := AudioStreamPlayer.new()
 var _voices: Array[AudioStreamPlayer] = []
 var _last_time := {}
@@ -33,6 +34,12 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	_rng.randomize()
 	add_child(_forest)
+	speech_bus=AudioServer.get_bus_index("VelumiDialogue")
+	if speech_bus<0:
+		AudioServer.add_bus()
+		speech_bus=AudioServer.bus_count-1
+		AudioServer.set_bus_name(speech_bus,"VelumiDialogue")
+	_speech.bus=&"VelumiDialogue"
 	add_child(_speech)
 	_speech.finished.connect(stop_speech)
 	var background: AudioStreamOggVorbis = FOREST
@@ -106,6 +113,11 @@ func fx(cue: String) -> void:
 		voice.pitch_scale = _rng.randf_range(0.94, 1.07)
 	voice.stream = SOUNDS[cue]
 	voice.play()
+
+func speech_level()->float:
+	if speech_bus<0 or not _speech.playing: return 0.
+	var db:=AudioServer.get_bus_peak_volume_left_db(speech_bus,0)
+	return smoothstep(-39.,-9.,db)
 
 func stop_speech() -> void:
 	_speech.stop()

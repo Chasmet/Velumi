@@ -8,6 +8,8 @@ uniform int kind = 0;
 uniform vec3 foliage:source_color=vec3(1.);
 uniform float wind=1.;
 uniform vec4 contacts[8];
+uniform vec3 rim : source_color=vec3(.76,.85,.92);
+uniform float wetness=0.;
 varying vec3 wp;
 varying float up;
 void vertex(){
@@ -42,6 +44,7 @@ void fragment(){
  float scatter=texture(clouds,proj+TIME*.0015).r;
  float shadow=smoothstep(.43,.64,scatter);
  vec3 c=COLOR.rgb;
+ float film=0.;
  if (kind!=3){
   vec3 b=texture(base_tex,UV).rgb;
   vec3 m=texture(moss,wp.xz*.41+wp.y*.23).rgb;
@@ -58,17 +61,26 @@ void fragment(){
    lichen=smoothstep(.63,1.05,noise+c.g*.67);
    b*=vec3(.58,.55,.50)*c.r;
   }
-  c=mix(b,m*vec3(.85,1.19,.73),lichen);
+  // Small depressions retain more rain than steep faces. Reuse the noise
+  // already sampled for lichen to avoid another full-screen texture lookup.
+  film=wetness*smoothstep(.58,.98,up)*smoothstep(.15,.63,noise);
+  c=mix(b,m*vec3(.85,1.19,.73),lichen)*(1.-.24*film);
   NORMAL_MAP=n;
   // Normal maps fade gradually when a texel spans less than a screen pixel.
   float footprint=max(length(dFdx(UV)),length(dFdy(UV)))*float(textureSize(detail,0).x);
-  NORMAL_MAP_DEPTH=.78*mix(1.,.32,smoothstep(2.,9.,footprint));
+  float detail_fade=1.-smoothstep(2.,9.,footprint);
+  NORMAL_MAP_DEPTH=.78*mix(.32,1.,detail_fade)*(1.-film*.42);
+  // Fine-grain occlusion from deviations in the already filtered mineral normal.
+  vec2 relief=n.xy-.5;
+  c*=1.-min(.21,dot(relief,relief)*1.8)*detail_fade;
  } else {
   c*=mix(0.56,1.29,UV.y)*foliage;
   if (!FRONT_FACING){ NORMAL=-NORMAL; }
  }
  ALBEDO=c*mix(vec3(.48,.58,.68),vec3(1.38,1.30,1.04),shadow);
- ROUGHNESS=.89;
- SPECULAR=.15;
+ ROUGHNESS=.89-.52*film;
+ SPECULAR=.15+.26*film;
+ float grazing=1.-clamp(dot(NORMAL,VIEW),0.,1.);
+ EMISSION=rim*(film*.17*grazing*grazing);
 }
 

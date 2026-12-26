@@ -2,10 +2,13 @@ shader_type spatial;
 render_mode cull_disabled,diffuse_lambert;
 uniform sampler2D noise_tex:repeat_enable,filter_linear_mipmap;
 uniform int zone;
+uniform vec3 rim : source_color=vec3(.76,.85,.92);
+uniform vec3 sky_light : source_color=vec3(.44,.67,.85);
+uniform float wind=1.;
 varying vec3 wp;
 void vertex(){
  wp=VERTEX;
- VERTEX.y+=sin(wp.x*5.0+wp.z*3.0-TIME*2.0)*.009;
+ VERTEX.y+=sin(wp.x*5.0+wp.z*3.0-TIME*2.0)*.009*wind;
 }
 void fragment(){
  vec2 coord=wp.xz*vec2(.12,.31);
@@ -26,7 +29,9 @@ void fragment(){
   vec3 low=zone==2?vec3(.012,.19,.27):vec3(.018,.04,.055);
   vec3 high=zone==2?vec3(.22,.77,.71):vec3(.21,.49,.32);
   ALBEDO=mix(low,high,fres*.78+ridge*.31+foam*.47);
-  EMISSION=high*(foam*.6+ridge*.19+.08);
+  float sky_height=clamp(dot(NORMAL,VIEW)+(a+b-1.)*.39*wind,0.,1.);
+  vec3 sky_reflection=mix(rim,sky_light,smoothstep(.02,.78,sky_height));
+  EMISSION=high*(foam*.6+ridge*.19+.08)+sky_reflection*(.08+.53*fres);
  }
  METALLIC=.19;
  ROUGHNESS=.29;

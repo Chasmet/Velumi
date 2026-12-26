@@ -10,6 +10,7 @@ func check(test:bool,what:String):
 func run():
  var w=preload("res://forest.gd").new()
  root.add_child(w)
+ w.add_child(w.exploration)
  w.add_child(w.solidity)
  w.solidity.setup(w)
  w.add_child(w.surface_life)

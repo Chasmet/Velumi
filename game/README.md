@@ -48,3 +48,12 @@ Les GLB du catalogue VELUMI, la cape, le deltaplane et les compositions de cette
 
 ## APK Test 0.5.4 — tower ladder regression
 All original E027 tower meshes register their sloped ladder from the instance transform, with a precise native deck. The approximate cylinder is removed only for E027. Contextual Grimper/Descendre buttons support one-touch travel, directional approach and manual joystick. Regression covers the two original chapter-2 sector-1 towers, including tactile actions and landing on the deck.
+
+## APK Test 0.6.0 — Adventure update
+
+- Contextual vault, crouch, ledge hanging and climbing; controlled swimming and diving in the lagoon; sliding on suitable slopes; movable crates and stones, cuttable local vegetation, and doors and drawers. Local movable props and cut vegetation reset when the sector is loaded again.
+- Parry, dodge, counterattack and projectile reflection; enemy alert propagation, local avoidance, and guardian phases. Optional Android vibration.
+- Day/night cycle, weather, procedural wind, wet ground, mobile sky reflections, contact shadows, and contextual wildlife and citizen behavior. Original visual identity and quality settings retained. Dialogue has additive head, ear, and jaw motion on the existing skeletons.
+- Optional merchant, coins, three equipment upgrades, ten chapter contracts and sealed relic chambers. Equipment, currency, clock, contract progress and puzzle rewards are saved per slot.
+- French, English and Spanish UI. Original 720 voiced story lines retained. Legacy checkpoint migration handles new obstacles.
+- Android package and signing certificate unchanged from 0.5.4. Preview only. Regression checks: campaign, recovery, imported_ladders, traversal, combat, climate, adventure_save, adventure_touch, physical_world, trace_integrity, home, touch, hud_layers, pacing_check and live_smoke. Linux headless and software-rendered Vulkan/OpenGL checks do not certify Android FPS or thermal performance.

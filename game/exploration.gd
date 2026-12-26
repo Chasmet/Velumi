@@ -2,6 +2,7 @@ extends Node3D
 ## Traversal sites are reserved before terrain decoration, then built with solid
 ## native shapes and real deck surfaces. No interaction teleports the player.
 var world: Node3D
+var traversal=preload("res://traversal.gd").new()
 var sites: Array[Dictionary] = []
 var climbs: Array[Dictionary] = []
 var loot_points: Array[Dictionary] = []
@@ -119,6 +120,7 @@ func build() -> void:
  for s in sites:
   if s.kind=="house": make_house(s)
   else: make_rock(s)
+ traversal.build(world)
 
 func basis(s:Dictionary)->Basis:
  return Basis(s.tangent,Vector3.UP,s.front)
@@ -320,19 +322,22 @@ func candidate(p:Vector3,d:=Vector3.ZERO,explicit:=false)->Dictionary:
 func button_label(p:Vector3)->String:
  if not active.is_empty(): return "Pause" if absf(automatic_axis)>.1 else "Reprendre"
  var pick:=candidate(p,Vector3.ZERO,true)
- if pick.is_empty(): return "Agir"
+ if pick.is_empty(): return traversal.button_label(p)
  return "Descendre" if pick.top else "Grimper"
 
 func prompt(p:Vector3)->String:
+ if phase=="hang": return "Rebord · Haut pour monter, Saut pour lâcher"
  if not active.is_empty(): return "Escalade · Joystick haut / bas · Saut pour lâcher"
  var c:=candidate(p,Vector3.ZERO,true)
- if c.is_empty(): return ""
+ if c.is_empty(): return traversal.prompt(p)
  return "Descendre · Une touche suffit" if c.top else "Grimper · Une touche ou avance"
 
 func grab(g,choice:Dictionary,one_touch:=false)->void:
  if choice.is_empty(): return
  active=choice.climb
  phase="align_top" if choice.top else "align"
+ if not choice.top and active.kind=="rock" and not g.ground and g.v_y<=0. and active.top.y-g.player.y<1.48:
+  phase="hang"
  climb_side=clampf((g.player-active.anchor).dot(active.tangent),-active.width,active.width)
  target_y=g.player.y
  automatic_axis=(-1. if choice.top else 1.) if one_touch else 0.
@@ -362,6 +367,7 @@ func release(g,jump:=false)->void:
  if jump: g.snd.fx("jump")
 
 func reset()->void:
+ traversal.reset()
  active={}
  phase=""
  cooldown=0.
@@ -369,10 +375,11 @@ func reset()->void:
 
 func step(g,axis:Vector2,d:Vector3,dt:float)->bool:
  cooldown=maxf(0.,cooldown-dt)
+ if traversal.step(g,d,dt): return true
  if active.is_empty():
   if g.lock<=0. and not g.glide and g.stamina>4. and d.length()>.25:
    var picked:=candidate(g.player,d)
-   if not picked.is_empty(): grab(g,picked)
+   if not picked.is_empty() and not (picked.climb.kind=="rock" and g.v_y>0. and not g.ground): grab(g,picked)
   if active.is_empty(): return false
  var c:=active
  var anchor:Vector3=rail_point(c,g.player.y,climb_side)
@@ -382,7 +389,12 @@ func step(g,axis:Vector2,d:Vector3,dt:float)->bool:
  if absf(up)>.14: automatic_axis=0.
  elif absf(automatic_axis)>.1: up=automatic_axis
  var rate:float=0.
- if phase=="align" or phase=="align_top":
+ if phase=="hang":
+  var edge:=rail_point(c,top.y-.82,climb_side)
+  p=p.move_toward(edge,2.4*dt)
+  g.stamina=maxf(0.,g.stamina-3.*dt)
+  if p.distance_to(edge)<.02 and absf(up)>.14: phase="climb"
+ elif phase=="align" or phase=="align_top":
   var goal:=rail_point(c,clampf(p.y,c.bottom,top.y+.035),climb_side)
   if phase=="align_top": goal=rail_point(c,top.y+.035,climb_side)
   g.yaw=lerp_angle(g.yaw,atan2(c.front.x,c.front.z),minf(1.,dt*9.))
