@@ -2226,5 +2226,33 @@
   "Écriture du fichier impossible": [
     "Could not write file",
     "No se pudo escribir el archivo"
+  ],
+  "Grimper": [
+    "Climb",
+    "Trepar"
+  ],
+  "Descendre": [
+    "Descend",
+    "Bajar"
+  ],
+  "Escalade · Joystick haut / bas · Saut pour lâcher": [
+    "Climbing · Stick up/down · Jump to release",
+    "Escalada · Joystick arriba/abajo · Salta para soltar"
+  ],
+  "Descendre · Appuie sur Agir": [
+    "Descend · Tap Interact",
+    "Bajar · Pulsa Interactuar"
+  ],
+  "Grimper · Appuie sur Agir ou avance": [
+    "Climb · Tap Interact or move forward",
+    "Trepar · Pulsa Interactuar o avanza"
+  ],
+  "Descendre · Une touche suffit": [
+    "Descend · One tap",
+    "Bajar · Un toque"
+  ],
+  "Grimper · Une touche ou avance": [
+    "Climb · Tap or move forward",
+    "Trepar · Pulsa o avanza"
   ]
 }

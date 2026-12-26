@@ -10,6 +10,7 @@ var phase: String = ""
 var cooldown: float = 0.
 var climb_side: float = 0.
 var target_y: float = 0.
+var automatic_axis: float = 0.
 var wood: StandardMaterial3D
 var stone_mat: StandardMaterial3D
 var trim: StandardMaterial3D
@@ -251,31 +252,90 @@ func make_rock(s:Dictionary)->void:
  climbs.append({"kind":"rock","anchor":anchor,"top":top,"bottom":s.p.y-.1 if s.get("lava",false) else world.floor_y(anchor.x,-anchor.z),"front":s.front,"tangent":s.tangent,"width":.48})
  loot_points.append({"p":point(s,Vector3(0,1.89,-.80)),"kind":"rock","site":s})
 
-func candidate(p:Vector3, d:=Vector3.ZERO, explicit:=false)->Dictionary:
+# Original imported watchtower E027 includes a sloping ladder in the GLB.
+# Asset-local coordinates are derived from the original mesh authoring dimensions,
+# transformed with the actual instance rotation and scale (all climates/sectors).
+func register_imported(obj:Node3D,code:String)->void:
+ if code!="E027" or not is_instance_valid(world): return
+ var xf:Transform3D=world.global_transform.affine_inverse()*obj.global_transform
+ var front:Vector3=xf.basis.z.normalized()
+ var tangent:Vector3=xf.basis.x.normalized()
+ var foot:Vector3=xf*Vector3(0.,0.,2.24)+front*.24
+ var rail_end:Vector3=xf*Vector3(0.,3.315,1.20)+front*.24
+ var landing:Vector3=xf*Vector3(0.,3.315,.73)
+ if absf(foot.x)>9.0 or foot.z< -149. or foot.z>4.: return
+ var floor_height:float=world.floor_y(foot.x,-foot.z)
+ if world.chapter==2: floor_height=maxf(floor_height,-.25)
+ var bottom:float=clampf(maxf(foot.y,floor_height),foot.y,rail_end.y-.60)
+ climbs.append({"kind":"ladder","source":"E027","anchor":foot,"rail_end":rail_end,"top":landing,"bottom":bottom,"front":front,"tangent":tangent,"width":0.0})
+ # The old mesh is a rigid body, not a walkable surface. Add the precise
+ # horizontal platform using the same transformed plank footprint.
+ var shape:=BoxShape3D.new()
+ shape.size=Vector3(2.62,.13,2.62)
+ var deck:Transform3D=xf*Transform3D(Basis.IDENTITY,Vector3(0.,3.25,0.))
+ # Shape scale is baked into the dimensions (native physics does not rely
+ # on a scaled collision shape).
+ shape.size*=obj.scale.abs()
+ deck.basis=deck.basis.orthonormalized()
+ world.solidity.collider(shape,deck,4)
+ world.solidity.deck_sites.append(landing)
+
+func rail_point(c:Dictionary,y:float,side:float=0.)->Vector3:
+ var a:Vector3=c.anchor
+ var b:Vector3=c.get("rail_end",a+Vector3.UP*(c.top.y-a.y))
+ var f:float=clampf((y-a.y)/maxf(.1,b.y-a.y),0.,1.)
+ var result:Vector3=a.lerp(b,f)+c.tangent*side
+ result.y=y
+ return result
+
+func candidate(p:Vector3,d:=Vector3.ZERO,explicit:=false)->Dictionary:
  if cooldown>0. or not active.is_empty(): return {}
+ var best:Dictionary={}
+ var best_distance:=INF
  for c in climbs:
-  var away:Vector3=p-c.anchor
+  var top:Vector3=c.top
+  var top_distance:=Vector2(p.x-top.x,p.z-top.z).length()
+  if absf(p.y-top.y)<.29 and top_distance<.86 and (explicit or d.dot(c.front)>.43):
+   if top_distance<best_distance:
+    best={"climb":c,"top":true}
+    best_distance=top_distance
+   continue
+  if p.y<float(c.bottom)-.65 or p.y>=top.y-.20: continue
+  var here:=rail_point(c,p.y)
+  var away:Vector3=p-here
   var across:float=away.dot(c.tangent)
   var normal:float=away.dot(c.front)
-  var top:Vector3=c.top
-  if absf(p.y-top.y)<.22 and Vector2(p.x-top.x,p.z-top.z).length()<.73 and (explicit or d.dot(c.front)>.43):
-   return {"climb":c,"top":true}
-  if absf(across)<.42+float(c.width) and normal>-.19 and normal<.67 and p.y>=float(c.bottom)-.15 and p.y<top.y-.22 and (explicit or d.dot(c.front)<-.31):
-   return {"climb":c,"top":false}
- return {}
+  var distance:=Vector2(away.x,away.z).length()
+  var width:float=float(c.width)
+  # Accept reaching the visible ladder from either side. Automatic entry
+  # additionally requires movement into it, rather than stealing trail input.
+  var toward:Vector3=Vector3(-away.x,0.,-away.z).normalized()
+  var approach:bool=d.dot(toward)>.18 or d.dot(c.front)<-.31
+  var near:bool=absf(across)<(.86 if explicit else .60)+width and normal>-.36 and normal<(.96 if explicit else .75)
+  if near and (explicit or approach) and distance<best_distance:
+   best={"climb":c,"top":false}
+   best_distance=distance
+ return best
+
+func button_label(p:Vector3)->String:
+ if not active.is_empty(): return "Pause" if absf(automatic_axis)>.1 else "Reprendre"
+ var pick:=candidate(p,Vector3.ZERO,true)
+ if pick.is_empty(): return "Agir"
+ return "Descendre" if pick.top else "Grimper"
 
 func prompt(p:Vector3)->String:
- if not active.is_empty(): return "Monte / descends au joystick · Saut pour lâcher"
+ if not active.is_empty(): return "Escalade · Joystick haut / bas · Saut pour lâcher"
  var c:=candidate(p,Vector3.ZERO,true)
  if c.is_empty(): return ""
- return "Agir · Monter à l’échelle" if c.climb.kind=="ladder" else "Agir · S’agripper à la roche"
+ return "Descendre · Une touche suffit" if c.top else "Grimper · Une touche ou avance"
 
-func grab(g,choice:Dictionary)->void:
+func grab(g,choice:Dictionary,one_touch:=false)->void:
  if choice.is_empty(): return
  active=choice.climb
  phase="align_top" if choice.top else "align"
  climb_side=clampf((g.player-active.anchor).dot(active.tangent),-active.width,active.width)
  target_y=g.player.y
+ automatic_axis=(-1. if choice.top else 1.) if one_touch else 0.
  g.velocity=Vector3.ZERO
  g.v_y=0.
  g.glide=false
@@ -283,7 +343,11 @@ func grab(g,choice:Dictionary)->void:
  g.sprint=false
  g.ground=false
  g.snd.fx("jump")
- g.say("Monte / descends au joystick · Saut pour lâcher",2.5)
+ g.say("Escalade · Joystick haut / bas · Saut pour lâcher",2.5)
+
+func toggle_auto()->void:
+ if active.is_empty(): return
+ automatic_axis=0. if absf(automatic_axis)>.1 else (-1. if phase=="align_top" else 1.)
 
 func release(g,jump:=false)->void:
  if active.is_empty(): return
@@ -291,6 +355,7 @@ func release(g,jump:=false)->void:
  active={}
  phase=""
  cooldown=.75
+ automatic_axis=0.
  g.ground=false
  g.v_y=1.8 if jump else -.12
  g.velocity=out*(1.65 if jump else .5)
@@ -300,24 +365,26 @@ func reset()->void:
  active={}
  phase=""
  cooldown=0.
+ automatic_axis=0.
 
 func step(g,axis:Vector2,d:Vector3,dt:float)->bool:
  cooldown=maxf(0.,cooldown-dt)
  if active.is_empty():
-  if g.lock<=0. and not g.glide and g.stamina>4. and d.length()>.3:
+  if g.lock<=0. and not g.glide and g.stamina>4. and d.length()>.25:
    var picked:=candidate(g.player,d)
    if not picked.is_empty(): grab(g,picked)
   if active.is_empty(): return false
  var c:=active
- var anchor:Vector3=c.anchor+c.tangent*climb_side
+ var anchor:Vector3=rail_point(c,g.player.y,climb_side)
  var top:Vector3=c.top+c.tangent*climb_side
  var p:Vector3=g.player
  var up:float=-axis.y
+ if absf(up)>.14: automatic_axis=0.
+ elif absf(automatic_axis)>.1: up=automatic_axis
  var rate:float=0.
  if phase=="align" or phase=="align_top":
-  var goal:=anchor
-  goal.y=p.y
-  if phase=="align_top": goal.y=top.y+.035
+  var goal:=rail_point(c,clampf(p.y,c.bottom,top.y+.035),climb_side)
+  if phase=="align_top": goal=rail_point(c,top.y+.035,climb_side)
   g.yaw=lerp_angle(g.yaw,atan2(c.front.x,c.front.z),minf(1.,dt*9.))
   p=p.move_toward(goal,3.8*dt)
   if p.distance_to(goal)<.025: phase="climb"
@@ -334,17 +401,16 @@ func step(g,axis:Vector2,d:Vector3,dt:float)->bool:
    active={}
    phase=""
    cooldown=.8
+   automatic_axis=0.
    g.world.play(g.hero,"Land",false)
    g.snd.footstep(g.chapter,false)
    return true
  else:
   if c.kind=="rock":
    climb_side=clampf(climb_side+axis.x*.60*dt,-c.width,c.width)
-   anchor=c.anchor+c.tangent*climb_side
-   p.x=anchor.x
-   p.z=anchor.z
+   anchor=rail_point(c,p.y,climb_side)
   var speed:=1.02 if c.kind=="rock" else 1.21
-  p.y=clampf(p.y+up*speed*dt,c.bottom,top.y+.035)
+  p=rail_point(c,clampf(p.y+up*speed*dt,c.bottom,top.y+.035),climb_side)
   rate=absf(up)*.96
   if absf(up)>.10: g.stamina=maxf(0.,g.stamina-dt*(7. if c.kind=="rock" else 3.))
   if up>.12 and p.y>=top.y+.02: phase="mantle"

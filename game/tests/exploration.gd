@@ -27,8 +27,9 @@ func run():
  await physics_frame
  var ex=g.world.exploration
  print("SITE COUNT ",ex.sites.size()," / ",ex.climbs.size()," loot=",ex.loot_points.size())
- check(ex.climbs.size()==2,"First sector ladder + rock")
- for c in ex.climbs:
+ var new_sites=ex.climbs.filter(func(c):return not c.has("source"))
+ check(new_sites.size()==2,"First sector procedural ladder + rock")
+ for c in new_sites:
   print("SITE ",c)
   var p:Vector3=c.anchor+c.front*.38
   p.y=g.world.floor_y(p.x,-p.z)

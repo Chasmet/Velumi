@@ -207,6 +207,7 @@ func prop(code,p,k=1.,yaw=0.,clip="",dist=33.):
    if dist<17.: m.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
  if decorating or code in ["A001","A002","A003","A045","A046","A047"]:
   solidity.prop(obj,code)
+  exploration.register_imported(obj,code)
   if code in ["V009","V010","V011","V012","V013","V014","V015","V017","V018","V019","V021","V022","V023","V024","V025","V026","V027","V028","V029","V031","V032","V034"]:
    surface_life.register_plant(obj)
  var a=obj.find_children("*","AnimationPlayer",true,false)
@@ -789,7 +790,7 @@ func camps():
    var yaw=side*(-1.45+r(-.18,.18))
    prop(item[0],base,k,yaw,"",29.)
    var radius=.43 if item[0] in ["E013","E024","E025"] else 1.22*k
-   block(base,radius,3.16*k)
+   if item[0]!="E027": block(base,radius,3.16*k)
   var x=path(t)+side*2.15
   var foot=at(x,t,-.06)
   if chapter in [2,7]: foot.y=.02

@@ -2,8 +2,8 @@
 config_version=5
 [application]
 config/name="VELUMI"
-config/version="0.5.3"
-config/version_code=8
+config/version="0.5.4"
+config/version_code=9
 config/features=PackedStringArray("4.9", "Mobile")
 run/main_scene="res://main.tscn"
 config/icon="res://identity/logo.png"

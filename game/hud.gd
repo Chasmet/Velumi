@@ -138,7 +138,7 @@ func _layout() -> void:
 	_reset_touch()
 
 func _sync_game() -> void:
-	var buttons_key := hash([_state.get("air"),_state.get("sprint"),int(_state.get("points",0))>0])
+	var buttons_key := hash([_state.get("air"),_state.get("interact_label"),_state.get("sprint"),int(_state.get("points",0))>0])
 	if buttons_key != _signature:
 		_signature = buttons_key
 		queue_redraw()
@@ -521,7 +521,7 @@ func _controller() -> void:
 	var y := 174.+(_h-174.)*.438
 	_medallion("jump",Vector2(539,y-104*t),52*t,str(_state.get("air","Saut")))
 	_medallion("sprint",Vector2(424,y),51*t,"Course")
-	_medallion("interact",Vector2(650,y),51*t,"Agir")
+	_medallion("interact",Vector2(650,y),51*t,str(_state.get("interact_label","Agir")))
 	_medallion("attack",Vector2(539,minf(y+108*t,_h-58.-61*t)),61*t,"Attaque")
 	_medallion("center",Vector2(337,y+104*t),35*t,"Vue")
 	_txt("Déplacer",58,c.y+r+32.,198,19,DIM)
@@ -556,7 +556,7 @@ func _draw_knob() -> void:
 func _medallion(id: String,c: Vector2,r: float,caption := "") -> void:
 	_buttons[id] = [c,maxf(r+10.,42.)]
 	var pressed := _held.values().has(id)
-	var active := pressed or (id=="sprint" and bool(_state.get("sprint",false)))
+	var active := pressed or (id=="sprint" and bool(_state.get("sprint",false))) or (id=="interact" and str(_state.get("interact_label","Agir"))!=L.t("Agir"))
 	if pressed:
 		c += Vector2(0,3.)
 	draw_circle(c+Vector2(0,3),r+4.,Color("030d0c"),true,-1,true)

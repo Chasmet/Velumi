@@ -834,14 +834,16 @@ func action(id):
    elif stamina<5.: say("Reprends ton souffle",.7)
  ui()
 func interact():
- if not world.exploration.active.is_empty(): return
+ if not world.exploration.active.is_empty():
+  world.exploration.toggle_auto()
+  return
  var find=chest_in_reach()
  if find and find.has("kind"):
   open_chest(find)
   return
  var climb=world.exploration.candidate(player,Vector3.ZERO,true)
  if not climb.is_empty() and stamina>4.:
-  world.exploration.grab(self,climb)
+  world.exploration.grab(self,climb,true)
   return
  if horizontal(goal(),player)>2.24 or (world.exploration.reserved(player) and absf(goal().y-player.y)>1.65):
   var c=chest_in_reach()
@@ -1321,7 +1323,7 @@ func step(dt):
   if bridge() and stage==1 and player.z< -50. and not next_hint:
    say("Deux touches sur Saut pour planer",2.8)
    next_hint=true
-  if stage==0 and player.z< -9. and world.exploration.active.is_empty() and not world.exploration.reserved(player): say(L.t("Touche Vue pour retrouver ")+guide.name,.42)
+  if stage==0 and player.z< -9. and world.exploration.active.is_empty() and not world.exploration.reserved(player) and world.exploration.prompt(player).is_empty(): say(L.t("Touche Vue pour retrouver ")+guide.name,.42)
   var marker=waypoint()
   highlight.visible=stage!=2 and horizontal(marker,player)<21.
   var detour=marker!=goal()
@@ -1385,7 +1387,7 @@ func ui():
    name_shown=e.data.name
    percent=ceili(100.*e.hp/e.maxhp)
  var state={"hp":hp,"stamina":int(stamina),"level":1+floori(xp/100.),"xp":xp%100,
-  "mode":mode,"air":"Lâcher" if not world.exploration.active.is_empty() else ("Replier" if glide else ("Planer" if not ground else "Saut")),
+  "mode":mode,"interact_label":L.t(world.exploration.button_label(player)),"air":"Lâcher" if not world.exploration.active.is_empty() else ("Replier" if glide else ("Planer" if not ground else "Saut")),
   "boss_hp":percent,"boss":name_shown,"sprint":sprint,"objective":label,"distance":dist,
   "angle":atan2(delta.x,-delta.z)+yaw,"toast":notice if timer>0. else "",
   "sector":sector,"sector_name":sector_name,"subgoal":mini(count+1,3),"points":points}

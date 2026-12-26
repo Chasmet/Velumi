@@ -45,3 +45,6 @@ Les GLB du catalogue VELUMI, la cape, le deltaplane et les compositions de cette
 - Native climbable ladder and rocky grips, stamina, climbing/descending, jump release, walkable summits, enterable cabins, persistent optional objects. Sites are selected per sector, with supported platforms in the lava region.
 - Old save format 2 preserved; new exploration fields are optional and prior checkpoints inside new geometry migrate to the nearby safe route.
 - Tests: exploration.gd, exploration_view.gd, campaign.gd, physical_world.gd.
+
+## APK Test 0.5.4 — tower ladder regression
+All original E027 tower meshes register their sloped ladder from the instance transform, with a precise native deck. The approximate cylinder is removed only for E027. Contextual Grimper/Descendre buttons support one-touch travel, directional approach and manual joystick. Regression covers the two original chapter-2 sector-1 towers, including tactile actions and landing on the deck.
