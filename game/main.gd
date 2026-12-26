@@ -1,4 +1,5 @@
 extends Control
+const L=preload("res://play/localization.gd")
 var world=preload("res://forest.gd").new()
 var hud=preload("res://hud.gd").new()
 var camera=Camera3D.new()
@@ -110,7 +111,12 @@ var combat_hint=false
 func init_game():
  testing="--test" in OS.get_cmdline_user_args()
  snap="--snap" in OS.get_cmdline_user_args()
+ L.initialize(testing or snap)
+ if not testing:
+  var audio_prefs=ConfigFile.new()
+  if audio_prefs.load("user://velumi_audio.cfg")==OK: sound=audio_prefs.get_value("audio","enabled",true)
  add_child(snd)
+ snd.toggle(sound)
  add_child(hud)
  hud.action.connect(action)
  hud.camera_drag.connect(look)
@@ -145,12 +151,12 @@ func read_slots():
  var newest=-1
  for i in 3:
   var cfg=ConfigFile.new()
-  slots[i]="Nouvelle partie"
+  slots[i]=L.t("Nouvelle partie")
   if not testing and cfg.load(save_name(i+1))==OK:
    var ch=clampi(cfg.get_value("game","chapter",1),1,10)
    var sec=clampi(cfg.get_value("game","sector",8 if cfg.get_value("game","stage",0)>=2 else 1),1,8)
-   slots[i]="Chapitre %d · Secteur %d/8"%[ch,sec]
-   if ch==10 and cfg.get_value("game","stage",0)==4: slots[i]="Épilogue  ·  Elyr sauvé"
+   slots[i]=L.t("Chapitre %d · Secteur %d/8")%[ch,sec]
+   if ch==10 and cfg.get_value("game","stage",0)==4: slots[i]=L.t("Épilogue  ·  Elyr sauvé")
    var changed=FileAccess.get_modified_time(save_name(i+1))
    if changed>newest or (changed==newest and slot==i+1):
     newest=changed
@@ -177,6 +183,7 @@ var loot=0
 var narrative=""
 var talents_awarded=0
 func enter_region(ch,restore=false,keep=false,sec=1):
+ snd.stop_speech()
  var fresh=not keep and not restore
  if ch!=chapter or sec!=sector:
   world.remove_child(camera)
@@ -240,20 +247,20 @@ func bridge():
  return chapter==1 and sector==1
 func prepare_chapter_story():
  var land=Lands[chapter-1]
- title=land[0]
- ending=land[4]
+ title=L.t(land[0])
+ ending=L.t(land[4])
  guide=Cast.GUIDES[chapter-1] if sector in [1,3,5,7] else Cast.ALLIES[chapter-1]
  guardian=Cast.MINIS[chapter-1] if sector==4 else Cast.BOSSES[chapter-1]
  foe=Cast.FOES[chapter-1]
  var element=land[8]
  if sector==1:
-  sector_name="Le sentier des "+element
+  sector_name=L.t("Le sentier des ")+L.t(element)
   story=[land[1],land[2],land[3]]
   task_names=land[5]
   kinds=land[6]
   return
  var tale=Tales[chapter-1][sector-2]
- sector_name=tale[0]
+ sector_name=L.t(tale[0])
  story=[tale[1],tale[2]]
  var local=["jump","dive","fly","hit2","take","jump","jump","hit3","fly","hit3"][chapter-1]
  match sector:
@@ -267,7 +274,7 @@ func prepare_chapter_story():
    kinds=["hit2",local if chapter%2==0 else "hit3","hit3" if chapter%2==0 else "hit2"]
   4:
    story.append("Récupère la clé du guet. Une fois les deux sceaux ouverts, "+guardian.name+" viendra à ta rencontre.")
-   task_names=["Trouve la clé","Force le premier sceau","Éveille "+guardian.name]
+   task_names=["Trouve la clé","Force le premier sceau",L.t("Éveille ")+guardian.name]
    kinds=["key","guard",local]
   5:
    story.append("Pour cette traversée, je peux masquer tes pas ou doubler l’expérience gagnée au combat. À toi de choisir.")
@@ -284,6 +291,16 @@ func prepare_chapter_story():
    story.append("Libère les trois verrous. Saute quand le cercle rouge se resserre. Garde des baies pour le combat contre "+guardian.name+".")
    task_names=["Dissipe la brume","Brise le verrou","Ouvre le sanctuaire"]
    kinds=[local,"guard","hit3" if chapter%2==1 else "fly"]
+func localized_speech(index:int,locale:String="")->String:
+ var source:String=story[clampi(index,0,story.size()-1)]
+ if index==2 and sector==4:
+  return L.t("Récupère la clé du guet. Une fois les deux sceaux ouverts, ",locale)+guardian.name+L.t(" viendra à ta rencontre.",locale)
+ if index==2 and sector==8:
+  return L.t("Libère les trois verrous. Saute quand le cercle rouge se resserre. Garde des baies pour le combat contre ",locale)+guardian.name+"."
+ return L.t(source,locale)
+func play_speech():
+ if mode=="dialogue" and line<story.size(): snd.speak(L.voice_language,chapter,sector,line)
+ else: snd.stop_speech()
 func update_orders():
  if tactic==2:
   task_names=["Défie les éclaireurs","Brise leur bannière","Défie la garde"]
@@ -360,6 +377,11 @@ func build_cast():
   var ob=world.prop("A001",p,1.6,-side*.82)
   world.glint(UP*.57,Vector2.ONE*1.5,"ffd363",.64,false,ob)
   chests.append({"p":p,"node":ob})
+ for site in world.exploration.loot_points:
+  var p:Vector3=site.p
+  var ob=world.prop("A026" if site.kind!="house" else "A018",p+UP*.19,.92)
+  world.glint(UP*.20,Vector2.ONE*.85,"ffd363",.55,false,ob)
+  chests.append({"p":p,"node":ob,"kind":site.kind,"site":site.site})
  for t in range(0,146,3): route.append(map_uv(world.at(world.path(t),t)))
  for i in 3:
   var t=ts[i]
@@ -440,7 +462,8 @@ func reset(restore):
  var legacy=false
  if restore and cfg.load(SAVE)==OK:
   legacy=cfg.get_value("game","format",1)==1
-  sound=cfg.get_value("game","sound",true)
+  var audio_prefs=ConfigFile.new()
+  sound=audio_prefs.get_value("audio","enabled",true) if audio_prefs.load("user://velumi_audio.cfg")==OK else cfg.get_value("game","sound",true)
   stage=clampi(cfg.get_value("game","stage",0),0,4)
   count=clampi(cfg.get_value("game","seeds",0),0,3)
   xp=cfg.get_value("game","xp",0)
@@ -468,6 +491,7 @@ func reset(restore):
     checkpoint=world.at(world.path(8.),8.) if count==0 else seeds[count-1].pos
   else:
    checkpoint=cfg.get_value("game","checkpoint",checkpoint)
+   if cfg.get_value("game","exploration_v",0)==0: checkpoint=world.exploration.migrate_checkpoint(checkpoint)
   if stage==4:
    mode="victory"
    world.sun.light_energy=region_light*1.22
@@ -533,6 +557,8 @@ func escort(dt):
   world.play(sage,guide.walk)
  else: world.play(sage,guide.idle)
 func respawn():
+ world.exploration.reset()
+ snd.stop_speech()
  player=checkpoint
  set_guide()
  last_solid=checkpoint
@@ -570,7 +596,7 @@ func persist(manual=false):
  if testing or snap or mode in ["home","transition","credits","settings"]: return
  var cfg=ConfigFile.new()
  var cp=player if manual and ground else checkpoint
- var fields={"chapter":chapter,"sector":sector,"resources":resources,"trials":trials,"crafted":crafted,"phase":phase,"flight_records":flight_records,"format":2,"checkpoint":cp,"hp":hp if manual else 100,"xp":xp,"stage":stage,"seeds":count,"sound":sound,"skills":skills,"points":points,"awards":talents_awarded,"tactic":tactic,"blessing":blessing,"best":best_times,"elapsed":elapsed,"loot":loot,"kills":saved_kills,"hits":hits}
+ var fields={"chapter":chapter,"sector":sector,"resources":resources,"trials":trials,"crafted":crafted,"phase":phase,"flight_records":flight_records,"format":2,"exploration_v":1,"checkpoint":cp,"hp":hp if manual else 100,"xp":xp,"stage":stage,"seeds":count,"sound":sound,"skills":skills,"points":points,"awards":talents_awarded,"tactic":tactic,"blessing":blessing,"best":best_times,"elapsed":elapsed,"loot":loot,"kills":saved_kills,"hits":hits}
  for i in enemies.size(): fields["mob"+str(i)]=enemies[i].hp
  for i in berries.size(): fields["berry"+str(i)]=berries[i].node.visible
  for i in chests.size(): fields["chest"+str(i)]=chests[i].node.visible
@@ -615,7 +641,7 @@ func look(delta):
  yaw-=delta.x*.005
  pitch=clampf(pitch+delta.y*.0035,-.05,.82)
 func say(msg,duration=2.):
- notice=msg
+ notice=L.t(msg)
  timer=duration
 func guard():
  if task_type()!="guard": return null
@@ -674,9 +700,10 @@ func speak(id):
   world.play(sage,guide.idle)
   point_at_goal()
   say(narrative if choice.size()==2 else ("Le chrono démarre !" if sector==6 else "Suis le losange doré"),2.)
+ play_speech()
 func chest_in_reach():
  for c in chests:
-  if c.node.visible and horizontal(player,c.p)<2.06 and absf(player.y-c.p.y)<1.9: return c
+  if c.node.visible and horizontal(player,c.p)<2.06 and absf(player.y-c.p.y)<1.9 and world.exploration.can_collect(c,player): return c
  return null
 func open_chest(c):
  c.node.visible=false
@@ -687,7 +714,7 @@ func open_chest(c):
  snd.fx("save")
  fx.burst(world,c.p+UP*.5,Color("ffce79"),22)
  persist(true)
- say("Coffre  ·  +35 XP  ·  2 baies  ·  +22 vie",2.)
+ say("Objet découvert  ·  +35 XP  ·  2 baies  ·  +22 vie" if c.has("kind") else "Coffre  ·  +35 XP  ·  2 baies  ·  +22 vie",2.)
 func award():
  if talents_awarded<15:
   talents_awarded+=1
@@ -731,6 +758,13 @@ func action(id):
     previous_menu=mode
     mode="settings"
    "back_settings": mode=previous_menu
+   "language":
+    if mode=="settings":
+     L.cycle()
+     prepare_chapter_story()
+     read_slots()
+   "voice_language":
+    if mode=="settings": L.cycle(true)
    "graphics":
     quality=(quality+1)%3
     apply_graphics()
@@ -748,6 +782,10 @@ func action(id):
    "audio":
     sound=not sound
     snd.toggle(sound)
+    if not testing:
+     var audio_prefs=ConfigFile.new()
+     audio_prefs.set_value("audio","enabled",sound)
+     audio_prefs.save("user://velumi_audio.cfg")
     persist(true)
    "save": persist(true)
    "retry":
@@ -778,7 +816,10 @@ func action(id):
   "center": point_at_goal()
   "interact": interact()
   "jump":
-   if ground and stamina>=7.:
+   if not world.exploration.active.is_empty():
+    world.exploration.release(self,true)
+    world.play(hero,"Jump",false)
+   elif ground and stamina>=7.:
     v_y=5.1
     stamina-=7.
     ground=false
@@ -793,7 +834,16 @@ func action(id):
    elif stamina<5.: say("Reprends ton souffle",.7)
  ui()
 func interact():
- if horizontal(goal(),player)>2.24:
+ if not world.exploration.active.is_empty(): return
+ var find=chest_in_reach()
+ if find and find.has("kind"):
+  open_chest(find)
+  return
+ var climb=world.exploration.candidate(player,Vector3.ZERO,true)
+ if not climb.is_empty() and stamina>4.:
+  world.exploration.grab(self,climb)
+  return
+ if horizontal(goal(),player)>2.24 or (world.exploration.reserved(player) and absf(goal().y-player.y)>1.65):
   var c=chest_in_reach()
   if c:
    open_chest(c)
@@ -808,6 +858,7 @@ func interact():
   line=0
   mode="dialogue"
   snd.fx("talk")
+  play_speech()
  elif stage==1:
   var kind=task_type()
   if kind=="dive":
@@ -816,13 +867,13 @@ func interact():
     return
    dive_time=1.12
   if kind=="escort" and horizontal(sage.position,player)>3.6:
-   say("Attends "+guide.name)
+   say(L.t("Attends ")+guide.name)
    return
   if kind=="guard" and guard():
    say("Bats la sentinelle du poste")
    return
   if kind.begins_with("hit") and hits<int(kind.right(1)):
-   say("Frappe le cristal  ·  %d/%d"%[hits,int(kind.right(1))])
+   say(L.t("Frappe le cristal  ·  %d/%d")%[hits,int(kind.right(1))])
    return
   if kind=="fly" and not glide:
    say("Saute, puis touche Planer près de l’anneau")
@@ -850,13 +901,13 @@ func interact():
     if elapsed<=50.: xp+=80
   checkpoint=world.at(player.x,-player.z)
   persist()
-  say("Épreuve réussie  •  %d / 3"%count,1.35)
-  if sector==6 and count==3: say("Course  ·  %.1f s   •   Record %.1f s"%[elapsed,best_times[chapter]]+("   +80 XP" if elapsed<=50. else ""),3.)
+  say(L.t("Épreuve réussie  •  %d / 3")%count,1.35)
+  if sector==6 and count==3: say(L.t("Course  ·  %.1f s   •   Record %.1f s")%[elapsed,best_times[chapter]]+("   +80 XP" if elapsed<=50. else ""),3.)
   if sector==2 and count==1: say(guide.name+" t’accompagne jusqu’au refuge",2.4)
   if sector==2 and count==3: say(guide.name+" est à l’abri !",2.4)
   fx.burst(world,seed.pos+UP*.6,Color("98ffda"))
   point_at_goal()
- elif stage==2: say("Frappe %s pour briser la brume"%guardian.name)
+ elif stage==2: say(L.t("Frappe %s pour briser la brume")%guardian.name)
  elif stage==3:
   if sector<8:
    xp+=35
@@ -895,7 +946,7 @@ func strike():
   pulse(goal()+UP*.4,"c6fbff",1.24)
   snd.fx("collect")
   if hits>=int(task_type().right(1)): interact()
-  else: say("Résonance  ·  %d / %s"%[hits,task_type().right(1)],.65)
+  else: say(L.t("Résonance  ·  %d / %s")%[hits,task_type().right(1)],.65)
  var closest=2.88
  var target=null
  for e in enemies:
@@ -924,7 +975,7 @@ func strike():
    world.play(target.obj,guardian.hurt,false)
    world.sun.light_color=Color("f1acff") if phase==2 else Color("ffc954")
    point_at_goal()
-   say("Umbrelith  ·  Forme %d / 3"%phase,1.35)
+   say(L.t("Umbrelith  ·  Forme %d / 3")%phase,1.35)
    persist()
    return
   target.hit=.16
@@ -950,7 +1001,7 @@ func strike():
    if target.boss:
     stage=3
     checkpoint=world.at(player.x,-player.z)
-    say("%s est libre !"%guardian.name)
+    say(L.t("%s est libre !")%guardian.name)
     award()
     snd.fx("collect")
     point_at_goal()
@@ -1061,12 +1112,14 @@ func controls():
  return v.limit_length(1.)
 func move_axis(axis,dt):
  var d=Vector3(axis.x,0.,axis.y).rotated(UP,yaw)
+ if world.exploration.step(self,axis,d,dt): return
  var depth=world.depth(player.x,-player.z)
- var wet=(chapter==1 and player.y<world.ridge(-player.z)-.22) or (chapter in [2,7] and depth>.17)
+ var on_deck:bool=player.y>world.floor_y(player.x,-player.z)+.095 and absf(world.walk_height(player,player.y,.10)-player.y)<.13
+ var wet=not on_deck and ((chapter==1 and player.y<world.ridge(-player.z)-.22) or (chapter in [2,7] and depth>.17))
  lava_clock=maxf(0.,lava_clock-dt)
  dive_time=maxf(0.,dive_time-dt)
- if ground and not wet and depth<.1: last_solid=player
- if chapter in [8,9] and depth>(.26 if chapter==8 else 1.2) and ground and lava_clock<=0.:
+ if ground and not wet and (depth<.1 or on_deck): last_solid=player
+ if chapter in [8,9] and depth>(.26 if chapter==8 else 1.2) and ground and not on_deck and lava_clock<=0.:
   hp=maxi(0,hp-(12 if chapter==8 else 18))
   player=last_solid.lerp(world.at(world.path(-last_solid.z),-last_solid.z),.59)
   hero.position=player
@@ -1098,6 +1151,9 @@ func move_axis(axis,dt):
   next=world.sweep(next,next+Vector3.RIGHT*sin(age*1.64)*.42*dt,.19)
  var base=world.walk_height(next,player.y,.36 if ground else .06)
  if chapter==2 and dive_time<=0.: base=maxf(base,-.25)
+ if ground and player.y-base>.43:
+  ground=false
+  v_y=0.
  if ground:
   next.y=base
   if velocity.length()>.25 and Vector2(next.x-player.x,next.z-player.z).length()>.012:
@@ -1115,7 +1171,12 @@ func move_axis(axis,dt):
    extra_flight+=dt*velocity.length()
    if extra_flight>4.: flight_records=1
   else: extra_flight=0.
-  next.y+=v_y*dt
+  var dy:float=v_y*dt
+  if dy>0.:
+   var f:float=world.solidity.vertical_fraction(player,dy,.19)
+   dy*=f
+   if f<.999: v_y=0.
+  next.y+=dy
   if next.y<=base:
    ground=true
    glider.visible=false
@@ -1203,7 +1264,7 @@ func update_camera(dt,warp=false):
  if world.is_inside_tree() and not testing:
   camera_ray.from=aim
   camera_ray.to=aim+d*length
-  camera_ray.collision_mask=2
+  camera_ray.collision_mask=14
   var hit=world.get_world_3d().direct_space_state.intersect_ray(camera_ray)
   if not hit.is_empty(): length=minf(length,maxf(.53,aim.distance_to(hit.position)-.16))
  var p=aim+d*length
@@ -1260,7 +1321,7 @@ func step(dt):
   if bridge() and stage==1 and player.z< -50. and not next_hint:
    say("Deux touches sur Saut pour planer",2.8)
    next_hint=true
-  if stage==0 and player.z< -9.: say("Touche Vue pour retrouver "+guide.name,.42)
+  if stage==0 and player.z< -9. and world.exploration.active.is_empty() and not world.exploration.reserved(player): say(L.t("Touche Vue pour retrouver ")+guide.name,.42)
   var marker=waypoint()
   highlight.visible=stage!=2 and horizontal(marker,player)<21.
   var detour=marker!=goal()
@@ -1299,15 +1360,22 @@ func ui():
  var target=goal()
  var delta=marker-player
  var dist=horizontal(player,marker)
- var label="Retrouve "+guide.name
- if stage==1: label=task_names[count]
- elif stage==2: label=guardian.name+("  ·  Forme %d/3"%phase if chapter==10 and sector==8 else "  ·  Brise la brume") if last_enemy>=0 else "Rejoins "+guardian.name
+ var label=L.t("Retrouve ")+guide.name
+ if stage==1: label=L.t(task_names[count])
+ elif stage==2: label=guardian.name+(L.t("  ·  Forme %d/3")%phase if chapter==10 and sector==8 else L.t("  ·  Brise la brume")) if last_enemy>=0 else L.t("Rejoins ")+guardian.name
  elif stage>=3: label="Rallume le sanctuaire" if sector==8 else "Franchis le passage"
- if marker!=target: label="Rejoins le pont" if count==1 else "Retraverse le pont"
+ if marker!=target: label=L.t("Rejoins le pont" if count==1 else "Retraverse le pont")
  if horizontal(player,target)<=2.24 and stage!=2:
-  var verbs={"fly":"Saute et plane dans l’anneau","hit2":"Attaque  ·  %d/2"%hits,"hit3":"Attaque  ·  %d/3"%hits,"jump":"Saute vers la lueur","guard":"Attaque la sentinelle" if guard() else "Agir  ·  Libère le poste","dive":"Agir  ·  Plonger"}
-  label=["Agir  ·  Parler à "+guide.name,verbs.get(task_type(),"Agir  ·  "+label),"","Agir  ·  "+label,"Sanctuaire restauré"][stage]
- elif chest_in_reach(): label="Agir  ·  Ouvre le coffre"
+  var verbs={"fly":"Saute et plane dans l’anneau","hit2":L.t("Attaque  ·  %d/2")%hits,"hit3":L.t("Attaque  ·  %d/3")%hits,"jump":"Saute vers la lueur","guard":"Attaque la sentinelle" if guard() else "Agir  ·  Libère le poste","dive":"Agir  ·  Plonger"}
+  label=[L.t("Agir  ·  Parler à ")+guide.name,L.t(verbs.get(task_type(),L.t("Agir  ·  ")+L.t(label))),"",L.t("Agir  ·  ")+L.t(label),L.t("Sanctuaire restauré")][stage]
+ elif chest_in_reach(): label=L.t("Agir  ·  Ouvre le coffre")
+ var nearby_item=chest_in_reach()
+ if nearby_item and nearby_item.has("kind"): label=L.t("Agir · Récupérer l’objet")
+ var climb_prompt=world.exploration.prompt(player)
+ if not climb_prompt.is_empty():
+  label=L.t(climb_prompt)
+  dist=-1.
+ elif nearby_item and nearby_item.has("kind"): dist=-1.
  if stage==1 and sector==6: label+="  ·  %d s"%int(elapsed)
  var name_shown=""
  var percent=-1
@@ -1317,7 +1385,7 @@ func ui():
    name_shown=e.data.name
    percent=ceili(100.*e.hp/e.maxhp)
  var state={"hp":hp,"stamina":int(stamina),"level":1+floori(xp/100.),"xp":xp%100,
-  "mode":mode,"air":"Replier" if glide else ("Planer" if not ground else "Saut"),
+  "mode":mode,"air":"Lâcher" if not world.exploration.active.is_empty() else ("Replier" if glide else ("Planer" if not ground else "Saut")),
   "boss_hp":percent,"boss":name_shown,"sprint":sprint,"objective":label,"distance":dist,
   "angle":atan2(delta.x,-delta.z)+yaw,"toast":notice if timer>0. else "",
   "sector":sector,"sector_name":sector_name,"subgoal":mini(count+1,3),"points":points}
@@ -1330,19 +1398,19 @@ func ui():
   hud.sync(state)
   return
  var a=progress()
- var optional=["%d/4 · Cueillir quatre baies de lune"%mini(a[0],4),"%d/3 · Repousser trois sentinelles"%mini(a[1],3),"%d/1 · Fabriquer un élixir de soin"%a[2],"%d/1 · Planer sur quatre mètres"%a[3]]
- state.merge({"speaker":guide.name,"speech":story[mini(line,story.size()-1)],"essence":count,
+ var optional=[L.t("%d/4 · Cueillir quatre baies de lune")%mini(a[0],4),L.t("%d/3 · Repousser trois sentinelles")%mini(a[1],3),L.t("%d/1 · Fabriquer un élixir de soin")%a[2],L.t("%d/1 · Planer sur quatre mètres")%a[3]]
+ state.merge({"speaker":guide.name,"speech":localized_speech(mini(line,story.size()-1)),"essence":count,
   "title":title,"chapter":chapter,"player_uv":map_uv(player),"goal_uv":map_uv(marker),
   "sound":sound,"optional":optional,"ending":ending,"slots":slots,"resume_slot":resume_slot,
   "difficulty":["Détente","Aventure","Expert"][difficulty],"mission":[1,2+count,5,6,6][stage],
   "resources":resources,"choices":choices(),"skills":skills.duplicate(),"route":route})
  if mode=="victory":
-  state.results="%d adversaires vaincus   ·   %d coffres ouverts"%[saved_kills,loot]
+  state.results=L.t("%d adversaires vaincus   ·   %d coffres ouverts")%[saved_kills,loot]
  if mode=="transition":
   state.chapter=next_ch
   state.sector=next_sec
-  state.title=Lands[next_ch-1][0]
-  state.sector_name=Tales[next_ch-1][next_sec-2][0] if next_sec>1 else "Le sentier des "+Lands[next_ch-1][8]
+  state.title=L.t(Lands[next_ch-1][0])
+  state.sector_name=L.t(Tales[next_ch-1][next_sec-2][0]) if next_sec>1 else L.t("Le sentier des ")+L.t(Lands[next_ch-1][8])
  if mode=="map":
   state.opponents=[]
   state.chests=[]
@@ -1350,6 +1418,8 @@ func ui():
    if e.hp>0: state.opponents.append(map_uv(e.obj.position))
   for c in chests:
    if c.node.visible: state.chests.append(map_uv(c.p))
+ state["language"]=L.language
+ state["voice_language"]=L.voice_language
  state["graphics"]=["Économique","Élevé","Ultra"][quality]
  if updates and mode in ["settings","home"]: state.merge(updates.state())
  hud.sync(state)

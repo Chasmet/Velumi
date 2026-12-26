@@ -34,6 +34,7 @@ trap 'rm -rf -- "$tmp"' EXIT
 mkdir "$tmp/scene"
 tar -C "$source_dir" --exclude='.godot' --exclude='.git' --exclude='*.keystore' --exclude='*.jks' --exclude='*.apk' --exclude='*.p12' --exclude='*.pass' --exclude='*.aab' -cf - . | tar -C "$tmp/scene" -xf -
 python3 "$here/share-textures.py" --stage "$tmp/scene"
+python3 "$here/prepare-voices.py" "$here/../build-assets/velumi-voices-0.6.0" "$tmp/scene"
 cat > "$XDG_CONFIG_HOME/godot/editor_settings-4.9.tres" <<SETTINGS
 [gd_resource type="EditorSettings" format=3]
 
@@ -123,6 +124,16 @@ with zipfile.ZipFile(apk) as z:
     glbs = [p.relative_to(game).as_posix() for p in (game/'assets').rglob('*.glb')]
     absent = [model for model in glbs if ('assets/'+model+'.import') not in paths]
     assert not absent, 'Missing model remaps: '+str(absent)
+    voices = [p.relative_to(game).as_posix() for p in (game/'play'/'voices').rglob('*.ogg')]
+    assert len(voices)==720, f'Expected 720 voices, found {len(voices)}'
+    missing_voices=[v for v in voices if ('assets/'+v+'.import') not in paths]
+    assert not missing_voices, 'Missing voice remaps: '+str(missing_voices)
+    for v in voices:
+        remap=z.read('assets/'+v+'.import').decode()
+        import re
+        m=re.search(r'path="res://([^"]+)"',remap)
+        assert m and 'assets/'+m.group(1) in paths, (v,remap[:120])
+    print('Voice pack: 720 imported audio resources present')
     prohibited = [p for p in paths if p.endswith(('.jks','.keystore','.pass','.p12'))]
     assert not prohibited, 'Keystore content must never ship in the APK'
     print(f'ZIP OK. {len(glbs)} imported GLB files present. APK size {apk.stat().st_size} bytes')

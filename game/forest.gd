@@ -32,6 +32,7 @@ var cache:Dictionary={}
 var clock:=0.
 var surface_life=preload("res://terrain_life.gd").new()
 var solidity=preload("res://solidity.gd").new()
+var exploration=preload("res://exploration.gd").new()
 var moving_actors:Array=[]
 var quality:=1
 
@@ -103,6 +104,7 @@ func floor_y(x,t):
 func at(x,t,dy=0.):
  return Vector3(x,floor_y(x,t)+dy,-t)
 func free_site(x,t,rad):
+ if decorating and exploration.reserved(Vector3(x,0.,-t),rad): return false
  if t>=118.-rad and absf(x)<5.56+rad: return false
  if chapter==1 and sector==1 and absf(t-32.)<rad+1.14 and x<0.: return false
  if absf(x-path(t))>2.+2.*rad: return true
@@ -176,6 +178,11 @@ func flat(c,light=false):
  if light: m.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
  return m
 func prop(code,p,k=1.,yaw=0.,clip="",dist=33.):
+ if decorating and (code.begins_with("E") or code.begins_with("V") or code=="A007") and exploration.reserved(p,1.48 if code.begins_with("E") else .35):
+  var empty:=Node3D.new()
+  add_child(empty)
+  empty.position=p
+  return empty
  if not cache.has(code): cache[code]=load("res://assets/"+code+".glb")
  var obj=cache[code].instantiate()
  add_child(obj)
@@ -221,6 +228,7 @@ func play(obj,clip,loop=true,rate=1.):
   a.play(clip,.115,1.)
 func setup():
  add_child(solidity)
+ add_child(exploration)
  solidity.setup(self)
  add_child(surface_life)
  surface_life.setup(self)
@@ -288,6 +296,7 @@ func setup():
   zone=preload("res://biomes.gd").new()
   zone.setup(self,chapter)
  else:
+  exploration.plan(self)
   apply_atmosphere()
   var sky:=Sky.new()
   sky.radiance_size=Sky.RADIANCE_SIZE_32
@@ -308,6 +317,7 @@ func setup():
   ambience()
  camps()
  creatures()
+ exploration.build()
  if sector==8:
   prop("E028",at(0.,145.,-.15),1.27)
   glint(at(0.,145.,1.61),Vector2.ONE*4.,Color("ffd678") if not zone else Color(zone.cfg[11]),.76)
@@ -584,6 +594,7 @@ func flora():
   var u=absf(x-brook(t))
   if u<.95 or (sector==1 and absf(t-32.)<1.1 and x<0.): continue
   var p=at(x,t,-.032)
+  if exploration.reserved(p,.12): continue
   if gap<1.03 or (t>117. and absf(x)<5.86):
    if i%2: rocks.append(xf(p,Vector3(r(.03,.145),r(.03,.065),r(.04,.13)),r(0.,TAU)))
    continue
@@ -749,6 +760,7 @@ const LAYOUTS=[
  [["E027",-3.21,4.3,.95],["E027",3.21,4.3,.95],["E025",0.,3.34,1.27]]
 ]
 func in_camp(t,side):
+ if exploration.reserve_side(t,side): return true
  for j in stops.size():
   if absf(t-stops[j])<6.4 and side==camp_side(j): return true
  return false

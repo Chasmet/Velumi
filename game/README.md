@@ -1,6 +1,6 @@
 # VELUMI · Le Souffle des Bois
 
-Version Android ARM64 0.5.2 (APK expérimental) de Sync 30 Numérique. Les dix chapitres comportent chacun huit secteurs de 145 mètres, soit 11,6 km de progression sur leur axe longitudinal. Elle tourne hors ligne. Seules les mises à jour utilisent Internet.
+Version Android ARM64 0.5.0 (APK expérimental) de Sync 30 Numérique. Les dix chapitres comportent chacun huit secteurs de 145 mètres, soit 11,6 km de progression sur leur axe longitudinal. Elle tourne hors ligne. Seules les mises à jour utilisent Internet.
 
 ## Jouer
 
@@ -39,22 +39,9 @@ Les GLB du catalogue VELUMI, la cape, le deltaplane et les compositions de cette
 - Variations des effets de pas, contournement local, réaction visuelle de chute (pas encore un ragdoll articulé).
 - Le paquet APK, le système d’installation et les formats de sauvegarde restent inchangés. Tous les tests graphiques et thermiques restent à valider sur téléphone.
 
+## APK Test 0.5.3 (Godot 4.9-dev1)
 
-## Fluidité et graphismes (APK Test 4.9, version 0.5.1)
-
-Les modes Économique et Élevé adaptent la résolution 3D selon la durée des images. Les commandes gardent leur résolution. Le mode Ultra utilise la résolution native et le MSAA 2×. Le menu de pause suspend le rendu du monde.
-
-Le jeu regroupe les planches du pont, anime la cascade et allège les arbres et les cailloux. Les feuillages changent de niveau de détail avec la distance. Les textures identiques des modèles sont partagées dans la copie d’export. Les déplacements de la faune, les traces et les commandes tactiles demandent moins de calculs.
-
-Les tests pacing_check, hud_layers et trace_integrity couvrent les nouvelles optimisations. Le script route_bench mesure le temps CPU de 5 400 pas de simulation dans les chapitres 1, 2 et 6. Il ne mesure pas les images par seconde sur téléphone.
-
-
-## Anticrénelage et stabilité visuelle (APK Test 4.9, version 0.5.2)
-
-- MSAA 2× dans les modes Économique et Élevé, 4× en Ultra, selon les capacités du GPU. Un filtre directionnel de contours s'applique à la scène 3D seulement.
-- Résolution liée à la taille physique de l'écran, avec limites de 840, 1080 et 1440 pixels en largeur (Économique, Élevé, Ultra). Les trois modes adaptent ensuite leur résolution à la durée des images, avec hystérésis et sans désactiver l'anticrénelage. Les commandes et textes restent indépendants.
-- Filtrage anisotrope, mipmaps, atténuation des détails des normales lointaines et filtrage des détails procéduraux de l'eau, des traces, du sable et des planches. Ombres directionnelles adoucies avec mélange des cascades.
-- Interpolation physique du héros et de la caméra, remise à zéro lors des téléportations.
-- Tests supplémentaires dans tests/aa_edges.gd (captures d'un motif oblique et référence suréchantillonnée) et tests/render_walk.gd (trois qualités et dix chapitres). Les essais de rendu par logiciel ne mesurent pas les performances sur un téléphone Android.
-
-Validation de la campagne en 0.5.2 : 10 chapitres, 80 secteurs, 69 307 étapes, aucune reprise. Contrôles de collision, sauvegarde/migration, traces, HUD, réglages et parcours réussis. APK direct ARM64 signé avec le certificat permanent Preview49.
+- Text and dialogue languages FR / EN / ES are independently selectable. The same 720 original Play voice lines are loaded on demand; the background audio ducks during speech. No Play billing code or entitlement restrictions are included in this personal APK.
+- Native climbable ladder and rocky grips, stamina, climbing/descending, jump release, walkable summits, enterable cabins, persistent optional objects. Sites are selected per sector, with supported platforms in the lava region.
+- Old save format 2 preserved; new exploration fields are optional and prior checkpoints inside new geometry migrate to the nearby safe route.
+- Tests: exploration.gd, exploration_view.gd, campaign.gd, physical_world.gd.

@@ -1,0 +1,2230 @@
+{
+  "Nouvelle partie": [
+    "New game",
+    "Nueva partida"
+  ],
+  "Chapitre %d · Secteur %d/8": [
+    "Chapter %d · Sector %d/8",
+    "Capítulo %d · Sector %d/8"
+  ],
+  "Épilogue  ·  Elyr sauvé": [
+    "Epilogue  ·  Elyr saved",
+    "Epílogo  ·  Elyr salvado"
+  ],
+  "Partie reprise": [
+    "Game resumed",
+    "Partida reanudada"
+  ],
+  "Sauvegarde de sécurité impossible. Vérifie l’espace libre.": [
+    "Backup failed. Check free space.",
+    "No se pudo hacer una copia. Comprueba el espacio libre."
+  ],
+  "Le sentier des ": [
+    "The path of the ",
+    "El sendero de "
+  ],
+  "Frappe deux fois le lien qui me retient. Je te suivrai. La sentinelle bloque encore le passage vers le refuge.": [
+    "Strike my bonds twice. I'll follow you. The sentinel still blocks the path to shelter.",
+    "Golpea dos veces mis ataduras. Te seguiré. El centinela aún bloquea el paso al refugio."
+  ],
+  "Brise les liens": [
+    "Break the bonds",
+    "Rompe las ataduras"
+  ],
+  "Vaincs la sentinelle": [
+    "Defeat the sentinel",
+    "Vence al centinela"
+  ],
+  "Rejoins le refuge": [
+    "Reach the shelter",
+    "Llega al refugio"
+  ],
+  "Pour le reste de cette région, préfères-tu des frappes plus fortes ou une protection contre les coups ?": [
+    "For the rest of this region, would you prefer stronger strikes or protection against damage?",
+    "Para el resto de esta región, ¿prefieres golpes más fuertes o protección contra el daño?"
+  ],
+  "Éveille le prisme": [
+    "Awaken the prism",
+    "Despierta el prisma"
+  ],
+  "Accorde le second": [
+    "Tune the second",
+    "Afina el segundo"
+  ],
+  "Scelle le dernier": [
+    "Seal the last",
+    "Sella el último"
+  ],
+  "Récupère la clé du guet. Une fois les deux sceaux ouverts, ": [
+    "Retrieve the watchtower key. After opening both seals, ",
+    "Recupera la llave de vigilancia. Tras abrir ambos sellos, "
+  ],
+  " viendra à ta rencontre.": [
+    " will come to meet you.",
+    " vendrá a tu encuentro."
+  ],
+  "Trouve la clé": [
+    "Find the key",
+    "Encuentra la llave"
+  ],
+  "Force le premier sceau": [
+    "Break the first seal",
+    "Fuerza el primer sello"
+  ],
+  "Éveille ": [
+    "Awaken ",
+    "Despierta a "
+  ],
+  "Pour cette traversée, je peux masquer tes pas ou doubler l’expérience gagnée au combat. À toi de choisir.": [
+    "For this crossing I can hide your footsteps or double combat experience. You choose.",
+    "Para este viaje puedo ocultar tus pasos o duplicar la experiencia de combate. Tú eliges."
+  ],
+  "Dès que tu pars, le temps compte. Atteins les trois repères en moins de 50 secondes pour le bonus. Tu peux aussi aller à ton rythme.": [
+    "The timer starts when you leave. Reach all three markers in under 50 seconds for a bonus, or take your time.",
+    "El tiempo empieza al salir. Llega a las tres marcas en menos de 50 segundos para la bonificación, o ve a tu ritmo."
+  ],
+  "Plane dans l’anneau": [
+    "Glide through the ring",
+    "Planea por el anillo"
+  ],
+  "Saute vers la balise": [
+    "Jump to the beacon",
+    "Salta hacia la baliza"
+  ],
+  "Passe la ligne en vol": [
+    "Fly across the finish",
+    "Cruza la meta en vuelo"
+  ],
+  "Neutralise les patrouilles aux trois postes. Une fois chaque poste dégagé, utilise Agir pour allumer son feu.": [
+    "Defeat the patrols at all three posts. Once each post is clear, use Interact to light its fire.",
+    "Derrota a las patrullas de los tres puestos. Cuando cada puesto esté libre, usa Interactuar para encender su fuego."
+  ],
+  "Délivre l’avant-poste": [
+    "Free the outpost",
+    "Libera el puesto avanzado"
+  ],
+  "Défends la tour": [
+    "Defend the tower",
+    "Defiende la torre"
+  ],
+  "Libère le dernier feu": [
+    "Free the last fire",
+    "Libera el último fuego"
+  ],
+  "Libère les trois verrous. Saute quand le cercle rouge se resserre. Garde des baies pour le combat contre ": [
+    "Open the three locks. Jump when the red circle closes in. Save berries for the battle against ",
+    "Abre los tres cierres. Salta cuando se cierre el círculo rojo. Guarda bayas para luchar contra "
+  ],
+  "Dissipe la brume": [
+    "Dispel the mist",
+    "Disipa la niebla"
+  ],
+  "Brise le verrou": [
+    "Break the lock",
+    "Rompe el cierre"
+  ],
+  "Ouvre le sanctuaire": [
+    "Open the sanctuary",
+    "Abre el santuario"
+  ],
+  "Défie les éclaireurs": [
+    "Challenge the scouts",
+    "Desafía a los exploradores"
+  ],
+  "Brise leur bannière": [
+    "Break their banner",
+    "Rompe su estandarte"
+  ],
+  "Défie la garde": [
+    "Challenge the guard",
+    "Desafía a la guardia"
+  ],
+  "Dérobe le message": [
+    "Steal the message",
+    "Roba el mensaje"
+  ],
+  "Vole la clé": [
+    "Steal the key",
+    "Roba la llave"
+  ],
+  "Dépose le secret": [
+    "Deliver the secret",
+    "Entrega el secreto"
+  ],
+  "Échec de la sauvegarde": [
+    "Save failed",
+    "Error al guardar"
+  ],
+  "Partie sauvegardée": [
+    "Game saved",
+    "Partida guardada"
+  ],
+  "Force  +5": [
+    "Strength +5",
+    "Fuerza +5"
+  ],
+  "Protection  20 %": [
+    "Protection 20 %",
+    "Protección 20 %"
+  ],
+  "Pas feutrés": [
+    "Silent steps",
+    "Pasos sigilosos"
+  ],
+  "Combat  ·  XP ×2": [
+    "Combat · XP ×2",
+    "Combate · XP ×2"
+  ],
+  "Chaque frappe gagne 5 points": [
+    "Each strike gains 5 points",
+    "Cada golpe gana 5 puntos"
+  ],
+  "Dégâts reçus réduits de 20 %": [
+    "Damage taken reduced by 20 %",
+    "Daño recibido reducido un 20 %"
+  ],
+  "Évite les patrouilles en restant à distance": [
+    "Avoid patrols by keeping your distance",
+    "Evita las patrullas manteniendo la distancia"
+  ],
+  "Expérience doublée au combat": [
+    "Double combat experience",
+    "Experiencia de combate duplicada"
+  ],
+  "Le chrono démarre !": [
+    "The timer starts!",
+    "¡El tiempo empieza!"
+  ],
+  "Suis le losange doré": [
+    "Follow the golden diamond",
+    "Sigue el rombo dorado"
+  ],
+  "Coffre  ·  +35 XP  ·  2 baies  ·  +22 vie": [
+    "Chest · +35 XP · 2 berries · +22 health",
+    "Cofre · +35 XP · 2 bayas · +22 vida"
+  ],
+  "Point de talent gagné  ·  Journal > Talents": [
+    "Talent point earned · Journal > Talents",
+    "Punto de talento ganado · Diario > Talentos"
+  ],
+  "Élixir préparé  ·  +45 vie": [
+    "Elixir brewed · +45 health",
+    "Elixir preparado · +45 vida"
+  ],
+  "Retour au dernier refuge": [
+    "Back to the last shelter",
+    "Vuelta al último refugio"
+  ],
+  "Une nouvelle aventure commence": [
+    "A new adventure begins",
+    "Comienza una nueva aventura"
+  ],
+  "Reprends ton souffle": [
+    "Catch your breath",
+    "Recupera el aliento"
+  ],
+  "Rapproche-toi du repère doré": [
+    "Approach the golden marker",
+    "Acércate a la marca dorada"
+  ],
+  "Entre dans le bassin pour plonger": [
+    "Enter the pool to dive",
+    "Entra en la poza para bucear"
+  ],
+  "Attends ": [
+    "Wait for ",
+    "Espera a "
+  ],
+  "Bats la sentinelle du poste": [
+    "Defeat the post sentinel",
+    "Derrota al centinela del puesto"
+  ],
+  "Frappe le cristal  ·  %d/%d": [
+    "Strike the crystal · %d/%d",
+    "Golpea el cristal · %d/%d"
+  ],
+  "Saute, puis touche Planer près de l’anneau": [
+    "Jump, then tap Glide near the ring",
+    "Salta y pulsa Planear cerca del anillo"
+  ],
+  "Saute sous la fleur puis touche Agir": [
+    "Jump under the flower, then tap Interact",
+    "Salta bajo la flor y pulsa Interactuar"
+  ],
+  "Épreuve réussie  •  %d / 3": [
+    "Trial complete • %d / 3",
+    "Prueba superada • %d / 3"
+  ],
+  "Course  ·  %.1f s   •   Record %.1f s": [
+    "Race · %.1f s • Record %.1f s",
+    "Carrera · %.1f s • Récord %.1f s"
+  ],
+  " t’accompagne jusqu’au refuge": [
+    " follows you to shelter",
+    " te acompaña al refugio"
+  ],
+  " est à l’abri !": [
+    " is safe!",
+    " está a salvo"
+  ],
+  "Frappe %s pour briser la brume": [
+    "Strike %s to break the mist",
+    "Golpea a %s para romper la niebla"
+  ],
+  "Résonance  ·  %d / %s": [
+    "Resonance · %d / %s",
+    "Resonancia · %d / %s"
+  ],
+  "Attends que Sablune ressorte": [
+    "Wait for Sablune to emerge",
+    "Espera a que Sablune reaparezca"
+  ],
+  "Umbrelith  ·  Forme %d / 3": [
+    "Umbrelith · Form %d / 3",
+    "Umbrelith · Forma %d / 3"
+  ],
+  "%s est libre !": [
+    "%s is free!",
+    "¡%s está libre!"
+  ],
+  "Attention à la lave": [
+    "Watch out for lava",
+    "Cuidado con la lava"
+  ],
+  "Retour sur la corniche": [
+    "Back to the ledge",
+    "Vuelta a la cornisa"
+  ],
+  "Baie de lune  ·  Soin dans le journal": [
+    "Moonberry · Heal in the journal",
+    "Baya lunar · Cura en el diario"
+  ],
+  "Quête annexe terminée  ·  +15 XP": [
+    "Side quest complete · +15 XP",
+    "Misión secundaria completada · +15 XP"
+  ],
+  "Attaque à courte portée  •  saute pour esquiver": [
+    "Close-range attack • jump to dodge",
+    "Ataque a corta distancia • salta para esquivar"
+  ],
+  "Deux touches sur Saut pour planer": [
+    "Tap Jump twice to glide",
+    "Pulsa Saltar dos veces para planear"
+  ],
+  "Touche Vue pour retrouver ": [
+    "Tap View to find ",
+    "Pulsa Vista para encontrar a "
+  ],
+  "Retrouve ": [
+    "Find ",
+    "Encuentra a "
+  ],
+  "  ·  Forme %d/3": [
+    " · Form %d/3",
+    " · Forma %d/3"
+  ],
+  "  ·  Brise la brume": [
+    " · Dispel the mist",
+    " · Disipa la niebla"
+  ],
+  "Rejoins ": [
+    "Reach ",
+    "Llega a "
+  ],
+  "Rallume le sanctuaire": [
+    "Relight the sanctuary",
+    "Reenciende el santuario"
+  ],
+  "Franchis le passage": [
+    "Cross the passage",
+    "Cruza el paso"
+  ],
+  "Rejoins le pont": [
+    "Reach the bridge",
+    "Llega al puente"
+  ],
+  "Retraverse le pont": [
+    "Cross the bridge again",
+    "Vuelve a cruzar el puente"
+  ],
+  "Saute et plane dans l’anneau": [
+    "Jump and glide through the ring",
+    "Salta y planea por el anillo"
+  ],
+  "Attaque  ·  %d/2": [
+    "Attack · %d/2",
+    "Ataca · %d/2"
+  ],
+  "Attaque  ·  %d/3": [
+    "Attack · %d/3",
+    "Ataca · %d/3"
+  ],
+  "Saute vers la lueur": [
+    "Jump toward the glow",
+    "Salta hacia el brillo"
+  ],
+  "Attaque la sentinelle": [
+    "Attack the sentinel",
+    "Ataca al centinela"
+  ],
+  "Agir  ·  Libère le poste": [
+    "Interact · Free the post",
+    "Interactuar · Libera el puesto"
+  ],
+  "Agir  ·  Plonger": [
+    "Interact · Dive",
+    "Interactuar · Bucear"
+  ],
+  "Agir  ·  Parler à ": [
+    "Interact · Talk to ",
+    "Interactuar · Hablar con "
+  ],
+  "Agir  ·  ": [
+    "Interact · ",
+    "Interactuar · "
+  ],
+  "Sanctuaire restauré": [
+    "Sanctuary restored",
+    "Santuario restaurado"
+  ],
+  "Agir  ·  Ouvre le coffre": [
+    "Interact · Open chest",
+    "Interactuar · Abre el cofre"
+  ],
+  "%d/4 · Cueillir quatre baies de lune": [
+    "%d/4 · Gather four moonberries",
+    "%d/4 · Recoge cuatro bayas lunares"
+  ],
+  "%d/3 · Repousser trois sentinelles": [
+    "%d/3 · Drive back three sentinels",
+    "%d/3 · Repele a tres centinelas"
+  ],
+  "%d/1 · Fabriquer un élixir de soin": [
+    "%d/1 · Brew a healing elixir",
+    "%d/1 · Prepara un elixir curativo"
+  ],
+  "%d/1 · Planer sur quatre mètres": [
+    "%d/1 · Glide four meters",
+    "%d/1 · Planea cuatro metros"
+  ],
+  "Replier": [
+    "Fold",
+    "Plegar"
+  ],
+  "Planer": [
+    "Glide",
+    "Planear"
+  ],
+  "Saut": [
+    "Jump",
+    "Saltar"
+  ],
+  "Détente": [
+    "Relaxed",
+    "Relajado"
+  ],
+  "Aventure": [
+    "Adventure",
+    "Aventura"
+  ],
+  "Expert": [
+    "Expert",
+    "Experto"
+  ],
+  "%d adversaires vaincus   ·   %d coffres ouverts": [
+    "%d opponents defeated · %d chests opened",
+    "%d enemigos vencidos · %d cofres abiertos"
+  ],
+  "Secteur %d/8": [
+    "Sector %d/8",
+    "Sector %d/8"
+  ],
+  "NIV.": [
+    "LVL",
+    "NIV."
+  ],
+  "Objectif %d/3": [
+    "Objective %d/3",
+    "Objetivo %d/3"
+  ],
+  "Course": [
+    "Run",
+    "Correr"
+  ],
+  "Agir": [
+    "Interact",
+    "Interactuar"
+  ],
+  "Attaque": [
+    "Attack",
+    "Ataque"
+  ],
+  "Vue": [
+    "View",
+    "Vista"
+  ],
+  "Déplacer": [
+    "Move",
+    "Mover"
+  ],
+  "Difficulté": [
+    "Difficulty",
+    "Dificultad"
+  ],
+  "Reprendre l’aventure": [
+    "Resume adventure",
+    "Reanudar aventura"
+  ],
+  "Commencer l’aventure": [
+    "Begin adventure",
+    "Comenzar aventura"
+  ],
+  "Mes sauvegardes": [
+    "My saved games",
+    "Mis partidas guardadas"
+  ],
+  "Partie %d": [
+    "Game %d",
+    "Partida %d"
+  ],
+  "Réglages": [
+    "Settings",
+    "Ajustes"
+  ],
+  "Crédits": [
+    "Credits",
+    "Créditos"
+  ],
+  "Version ": [
+    "Version ",
+    "Versión "
+  ],
+  "Oui": [
+    "Yes",
+    "Sí"
+  ],
+  "Non": [
+    "No",
+    "No"
+  ],
+  "Annuler": [
+    "Cancel",
+    "Cancelar"
+  ],
+  "Retour": [
+    "Back",
+    "Volver"
+  ],
+  "Journal": [
+    "Journal",
+    "Diario"
+  ],
+  "Chapitre %d  ·  %s": [
+    "Chapter %d · %s",
+    "Capítulo %d · %s"
+  ],
+  "Quêtes annexes": [
+    "Side quests",
+    "Misiones secundarias"
+  ],
+  "À découvrir": [
+    "Undiscovered",
+    "Por descubrir"
+  ],
+  "%d ressource%s": [
+    "%d resource%s",
+    "%d recurso%s"
+  ],
+  "Vie  %d / 100": [
+    "Health %d / 100",
+    "Vida %d / 100"
+  ],
+  "Fabrique un soin avec 2 ressources.": [
+    "Make a healing potion with 2 resources.",
+    "Prepara una cura con 2 recursos."
+  ],
+  "Ta vie est au maximum.": [
+    "Your health is full.",
+    "Tu vida está al máximo."
+  ],
+  "Il te faut 2 ressources pour te soigner.": [
+    "You need 2 resources to heal.",
+    "Necesitas 2 recursos para curarte."
+  ],
+  "Créer un soin": [
+    "Craft a potion",
+    "Crear una cura"
+  ],
+  "Talents": [
+    "Talents",
+    "Talentos"
+  ],
+  "Le Souffle des Bois": [
+    "The Breath of the Woods",
+    "El Aliento del Bosque"
+  ],
+  "Chapitre %d terminé": [
+    "Chapter %d complete",
+    "Capítulo %d completado"
+  ],
+  "Pause": [
+    "Pause",
+    "Pausa"
+  ],
+  "Souffle épuisé": [
+    "Out of breath",
+    "Sin aliento"
+  ],
+  "Continuer": [
+    "Continue",
+    "Continuar"
+  ],
+  "Repartir du début et remplacer ta sauvegarde ?": [
+    "Start over and replace your save?",
+    "¿Empezar de nuevo y sustituir tu partida?"
+  ],
+  "Recommencer": [
+    "Restart",
+    "Reiniciar"
+  ],
+  "Son activé": [
+    "Sound on",
+    "Sonido activado"
+  ],
+  "Son coupé": [
+    "Sound off",
+    "Sonido desactivado"
+  ],
+  "Sauvegarder": [
+    "Save",
+    "Guardar"
+  ],
+  "Accueil": [
+    "Home",
+    "Inicio"
+  ],
+  "Reprendre": [
+    "Resume",
+    "Reanudar"
+  ],
+  "Glisse sur le paysage pour tourner la caméra.": [
+    "Drag across the landscape to turn the camera.",
+    "Desliza sobre el paisaje para girar la cámara."
+  ],
+  "Un jeu de Sync 30 Numérique": [
+    "A game by Sync 30 Numérique",
+    "Un juego de Sync 30 Numérique"
+  ],
+  "Moteur Godot   ·   Textures Poly Haven": [
+    "Godot engine · Poly Haven textures",
+    "Motor Godot · Texturas Poly Haven"
+  ],
+  "Merci d’avoir fait ce chemin avec Veloluni.": [
+    "Thank you for sharing Veloluni's journey.",
+    "Gracias por recorrer este camino con Veloluni."
+  ],
+  "La brume t’a surpris. Retrouve ton souffle et retourne dans la clairière.": [
+    "The mist caught you off guard. Catch your breath and return to the clearing.",
+    "La niebla te sorprendió. Recupera el aliento y vuelve al claro."
+  ],
+  "Réessayer": [
+    "Try again",
+    "Reintentar"
+  ],
+  "Revenir au premier chapitre avec tes talents et ton expérience ? La nouvelle aventure remplacera cet épilogue.": [
+    "Return to chapter one with your talents and experience? The new journey will replace this epilogue.",
+    "¿Volver al primer capítulo con tus talentos y experiencia? La nueva aventura sustituirá este epílogo."
+  ],
+  "Rejouer": [
+    "Play again",
+    "Volver a jugar"
+  ],
+  "La lumière traverse de nouveau la canopée. Le chemin s’ouvre devant Veloluni.": [
+    "Light shines through the canopy again. The path opens before Veloluni.",
+    "La luz vuelve a atravesar las copas. El camino se abre ante Veloluni."
+  ],
+  "Épilogue": [
+    "Epilogue",
+    "Epílogo"
+  ],
+  "Rejouer +": [
+    "New game +",
+    "Nueva partida +"
+  ],
+  "Chapitre %d sur 10": [
+    "Chapter %d of 10",
+    "Capítulo %d de 10"
+  ],
+  "Chapitre suivant": [
+    "Next chapter",
+    "Siguiente capítulo"
+  ],
+  "Puissance": [
+    "Power",
+    "Poder"
+  ],
+  "Souffle": [
+    "Breath",
+    "Aliento"
+  ],
+  "Cœur": [
+    "Heart",
+    "Corazón"
+  ],
+  "+2 dégâts par rang": [
+    "+2 damage per rank",
+    "+2 daño por rango"
+  ],
+  "Récupération d’endurance +15 % par rang": [
+    "Stamina recovery +15 % per rank",
+    "Recuperación de resistencia +15 % por rango"
+  ],
+  "−8 % de dégâts reçus par rang": [
+    "−8 % damage taken per rank",
+    "−8 % de daño recibido por rango"
+  ],
+  "%d points disponibles": [
+    "%d points available",
+    "%d puntos disponibles"
+  ],
+  "1 point disponible": [
+    "1 point available",
+    "1 punto disponible"
+  ],
+  "Aucun point disponible": [
+    "No points available",
+    "Sin puntos disponibles"
+  ],
+  "Améliorer": [
+    "Upgrade",
+    "Mejorar"
+  ],
+  "Rang max.": [
+    "Max rank",
+    "Rango máximo"
+  ],
+  "Chaque rang coûte 1 point.": [
+    "Each rank costs 1 point.",
+    "Cada rango cuesta 1 punto."
+  ],
+  "CHAPITRE  %02d": [
+    "CHAPTER %02d",
+    "CAPÍTULO %02d"
+  ],
+  "Chargement…": [
+    "Loading…",
+    "Cargando…"
+  ],
+  "Carte": [
+    "Map",
+    "Mapa"
+  ],
+  "Ennemis  ·  %d": [
+    "Enemies · %d",
+    "Enemigos · %d"
+  ],
+  "Coffres  ·  %d": [
+    "Chests · %d",
+    "Cofres · %d"
+  ],
+  "Sentier": [
+    "Path",
+    "Sendero"
+  ],
+  "Langue": [
+    "Language",
+    "Idioma"
+  ],
+  "Voix": [
+    "Voice",
+    "Voces"
+  ],
+  "Restaurer mon achat": [
+    "Restore purchase",
+    "Restaurar compra"
+  ],
+  "L’aventure continue": [
+    "The adventure continues",
+    "La aventura continúa"
+  ],
+  "Premier chapitre gratuit. Débloque les neuf chapitres suivants en un seul achat, sans abonnement.": [
+    "First chapter free. Unlock the next nine chapters with one purchase, no subscription.",
+    "Primer capítulo gratis. Desbloquea los nueve siguientes con una sola compra, sin suscripción."
+  ],
+  "Débloquer le jeu complet": [
+    "Unlock the full game",
+    "Desbloquear el juego completo"
+  ],
+  "Plus tard": [
+    "Later",
+    "Más tarde"
+  ],
+  "Connexion à Google Play…": [
+    "Connecting to Google Play…",
+    "Conectando con Google Play…"
+  ],
+  "Clé de validation indisponible.": [
+    "Verification key unavailable.",
+    "Clave de verificación no disponible."
+  ],
+  "Paiement Google Play indisponible.": [
+    "Google Play billing unavailable.",
+    "Pagos de Google Play no disponibles."
+  ],
+  "Connexion interrompue. Réessaie.": [
+    "Connection lost. Try again.",
+    "Conexión interrumpida. Reintenta."
+  ],
+  "Jeu complet déverrouillé.": [
+    "Full game unlocked.",
+    "Juego completo desbloqueado."
+  ],
+  "Achat unique · jeu complet": [
+    "One-time purchase · full game",
+    "Compra única · juego completo"
+  ],
+  "Produit Google Play non disponible.": [
+    "Google Play product unavailable.",
+    "Producto de Google Play no disponible."
+  ],
+  "Achat non effectué. Réessaie.": [
+    "Purchase not completed. Try again.",
+    "Compra no realizada. Reintenta."
+  ],
+  "Validation de l’achat…": [
+    "Verifying purchase…",
+    "Verificando compra…"
+  ],
+  "Vérification indisponible. Réessaie.": [
+    "Verification unavailable. Try again.",
+    "Verificación no disponible. Reintenta."
+  ],
+  "Paiement en attente.": [
+    "Payment pending.",
+    "Pago pendiente."
+  ],
+  "Aucun achat du jeu complet trouvé.": [
+    "No full game purchase found.",
+    "No se encontró la compra del juego completo."
+  ],
+  "Achat annulé.": [
+    "Purchase cancelled.",
+    "Compra cancelada."
+  ],
+  "Validation de l’achat à réessayer.": [
+    "Retry purchase verification.",
+    "Reintenta verificar la compra."
+  ],
+  "L’Éveil des Racines": [
+    "Awakening of the Roots",
+    "El despertar de las raíces"
+  ],
+  "Veloluni ! La brume a emprisonné le cœur de Bramor, notre gardien. Trois graines de lumière peuvent l’apaiser.": [
+    "Veloluni! The mist has trapped the heart of Bramor, our guardian. Three seeds of light can soothe him.",
+    "¡Veloluni! La niebla ha atrapado el corazón de Bramor, nuestro guardián. Tres semillas de luz pueden calmarlo."
+  ],
+  "La première brille près des maisons. Franchis le pont pour la deuxième, puis remonte jusqu’à l’arche. Approche-toi et touche Agir.": [
+    "The first shines near the houses. Cross the bridge for the second, then head up to the arch. Approach it and tap Interact.",
+    "La primera brilla cerca de las casas. Cruza el puente para la segunda y sube hasta el arco. Acércate y pulsa Interactuar."
+  ],
+  "Face aux ronces, utilise Attaque. Saute quand le cercle rouge se resserre. En l’air, touche Planer pour ouvrir ta voile.": [
+    "Use Attack against the brambles. Jump when the red circle closes in. In the air, tap Glide to open your sail.",
+    "Usa Ataque contra las zarzas. Salta cuando se cierre el círculo rojo. En el aire, pulsa Planear para abrir tu vela."
+  ],
+  "Bramor dénoue les racines. Un filet d’eau remonte le courant, comme pour t’appeler.": [
+    "Bramor untangles the roots. A trickle of water flows upstream, as though calling you.",
+    "Bramor desenreda las raíces. Un hilo de agua remonta la corriente, como si te llamara."
+  ],
+  "Graine du hameau": [
+    "Hamlet seed",
+    "Semilla de la aldea"
+  ],
+  "Graine de la cascade": [
+    "Waterfall seed",
+    "Semilla de la cascada"
+  ],
+  "Graine des cimes": [
+    "Treetop seed",
+    "Semilla de las copas"
+  ],
+  "graines": [
+    "seeds",
+    "semillas"
+  ],
+  "Les Eaux de Nérive": [
+    "The Waters of Nérive",
+    "Las aguas de Nérive"
+  ],
+  "Je sais ce que tu as suivi. L’eau garde la mémoire de tout ce qu’elle touche. Écoute les bulles sous la surface.": [
+    "I know what you followed. Water remembers everything it touches. Listen to the bubbles beneath the surface.",
+    "Sé lo que has seguido. El agua recuerda todo lo que toca. Escucha las burbujas bajo la superficie."
+  ],
+  "Entre dans chaque bassin et utilise Agir pour plonger. Le courant te poussera de côté, garde le cap.": [
+    "Enter each pool and use Interact to dive. The current will push you sideways; hold your course.",
+    "Entra en cada poza y usa Interactuar para bucear. La corriente te empujará; mantén el rumbo."
+  ],
+  "Délivre Nacreon. Quand sa vague approche, saute ou sors du cercle. Les cristaux de la rive te serviront à fabriquer un soin.": [
+    "Free Nacreon. When his wave approaches, jump or leave the circle. Use the shore crystals to craft a healing potion.",
+    "Libera a Nacreon. Cuando se acerque su ola, salta o sal del círculo. Los cristales de la orilla sirven para preparar una cura."
+  ],
+  "Un coquillage libère un souffle chaud. Au loin, les ailes d’Aérovyr déchirent les nuages.": [
+    "A shell releases a warm breath. Far away, Aérovyr's wings tear through the clouds.",
+    "Una concha libera un aliento cálido. A lo lejos, las alas de Aérovyr rasgan las nubes."
+  ],
+  "Perle de l’estuaire": [
+    "Estuary pearl",
+    "Perla del estuario"
+  ],
+  "Mémoire immergée": [
+    "Sunken memory",
+    "Memoria sumergida"
+  ],
+  "Perle du reflux": [
+    "Ebb pearl",
+    "Perla de la bajamar"
+  ],
+  "perles": [
+    "pearls",
+    "perlas"
+  ],
+  "Les Cimes d’Oréal": [
+    "The Peaks of Oréal",
+    "Las cumbres de Oréal"
+  ],
+  "On n’entend plus les cloches. Les vents ont emporté leurs battants. Ta voile pourrait les rattraper.": [
+    "The bells are silent. Winds carried away their clappers. Your sail could catch them.",
+    "Ya no se oyen las campanas. El viento se llevó sus badajos. Tu vela podría alcanzarlos."
+  ],
+  "Saute et touche Planer. Passe dans les anneaux dorés en vol pour ranimer les cloches. L’air des cimes te portera.": [
+    "Jump and tap Glide. Fly through the golden rings to awaken the bells. The mountain air will carry you.",
+    "Salta y pulsa Planear. Vuela por los anillos dorados para reanimar las campanas. El aire de las cumbres te llevará."
+  ],
+  "Aérovyr fond sur sa cible. Une fois son cercle apparu, décale-toi avant qu’il ne frappe.": [
+    "Aérovyr swoops onto his target. Once his circle appears, move aside before he strikes.",
+    "Aérovyr se abalanza sobre su objetivo. Cuando aparezca su círculo, apártate antes de que golpee."
+  ],
+  "Le dernier coup de cloche fend la falaise. Un écho répond sous la montagne.": [
+    "The last toll splits the cliff. An echo answers beneath the mountain.",
+    "El último toque de campana parte el acantilado. Un eco responde bajo la montaña."
+  ],
+  "Arceau des rafales": [
+    "Gust arch",
+    "Arco de las ráfagas"
+  ],
+  "Arceau d’altitude": [
+    "High arch",
+    "Arco de altura"
+  ],
+  "Arceau du levant": [
+    "Dawn arch",
+    "Arco del amanecer"
+  ],
+  "cloches": [
+    "bells",
+    "campanas"
+  ],
+  "Cavernes de Sylve": [
+    "Caverns of Sylve",
+    "Cavernas de Sylve"
+  ],
+  "Litharion a fermé les failles. Pour l’atteindre, retrouve le chant des pierres dans la pénombre.": [
+    "Litharion sealed the fissures. To reach him, find the song of the stones in the twilight.",
+    "Litharion cerró las grietas. Para llegar a él, encuentra el canto de las piedras en la penumbra."
+  ],
+  "Près des cristaux, frappe deux fois, puis utilise Agir sur le prisme central. Frappe trois fois la dernière géode.": [
+    "Strike twice near the crystals, then use Interact on the central prism. Strike the last geode three times.",
+    "Golpea dos veces junto a los cristales y usa Interactuar en el prisma central. Golpea tres veces la última geoda."
+  ],
+  "Une fois réveillé, le gardien frappe deux fois de suite. Économise tes sauts pour la seconde onde.": [
+    "Once awakened, the guardian strikes twice in a row. Save your jumps for the second wave.",
+    "Al despertar, el guardián golpea dos veces seguidas. Reserva tus saltos para la segunda onda."
+  ],
+  "Les cristaux répondent à ta voix. Tu reconnais dans leur refrain la mélodie des dunes.": [
+    "The crystals answer your voice. You recognize the melody of the dunes in their refrain.",
+    "Los cristales responden a tu voz. Reconoces en su estribillo la melodía de las dunas."
+  ],
+  "Accorde le quartz": [
+    "Tune the quartz",
+    "Afina el cuarzo"
+  ],
+  "Oriente le prisme": [
+    "Align the prism",
+    "Orienta el prisma"
+  ],
+  "Fais vibrer la géode": [
+    "Resonate the geode",
+    "Haz vibrar la geoda"
+  ],
+  "échos": [
+    "echoes",
+    "ecos"
+  ],
+  "Le Désert des Chants": [
+    "The Desert of Songs",
+    "El desierto de los cantos"
+  ],
+  "À chaque tempête, le chemin du puits se déplace. Les voyageurs suivent trois constellations gravées sur les pierres.": [
+    "Every storm shifts the path to the well. Travelers follow three constellations carved into stones.",
+    "Cada tormenta desplaza el camino al pozo. Los viajeros siguen tres constelaciones grabadas en las piedras."
+  ],
+  "Lis le premier cadran, puis suis la boussole vers la dune du sud. Reviens vers le nord pour retrouver le puits.": [
+    "Read the first dial, then follow the compass to the southern dune. Return north to find the well.",
+    "Lee el primer cuadrante y sigue la brújula hacia la duna del sur. Vuelve al norte para encontrar el pozo."
+  ],
+  "La course fatigue vite sur le sable. Sablune se dissimule entre deux assauts. Frappe quand elle remonte.": [
+    "Running on sand quickly tires you. Sablune hides between attacks. Strike when she emerges.",
+    "Correr sobre arena cansa rápido. Sablune se esconde entre ataques. Golpea cuando reaparezca."
+  ],
+  "Le puits de Sablune déborde. Au fond de l’eau, une étoile gelée te montre le nord.": [
+    "Sablune's well overflows. At the bottom, a frozen star points north.",
+    "El pozo de Sablune se desborda. En el fondo, una estrella helada señala el norte."
+  ],
+  "Lis le cadran du vent": [
+    "Read the wind dial",
+    "Lee el cuadrante del viento"
+  ],
+  "Retourne à la dune sud": [
+    "Return to the south dune",
+    "Vuelve a la duna sur"
+  ],
+  "Rouvre le puits": [
+    "Reopen the well",
+    "Reabre el pozo"
+  ],
+  "étoiles": [
+    "stars",
+    "estrellas"
+  ],
+  "Royaume des Neiges": [
+    "Kingdom of Snow",
+    "Reino de las nieves"
+  ],
+  "Le feu du refuge a pâli. Sous la glace, les lueurs bleues sont les dernières braises de l’hiver.": [
+    "The shelter's fire has faded. Beneath the ice, blue glimmers are the last embers of winter.",
+    "El fuego del refugio se ha apagado. Bajo el hielo, las luces azules son las últimas brasas del invierno."
+  ],
+  "Prends une braise, élimine la sentinelle et rallume le brasier en hauteur. Sur la glace, relâche le joystick plus tôt.": [
+    "Take an ember, defeat the sentinel and relight the high brazier. On ice, release the joystick sooner.",
+    "Toma una brasa, derrota al centinela y reenciende el brasero elevado. En el hielo, suelta antes el joystick."
+  ],
+  "Givremorne balaie le sol de sa trompe. Garde assez d’élan pour t’échapper quand il lève la tête.": [
+    "Givremorne sweeps the ground with his trunk. Keep enough momentum to escape when he raises his head.",
+    "Givremorne barre el suelo con su trompa. Conserva impulso para escapar cuando levante la cabeza."
+  ],
+  "La glace se fend dans un long soupir. Le dégel emporte une graine jusqu’au marais.": [
+    "The ice cracks with a long sigh. The thaw carries a seed to the marsh.",
+    "El hielo se agrieta con un largo suspiro. El deshielo lleva una semilla al pantano."
+  ],
+  "Recueille la braise": [
+    "Collect the ember",
+    "Recoge la brasa"
+  ],
+  "Dégage le col": [
+    "Clear the pass",
+    "Despeja el paso"
+  ],
+  "Rallume le brasier": [
+    "Relight the brazier",
+    "Reenciende el brasero"
+  ],
+  "braises": [
+    "embers",
+    "brasas"
+  ],
+  "Marais Lumineux": [
+    "Glowing Marsh",
+    "Pantano luminoso"
+  ],
+  "Les lanternes se sont tues. Sous la boue, trois plantes attendent que quelqu’un les aide à respirer.": [
+    "The lanterns have gone dark. Beneath the mud, three plants await someone to help them breathe.",
+    "Las linternas se han apagado. Bajo el barro, tres plantas esperan que alguien las ayude a respirar."
+  ],
+  "Utilise Agir près des fleurs. La boue ralentit tes pas. Saute pour atteindre la dernière corolle suspendue.": [
+    "Use Interact near the flowers. Mud slows your steps. Jump to reach the final hanging blossom.",
+    "Usa Interactuar junto a las flores. El barro ralentiza tus pasos. Salta para alcanzar la última corola suspendida."
+  ],
+  "Les spores de Myrk te repoussent. Reviens dans son dos quand il reprend son souffle.": [
+    "Myrk's spores push you back. Get behind him while he catches his breath.",
+    "Las esporas de Myrk te empujan. Ponte a su espalda mientras recupera el aliento."
+  ],
+  "Un nuage de pollen dessine une route entre les volcans. La nuit reprend ses couleurs.": [
+    "A cloud of pollen draws a route between the volcanoes. The night regains its colors.",
+    "Una nube de polen dibuja una ruta entre los volcanes. La noche recupera sus colores."
+  ],
+  "Éveille le lotus": [
+    "Awaken the lotus",
+    "Despierta el loto"
+  ],
+  "Ouvre le calice": [
+    "Open the calyx",
+    "Abre el cáliz"
+  ],
+  "Touche la fleur en saut": [
+    "Jump to touch the flower",
+    "Salta para tocar la flor"
+  ],
+  "fleurs": [
+    "flowers",
+    "flores"
+  ],
+  "Terres Ardentes": [
+    "Burning Lands",
+    "Tierras ardientes"
+  ],
+  "Trois soupapes retiennent la chaleur des forges. Le métal se déforme et la lave remonte par les fissures.": [
+    "Three valves hold the forges' heat. Metal warps and lava rises through the cracks.",
+    "Tres válvulas retienen el calor de las forjas. El metal se deforma y la lava sube por las grietas."
+  ],
+  "Frappe les verrous, puis tourne la vanne centrale avec Agir. Reste sur la pierre sombre pour éviter la lave.": [
+    "Strike the locks, then turn the central valve using Interact. Stay on dark stone to avoid lava.",
+    "Golpea los cierres y gira la válvula central con Interactuar. Quédate sobre la piedra oscura para evitar la lava."
+  ],
+  "Ignorak gagne en force quand il s’échauffe. Garde tes distances quand il prépare le second choc.": [
+    "Ignorak grows stronger as he heats up. Keep your distance when he prepares the second blow.",
+    "Ignorak gana fuerza al calentarse. Mantén la distancia cuando prepare el segundo impacto."
+  ],
+  "La vapeur d’Ignorak soulève les îles. Le ciel vient de s’ouvrir.": [
+    "Ignorak's steam raises the islands. The sky has opened.",
+    "El vapor de Ignorak eleva las islas. El cielo acaba de abrirse."
+  ],
+  "Tourne la vanne": [
+    "Turn the valve",
+    "Gira la válvula"
+  ],
+  "Libère le conduit": [
+    "Clear the conduit",
+    "Libera el conducto"
+  ],
+  "vannes": [
+    "valves",
+    "válvulas"
+  ],
+  "Archipel des Nuages": [
+    "Cloud Archipelago",
+    "Archipiélago de las nubes"
+  ],
+  "Plus personne ne sait pourquoi ces îles flottent. Les oiseaux évitent désormais le ciel autour d’Orvane.": [
+    "No one knows why these islands float anymore. Birds now avoid the sky around Orvane.",
+    "Ya nadie sabe por qué flotan estas islas. Las aves evitan el cielo alrededor de Orvane."
+  ],
+  "Traverse les deux anneaux avec ta voile, puis atterris près de la balise. Si tu tombes, tu reviens sur une île.": [
+    "Glide through both rings, then land near the beacon. If you fall, you'll return to an island.",
+    "Planea por los dos anillos y aterriza cerca de la baliza. Si caes, volverás a una isla."
+  ],
+  "Orvane déplace son cercle au dernier moment. Prépare ton saut et ne te laisse pas repousser vers le vide.": [
+    "Orvane moves his circle at the last moment. Prepare your jump and don't let him push you into the void.",
+    "Orvane mueve su círculo en el último instante. Prepara el salto y evita que te empuje al vacío."
+  ],
+  "Une à une, les îles s’inclinent vers le centre d’Elyr. Une voix prononce ton nom.": [
+    "One by one, the islands tilt toward Elyr's center. A voice speaks your name.",
+    "Una a una, las islas se inclinan hacia el centro de Elyr. Una voz pronuncia tu nombre."
+  ],
+  "Traverse la brise": [
+    "Cross the breeze",
+    "Cruza la brisa"
+  ],
+  "Plane vers l’îlot": [
+    "Glide to the islet",
+    "Planea hacia el islote"
+  ],
+  "Ancre la balise": [
+    "Anchor the beacon",
+    "Ancla la baliza"
+  ],
+  "balises": [
+    "beacons",
+    "balizas"
+  ],
+  "Cœur d’Elyr": [
+    "Heart of Elyr",
+    "Corazón de Elyr"
+  ],
+  "La brume est le souvenir de la peur des gardiens. Elle s’appelle Umbrelith. N’essaie pas de la détruire.": [
+    "The mist is the memory of the guardians' fear. Its name is Umbrelith. Do not try to destroy it.",
+    "La niebla es el recuerdo del miedo de los guardianes. Se llama Umbrelith. No intentes destruirla."
+  ],
+  "Rappelle-lui la terre, le vent et la lumière. Brise le sceau, traverse l’anneau en vol puis touche la dernière flamme.": [
+    "Remind it of earth, wind and light. Break the seal, fly through the ring and touch the last flame.",
+    "Recuérdale la tierra, el viento y la luz. Rompe el sello, atraviesa el anillo en vuelo y toca la última llama."
+  ],
+  "Umbrelith prendra trois formes. Quand il recule, approche-toi et recommence. Au sanctuaire, rends-lui son nom.": [
+    "Umbrelith will take three forms. When he retreats, approach and try again. At the sanctuary, return his name to him.",
+    "Umbrelith tomará tres formas. Cuando retroceda, acércate y vuelve a intentarlo. En el santuario, devuélvele su nombre."
+  ],
+  "Umbrelith ouvre les yeux. Le monde n’a plus peur de son ombre. Dans les bois, Maelor t’attend sous la première arche.": [
+    "Umbrelith opens his eyes. The world no longer fears its shadow. In the woods, Maelor awaits beneath the first arch.",
+    "Umbrelith abre los ojos. El mundo ya no teme a su sombra. En el bosque, Maelor te espera bajo el primer arco."
+  ],
+  "Brise le sceau": [
+    "Break the seal",
+    "Rompe el sello"
+  ],
+  "Rappelle le vent": [
+    "Recall the wind",
+    "Recuerda el viento"
+  ],
+  "Porte la lumière": [
+    "Carry the light",
+    "Lleva la luz"
+  ],
+  "souvenirs": [
+    "memories",
+    "recuerdos"
+  ],
+  "La souche creuse": [
+    "The hollow stump",
+    "El tocón hueco"
+  ],
+  "Psst, Veloluni ! C’est moi, Corvyn. Ces chaînes m’ont pris au piège quand j’ai voulu cacher les graines.": [
+    "Psst, Veloluni! It's me, Corvyn. These chains trapped me when I tried to hide the seeds.",
+    "¡Psst, Veloluni! Soy Corvyn. Estas cadenas me atraparon cuando intentaba esconder las semillas."
+  ],
+  "Brise les maillons, puis débarrasse-nous de la sentinelle. Je te suivrai jusqu’à l’abri.": [
+    "Break the links, then get rid of the sentinel. I'll follow you to shelter.",
+    "Rompe los eslabones y líbranos del centinela. Te seguiré hasta el refugio."
+  ],
+  "Les prismes de sève": [
+    "Sap prisms",
+    "Los prismas de savia"
+  ],
+  "Corvyn m’a raconté ton exploit. Je peux donner à tes poings la force du chêne ou à ta peau son écorce.": [
+    "Corvyn told me of your feat. I can give your fists the strength of oak or your skin its bark.",
+    "Corvyn me contó tu hazaña. Puedo dar a tus puños la fuerza del roble o a tu piel su corteza."
+  ],
+  "Le don tiendra jusqu’au bout de ces bois. Frappe ensuite les prismes pour que la sève circule à nouveau.": [
+    "The gift will last through these woods. Then strike the prisms so the sap flows again.",
+    "El don durará hasta el final del bosque. Golpea los prismas para que vuelva a circular la savia."
+  ],
+  "Le vieux verger": [
+    "The old orchard",
+    "El viejo huerto"
+  ],
+  "On grimpait sur les épaules de Sylvarche pour cueillir les pommes. La brume lui fait voir des loups partout.": [
+    "We used to climb onto Sylvarche's shoulders to pick apples. The mist makes him see wolves everywhere.",
+    "Subíamos a los hombros de Sylvarche para recoger manzanas. La niebla le hace ver lobos por todas partes."
+  ],
+  "Quand il lève ses branches, sors de sa portée. Reviens frapper juste après le choc, entre ses racines.": [
+    "When he raises his branches, get out of reach. Strike between his roots just after the impact.",
+    "Cuando levante sus ramas, sal de su alcance. Vuelve a golpear entre sus raíces justo después del impacto."
+  ],
+  "La sente des loirs": [
+    "The dormice trail",
+    "La senda de los lirones"
+  ],
+  "Regarde ces petites empreintes. Même les loirs ont trouvé un passage qui évite les patrouilles.": [
+    "Look at those tiny tracks. Even the dormice found a way around the patrols.",
+    "Mira esas huellas pequeñas. Hasta los lirones encontraron un paso que evita las patrullas."
+  ],
+  "Tu peux filer sans bruit ou affronter les ronces. Chaque combat remporté te donnera de l’expérience.": [
+    "You can slip by quietly or fight the brambles. Each victory earns experience.",
+    "Puedes pasar sin ruido o combatir las zarzas. Cada victoria te dará experiencia."
+  ],
+  "Le saut du mulot": [
+    "The field mouse leap",
+    "El salto del ratón"
+  ],
+  "On faisait la course ici, Bramor et moi. Avec ses grandes jambes, il gagnait toujours. Jusqu’au jour où j’ai plané !": [
+    "Bramor and I used to race here. His long legs always won, until the day I glided!",
+    "Bramor y yo corríamos aquí. Con sus largas piernas siempre ganaba, ¡hasta el día que planeé!"
+  ],
+  "Prends ton élan, saute et déploie ta voile. Tu peux viser un bon temps ou simplement profiter du vol.": [
+    "Build up speed, jump and open your sail. Aim for a good time or simply enjoy the flight.",
+    "Toma impulso, salta y despliega tu vela. Puedes buscar un buen tiempo o disfrutar del vuelo."
+  ],
+  "Les trois futaies": [
+    "The three groves",
+    "Los tres bosquecillos"
+  ],
+  "Les trois postes du verger sont aux mains de la brume. Leurs guetteurs empêchent nos familles de rentrer.": [
+    "The orchard's three posts are held by mist. Their sentries keep our families from returning.",
+    "Los tres puestos del huerto están en manos de la niebla. Sus vigías impiden que vuelvan nuestras familias."
+  ],
+  "Libère chaque poste en chassant les occupants. Je veux entendre les enfants courir sur les feuilles ce soir.": [
+    "Free each post by driving out its occupants. I want to hear children running on the leaves tonight.",
+    "Libera cada puesto expulsando a sus ocupantes. Quiero oír a los niños correr sobre las hojas esta noche."
+  ],
+  "La clairière mère": [
+    "The mother clearing",
+    "El claro madre"
+  ],
+  "J’ai reconnu le pas de Bramor sous nos pieds. Trois verrous le séparent encore des graines que tu portes.": [
+    "I recognized Bramor's footsteps beneath us. Three locks still separate him from the seeds you carry.",
+    "Reconocí los pasos de Bramor bajo nosotros. Tres cierres aún lo separan de las semillas que llevas."
+  ],
+  "Ouvre les trois verrous et va l’apaiser. S’il lève ses racines, saute au moment où le cercle se referme.": [
+    "Open all three locks and soothe him. If he raises his roots, jump when the circle closes.",
+    "Abre los tres cierres y cálmalo. Si levanta sus raíces, salta cuando se cierre el círculo."
+  ],
+  "La crique muette": [
+    "The silent cove",
+    "La cala silenciosa"
+  ],
+  "Nymara, c’est mon nom. Je le répète depuis que ces chaînes ont commencé à me voler mes souvenirs.": [
+    "My name is Nymara. I've been repeating it since these chains began stealing my memories.",
+    "Me llamo Nymara. Lo repito desde que estas cadenas empezaron a robar mis recuerdos."
+  ],
+  "Détache-moi et terrasse la sentinelle. Guide-moi jusqu’à l’abri avant que j’oublie le visage de ma mère.": [
+    "Free me and defeat the sentinel. Guide me to safety before I forget my mother's face.",
+    "Libérame y derrota al centinela. Guíame al refugio antes de que olvide el rostro de mi madre."
+  ],
+  "Les prismes bleus": [
+    "The blue prisms",
+    "Los prismas azules"
+  ],
+  "La mer m’a confié deux dons. La marée donne de la force à tes coups et la nacre protège des blessures.": [
+    "The sea entrusted me with two gifts. The tide strengthens your strikes and mother-of-pearl protects you from harm.",
+    "El mar me confió dos dones. La marea fortalece tus golpes y el nácar protege de las heridas."
+  ],
+  "Tu garderas ton don jusqu’à notre départ de Nérive. Éprouve-le en frappant les prismes pleins d’écume.": [
+    "Your gift will last until we leave Nérive. Test it by striking the foam-filled prisms.",
+    "Conservarás el don hasta que salgamos de Nérive. Pruébalo golpeando los prismas llenos de espuma."
+  ],
+  "La cloche de mer": [
+    "The sea bell",
+    "La campana del mar"
+  ],
+  "La chanson que tu entends sous les vagues, ma mère me la chantait. Nerivelle en a gardé les dernières notes.": [
+    "My mother sang the song you hear beneath the waves. Nerivelle has kept the last notes.",
+    "Mi madre cantaba esa canción que oyes bajo las olas. Nerivelle ha conservado las últimas notas."
+  ],
+  "Attention à ses tentacules ! Dès que sa cloche se gonfle, recule et attends la fin de la décharge.": [
+    "Watch her tentacles! As soon as her bell swells, step back and wait for the discharge to end.",
+    "¡Cuidado con sus tentáculos! Cuando se hinche su campana, retrocede y espera que termine la descarga."
+  ],
+  "Le banc des épaves": [
+    "The shipwreck shoal",
+    "El banco de naufragios"
+  ],
+  "La marée basse a découvert un chemin entre les épaves. Un pas prudent te fera passer sous leur nez.": [
+    "Low tide revealed a path between the wrecks. A careful step will take you right past them.",
+    "La marea baja descubrió un camino entre los naufragios. Si avanzas con cuidado, pasarás sin que te vean."
+  ],
+  "Tu peux aussi défier ceux qui gardent la côte. Tu gagneras de l’expérience à chaque victoire.": [
+    "You can also challenge those guarding the coast. Each victory earns experience.",
+    "También puedes desafiar a quienes vigilan la costa. Ganarás experiencia con cada victoria."
+  ],
+  "Le vol des embruns": [
+    "Flight over the spray",
+    "El vuelo sobre la espuma"
+  ],
+  "Je me souviens du premier vers ! Ma mère le fredonnait en courant sur la grève, les bras ouverts.": [
+    "I remember the first verse! Mother hummed it as she ran along the shore, arms open.",
+    "¡Recuerdo el primer verso! Mi madre lo tarareaba corriendo por la playa con los brazos abiertos."
+  ],
+  "Cours, saute et laisse ta voile te porter au-dessus des embruns. Le temps compte seulement si tu le souhaites.": [
+    "Run, jump and let your sail carry you above the spray. The timer only matters if you want it to.",
+    "Corre, salta y deja que tu vela te lleve sobre la espuma. El tiempo solo importa si tú quieres."
+  ],
+  "Les vigies du sel": [
+    "Salt watchtowers",
+    "Las atalayas de sal"
+  ],
+  "Trois vigies surveillaient autrefois les tempêtes. Les créatures qui les occupent égarent maintenant les barques.": [
+    "Three watchtowers once watched for storms. The creatures now occupying them lead boats astray.",
+    "Tres atalayas vigilaban las tormentas. Las criaturas que las ocupan ahora desvían las barcas."
+  ],
+  "Reprends ces trois postes pour que les pêcheurs distinguent enfin la côte au milieu des vagues.": [
+    "Recapture all three posts so fishers can finally see the coast among the waves.",
+    "Recupera los tres puestos para que los pescadores distingan por fin la costa entre las olas."
+  ],
+  "La chambre des marées": [
+    "The tide chamber",
+    "La cámara de las mareas"
+  ],
+  "Le refrain est revenu en entier. Nacreon le reprend derrière les trois verrous, d’une voix qui tremble.": [
+    "The whole refrain has returned. Nacreon repeats it behind three locks, his voice trembling.",
+    "Ha vuelto todo el estribillo. Nacreon lo repite tras los tres cierres con voz temblorosa."
+  ],
+  "Brise les verrous, puis rejoins-le. Passe au-dessus de sa vague ou quitte le cercle avant qu’elle déferle.": [
+    "Break the locks and reach him. Jump over his wave or leave the circle before it breaks.",
+    "Rompe los cierres y llega hasta él. Salta por encima de su ola o sal del círculo antes de que rompa."
+  ],
+  "Le nid renversé": [
+    "The overturned nest",
+    "El nido volcado"
+  ],
+  "Hé, là-haut ! Piprel, courrier des cimes, à ton service. Enfin, si tu arrives à casser ces chaînes.": [
+    "Hey, up there! Piprel, mountain courier, at your service—if you can break these chains.",
+    "¡Eh, ahí arriba! Piprel, mensajero de las cumbres, a tu servicio, si consigues romper estas cadenas."
+  ],
+  "Bats la sentinelle et conduis-moi à l’abri. J’ai une lettre pour Garruk qui ne doit surtout pas s’envoler.": [
+    "Defeat the sentinel and lead me to shelter. I have a letter for Garruk that must not blow away.",
+    "Derrota al centinela y llévame al refugio. Tengo una carta para Garruk que no puede salir volando."
+  ],
+  "Les éclats du col": [
+    "Shards of the pass",
+    "Los fragmentos del paso"
+  ],
+  "La lettre de Piprel porte le sceau des sonneurs. Ils t’accordent la poigne du faucon ou la garde de ses ailes.": [
+    "Piprel's letter bears the bellringers' seal. They grant you a falcon's grip or its wings' protection.",
+    "La carta de Piprel lleva el sello de los campaneros. Te conceden la garra del halcón o la protección de sus alas."
+  ],
+  "Ce pouvoir durera jusqu’à la fin de la traversée. Fais sonner les prismes à coups de poing pour ouvrir la voie.": [
+    "This power lasts through the crossing. Make the prisms ring with your fists to open the way.",
+    "El poder durará hasta el final del cruce. Haz sonar los prismas con tus puños para abrir el camino."
+  ],
+  "L’aile de pierre": [
+    "The stone wing",
+    "El ala de piedra"
+  ],
+  "Je reconnaîtrais cette ombre entre mille ! Mantavol m’a pris trois sacoches et une botte depuis hier.": [
+    "I'd recognize that shadow anywhere! Mantavol has taken three satchels and a boot from me since yesterday.",
+    "¡Reconocería esa sombra en cualquier parte! Mantavol me ha quitado tres bolsas y una bota desde ayer."
+  ],
+  "Guette son plongeon. Écarte-toi de sa trajectoire, puis profite du virage pour passer à l’attaque.": [
+    "Watch for his dive. Move out of his path, then attack while he turns.",
+    "Vigila su picado. Apártate de su trayectoria y ataca mientras gira."
+  ],
+  "Le lacet des aigles": [
+    "The eagle switchback",
+    "La curva de las águilas"
+  ],
+  "Le vent couvre le bruit de tes pas sur ce lacet. Tu peux traverser la ligne des guetteurs en toute discrétion.": [
+    "The wind hides your footsteps on this bend. You can quietly pass the sentries' line.",
+    "El viento oculta tus pasos en esta curva. Puedes atravesar la línea de vigías sin ruido."
+  ],
+  "Si tu veux éprouver ton courage, livre bataille. Tes victoires t’apporteront de l’expérience pour la suite.": [
+    "If you want to test your courage, fight. Victories will earn experience for the road ahead.",
+    "Si quieres probar tu valor, combate. Tus victorias te darán experiencia para el camino."
+  ],
+  "Le courrier du ciel": [
+    "The sky courier",
+    "El correo del cielo"
+  ],
+  "D’habitude je livre le courrier par ici. Je cours jusqu’au bord, je saute et je laisse la voile faire le reste.": [
+    "I usually deliver mail here. I run to the edge, jump and let the sail do the rest.",
+    "Suelo repartir el correo por aquí. Corro hasta el borde, salto y dejo que la vela haga el resto."
+  ],
+  "Qui sait, tu battras peut-être mon temps ! Rien ne presse, tant que tu arrives de l’autre côté.": [
+    "Maybe you'll beat my time! There's no rush, as long as you reach the other side.",
+    "¡Tal vez superes mi tiempo! No hay prisa con tal de llegar al otro lado."
+  ],
+  "Les tours du levant": [
+    "The eastern towers",
+    "Las torres del este"
+  ],
+  "Les trois postes des sonneurs ont été pris. De là, les intrus repèrent chaque messager qui quitte le village.": [
+    "The bellringers' three posts were taken. Intruders can spot every messenger leaving the village.",
+    "Tomaron los tres puestos de los campaneros. Los intrusos ven a cada mensajero que sale del pueblo."
+  ],
+  "Déloge les intrus de chaque tour. Quand les trois postes seront libres, les cloches pourront se répondre.": [
+    "Drive intruders from each tower. When all three are free, the bells can answer each other.",
+    "Expulsa a los intrusos de cada torre. Cuando los tres puestos estén libres, las campanas podrán responderse."
+  ],
+  "Le perchoir royal": [
+    "The royal perch",
+    "La percha real"
+  ],
+  "La lettre disait qu’Aérovyr tournait en rond depuis que les cloches se taisent. Trois verrous le retiennent ici.": [
+    "The letter said Aérovyr has been circling since the bells fell silent. Three locks hold him here.",
+    "La carta decía que Aérovyr daba vueltas desde que callaron las campanas. Tres cierres lo retienen aquí."
+  ],
+  "Fais-les céder et approche-toi. Quand son ombre tombe sur toi, décale-toi vite avant le coup de serre.": [
+    "Break them and approach. When his shadow falls on you, move aside quickly before his talons strike.",
+    "Rompe los cierres y acércate. Cuando su sombra caiga sobre ti, apártate antes del golpe de garra."
+  ],
+  "La fosse aux voix": [
+    "The pit of voices",
+    "La fosa de las voces"
+  ],
+  "Je suis Oryvan, le tailleur de pierre. Tu as entendu mon appel ? L’écho le répète depuis que je suis enchaîné.": [
+    "I'm Oryvan, the stonemason. Did you hear my call? The echo has repeated it since I was chained.",
+    "Soy Oryvan, el cantero. ¿Oíste mi llamada? El eco la repite desde que me encadenaron."
+  ],
+  "Casse mes liens et neutralise la sentinelle. Je te suivrai jusqu’à l’abri, loin de cette voix qui imite la mienne.": [
+    "Break my bonds and neutralize the sentinel. I'll follow you to shelter, away from the voice that mimics mine.",
+    "Rompe mis ataduras y neutraliza al centinela. Te seguiré al refugio, lejos de la voz que imita la mía."
+  ],
+  "La taille du quartz": [
+    "The quartz cut",
+    "La talla del cuarzo"
+  ],
+  "Je peux accorder tes coups au chant du quartz ou faire vibrer autour de toi une coque de cristal.": [
+    "I can tune your strikes to the quartz's song or make a shell of crystal resonate around you.",
+    "Puedo afinar tus golpes con el canto del cuarzo o hacer vibrar una coraza de cristal a tu alrededor."
+  ],
+  "Cette résonance t’accompagnera jusqu’à la sortie des cavernes. À présent, frappe les prismes pour les éveiller.": [
+    "This resonance will last until we leave the caverns. Now strike the prisms to awaken them.",
+    "La resonancia te acompañará hasta salir de las cavernas. Golpea los prismas para despertarlos."
+  ],
+  "Le puits de l’écho": [
+    "The echo well",
+    "El pozo del eco"
+  ],
+  "Voilà le voleur de voix ! Resonark garde un éclat de chaque cri au creux de son anneau de pierre.": [
+    "There's the thief of voices! Resonark keeps a shard of each cry inside his stone ring.",
+    "¡Ahí está el ladrón de voces! Resonark guarda un fragmento de cada grito dentro de su anillo de piedra."
+  ],
+  "Quand les éclats se rapprochent, il prépare un choc. Laisse passer l’onde avant de lui rendre le coup.": [
+    "When the shards draw together, he's preparing a shock. Let the wave pass before striking back.",
+    "Cuando se acerquen los fragmentos, prepara un impacto. Deja pasar la onda y contraataca."
+  ],
+  "La galerie sourde": [
+    "The soundless gallery",
+    "La galería sorda"
+  ],
+  "Dans cette galerie, la pierre absorbe les bruits de pas. C’est le moment de contourner les gardes en silence.": [
+    "In this gallery, stone absorbs footsteps. Now is the time to slip past the guards in silence.",
+    "En esta galería la piedra absorbe los pasos. Es el momento de rodear a los guardias en silencio."
+  ],
+  "Tu peux préférer le fracas du combat. Chaque adversaire vaincu te vaudra un peu plus d’expérience.": [
+    "Or you may prefer the crash of combat. Every opponent defeated earns extra experience.",
+    "O quizá prefieras el estruendo del combate. Cada rival vencido te dará algo más de experiencia."
+  ],
+  "Le gouffre chantant": [
+    "The singing chasm",
+    "La sima que canta"
+  ],
+  "J’entends mon rire pour la première fois depuis des jours ! Voyons si ton vol sait faire chanter cette voûte.": [
+    "I heard my laughter for the first time in days! Let's see if your flight can make this vault sing.",
+    "¡Oigo mi risa por primera vez en días! Veamos si tu vuelo hace cantar esta bóveda."
+  ],
+  "Élance-toi en courant, saute et ouvre ta voile. Si le défi du chrono te tente, essaie de devancer ton écho.": [
+    "Run, jump and open your sail. If the race tempts you, try to outrun your echo.",
+    "Corre, salta y abre tu vela. Si te tienta el cronómetro, intenta adelantar a tu eco."
+  ],
+  "Les feux de mine": [
+    "Mine lights",
+    "Los fuegos de la mina"
+  ],
+  "Trois postes de mineurs sont tombés. Les occupants étouffent la lueur des cristaux sous la poussière.": [
+    "Three miners' posts have fallen. Intruders smother the crystals' light under dust.",
+    "Han caído tres puestos mineros. Los ocupantes ahogan la luz de los cristales bajo el polvo."
+  ],
+  "Chasse les intrus des trois postes et nos équipes pourront enfin remonter à la surface sans se perdre.": [
+    "Drive the intruders from all three posts so our crews can return to the surface without getting lost.",
+    "Expulsa a los intrusos de los tres puestos para que los equipos vuelvan a la superficie sin perderse."
+  ],
+  "La nef de cristal": [
+    "The crystal nave",
+    "La nave de cristal"
+  ],
+  "Écoute cette note grave. Litharion appelle depuis le fond de la nef. Trois verrous retiennent encore son chant.": [
+    "Listen to that deep note. Litharion calls from the end of the nave. Three locks still hold his song.",
+    "Escucha esa nota grave. Litharion llama desde el fondo de la nave. Tres cierres retienen su canto."
+  ],
+  "Brise-les et rejoins le gardien. Au premier choc, garde assez de souffle pour sauter par-dessus le second.": [
+    "Break them and reach the guardian. After the first shock, save enough breath to jump over the second.",
+    "Rompe los cierres y llega al guardián. Tras el primer impacto, guarda aliento para saltar sobre el segundo."
+  ],
+  "La halte enfouie": [
+    "The buried rest stop",
+    "La parada enterrada"
+  ],
+  "Je m’appelle Tortelis. Je gardais le dernier seau d’eau de la caravane quand ces chaînes ont surgi du sable.": [
+    "I'm Tortelis. I was guarding the caravan's last bucket of water when chains rose from the sand.",
+    "Soy Tortelis. Vigilaba el último cubo de agua de la caravana cuando surgieron cadenas de la arena."
+  ],
+  "Libère-moi et chasse la sentinelle. Je resterai dans tes traces jusqu’à l’abri pour que la tempête nous épargne.": [
+    "Free me and chase off the sentinel. I'll follow your tracks to shelter so the storm spares us.",
+    "Libérame y ahuyenta al centinela. Seguiré tus huellas hasta el refugio para que la tormenta nos perdone."
+  ],
+  "Les miroirs du vent": [
+    "Mirrors of wind",
+    "Los espejos del viento"
+  ],
+  "Les étoiles que tu as lues sur les pierres peuvent affermir ta frappe ou te couvrir d’une armure de sable.": [
+    "The stars you read on the stones can strengthen your strikes or cover you in armor of sand.",
+    "Las estrellas que leíste en las piedras pueden fortalecer tus golpes o cubrirte con una armadura de arena."
+  ],
+  "Leur effet cessera à la sortie du désert. Frappe les prismes avant que le vent n’efface nos traces.": [
+    "Their effect ends when we leave the desert. Strike the prisms before wind erases our tracks.",
+    "Su efecto termina al salir del desierto. Golpea los prismas antes de que el viento borre nuestras huellas."
+  ],
+  "Le croissant pâle": [
+    "The pale crescent",
+    "El creciente pálido"
+  ],
+  "Tu vois ces deux lames au-dessus de la dune ? Sablomante s’y cache chaque fois qu’une caravane approche.": [
+    "See those two blades above the dune? Sablomante hides there whenever a caravan approaches.",
+    "¿Ves esas dos cuchillas sobre la duna? Sablomante se esconde allí cuando se acerca una caravana."
+  ],
+  "Quand ses pattes se replient, elle va bondir. Gagne le côté du sentier et frappe dès qu’elle touche terre.": [
+    "When it folds its legs, it's about to leap. Move to the side of the path and strike when it lands.",
+    "Cuando repliegue las patas, va a saltar. Apártate del sendero y golpea al tocar tierra."
+  ],
+  "Le défilé ocre": [
+    "The ochre pass",
+    "El desfiladero ocre"
+  ],
+  "Ici, tes traces disparaissent derrière toi. Tu peux te faufiler entre les patrouilles à la faveur du vent.": [
+    "Your tracks vanish behind you here. Use the wind to slip between patrols.",
+    "Aquí tus huellas desaparecen tras de ti. Aprovecha el viento para colarte entre las patrullas."
+  ],
+  "Il y a de l’expérience à gagner si tu choisis de combattre. Surveille ton souffle dans le sable profond.": [
+    "There is experience to gain if you choose to fight. Watch your stamina in deep sand.",
+    "Puedes ganar experiencia si decides luchar. Cuida tu aliento en la arena profunda."
+  ],
+  "La crête des voiles": [
+    "The sail ridge",
+    "La cresta de las velas"
+  ],
+  "Une course sur les dunes, ça te dit ? J’ai vu des enfants parcourir la moitié de cette crête sans toucher le sol.": [
+    "Fancy a race on the dunes? I've seen children cross half this ridge without touching the ground.",
+    "¿Te apetece una carrera en las dunas? He visto niños recorrer media cresta sin tocar el suelo."
+  ],
+  "Cours jusqu’au sommet, saute et plane sur la pente. Le chronomètre est là pour les amateurs de records.": [
+    "Run to the top, jump and glide down the slope. The timer is there for record seekers.",
+    "Corre a la cima, salta y planea por la pendiente. El cronómetro está para los amantes de los récords."
+  ],
+  "Les relais de soif": [
+    "The thirsty stations",
+    "Los puestos de la sed"
+  ],
+  "Les voyageurs faisaient boire leurs montures aux trois postes du puits. Aujourd’hui, les pillards y montent la garde.": [
+    "Travelers watered their mounts at the well's three posts. Today raiders guard them.",
+    "Los viajeros daban de beber a sus monturas en los tres puestos del pozo. Hoy los saqueadores los vigilan."
+  ],
+  "Libère nos trois relais. Tortelis a déjà réparti le peu d’eau qui restait entre les plus petits.": [
+    "Free our three stations. Tortelis has already shared the little water left among the youngest.",
+    "Libera nuestros tres puestos. Tortelis ya repartió la poca agua restante entre los más pequeños."
+  ],
+  "La dune du puits": [
+    "The well dune",
+    "La duna del pozo"
+  ],
+  "Trois verrous couvrent la bouche du puits. J’entends Sablune tourner sous le sable chaque fois que je m’approche.": [
+    "Three locks cover the well's mouth. I hear Sablune circling beneath the sand whenever I approach.",
+    "Tres cierres cubren la boca del pozo. Oigo a Sablune girar bajo la arena cada vez que me acerco."
+  ],
+  "Fais sauter ces verrous, puis guette la gardienne. Attends qu’elle remonte pour la toucher sans t’épuiser.": [
+    "Break the locks, then watch the guardian. Wait for her to surface so you can strike without tiring yourself.",
+    "Rompe los cierres y vigila a la guardiana. Espera a que salga para golpearla sin agotarte."
+  ],
+  "Le refuge blanc": [
+    "The white shelter",
+    "El refugio blanco"
+  ],
+  "Veloluni, par ici ! C’est Serevane. En voulant sauver les couvertures du refuge, je me suis fait enchaîner.": [
+    "Veloluni, over here! It's Serevane. I was chained while trying to save the shelter's blankets.",
+    "¡Veloluni, por aquí! Soy Serevane. Me encadenaron cuando intentaba salvar las mantas del refugio."
+  ],
+  "Brise mes chaînes et repousse la sentinelle. Reste devant moi jusqu’à l’abri, je ne sens presque plus mes pieds.": [
+    "Break my chains and drive back the sentinel. Stay ahead of me until shelter; I can barely feel my feet.",
+    "Rompe mis cadenas y repele al centinela. Ve delante hasta el refugio, casi no siento los pies."
+  ],
+  "Les facettes du gel": [
+    "Facets of frost",
+    "Las facetas del hielo"
+  ],
+  "Une braise serrée dans ton poing renforce tes coups. Près de ton cœur, elle te protège des assauts.": [
+    "An ember held in your fist strengthens your strikes. Near your heart, it protects you from attacks.",
+    "Una brasa en tu puño fortalece tus golpes. Cerca del corazón, te protege de los ataques."
+  ],
+  "Elle te servira jusqu’à la fin de notre route dans les neiges. Frappe les prismes pour fendre leur gangue de glace.": [
+    "It will help until we leave the snow. Strike the prisms to crack their icy shells.",
+    "Te servirá hasta el final de la nieve. Golpea los prismas para romper su capa de hielo."
+  ],
+  "Le col des défenses": [
+    "The tusk pass",
+    "El paso de los colmillos"
+  ],
+  "Frimadonte portait nos réserves chaque hiver. Tu peux encore voir un fil de ma couverture autour de sa défense.": [
+    "Frimadonte carried our supplies each winter. You can still see a thread from my blanket on his tusk.",
+    "Frimadonte llevaba nuestras provisiones cada invierno. Aún puedes ver un hilo de mi manta en su colmillo."
+  ],
+  "Quand il baisse la tête, sa charge est proche. Décale-toi assez tôt pour ne pas glisser sous ses pattes.": [
+    "When he lowers his head, a charge is coming. Move aside early so you don't slide beneath his feet.",
+    "Cuando baje la cabeza, va a embestir. Apártate pronto para no deslizarte bajo sus patas."
+  ],
+  "Le pas feutré": [
+    "The silent step",
+    "El paso sigiloso"
+  ],
+  "La neige fraîche étouffe les pas, même ceux d’Ondar, et crois-moi, mes bottes font un bruit terrible.": [
+    "Fresh snow muffles footsteps, even Ondar's—and believe me, my boots make a terrible noise.",
+    "La nieve fresca amortigua los pasos, hasta los de Ondar, y créeme, mis botas hacen un ruido terrible."
+  ],
+  "Passe en douce ou défie les créatures du col. Si tu te bats, tes victoires te rapporteront de l’expérience.": [
+    "Slip past or challenge the creatures of the pass. If you fight, victories will earn experience.",
+    "Pasa en silencio o desafía a las criaturas del paso. Si luchas, las victorias te darán experiencia."
+  ],
+  "La grande glissade": [
+    "The great slide",
+    "El gran deslizamiento"
+  ],
+  "Quand j’étais petite, je rêvais de voler jusqu’au refuge. Avec ta voile, on pourrait enfin tenter la traversée.": [
+    "As a child, I dreamed of flying to the shelter. With your sail we could finally try the crossing.",
+    "De niña soñaba con volar al refugio. Con tu vela por fin podríamos intentar el cruce."
+  ],
+  "Prends de la vitesse, saute et plane jusqu’au bout. Tu peux laisser le chrono de côté et admirer la neige.": [
+    "Gather speed, jump and glide to the end. You can ignore the timer and admire the snow.",
+    "Toma velocidad, salta y planea hasta el final. Puedes olvidar el cronómetro y admirar la nieve."
+  ],
+  "Les feux du nord": [
+    "Northern fires",
+    "Los fuegos del norte"
+  ],
+  "Les équipes de garde ont déserté trois postes envahis par les bêtes. Le vent nous apporte leurs cris.": [
+    "The guards abandoned three posts overrun by beasts. The wind brings us their cries.",
+    "Los guardias abandonaron tres puestos invadidos por bestias. El viento nos trae sus gritos."
+  ],
+  "Reprends les trois postes pour dégager le chemin du refuge. Les porteurs de braises attendent ton signal.": [
+    "Recapture all three posts to clear the path to shelter. The ember carriers await your signal.",
+    "Recupera los tres puestos para despejar el camino al refugio. Los portadores de brasas esperan tu señal."
+  ],
+  "Le glacier bleu": [
+    "The blue glacier",
+    "El glaciar azul"
+  ],
+  "Ce fil sur la défense de Frimadonte menait ici. Givremorne attend derrière trois verrous pris dans la glace.": [
+    "That thread on Frimadonte's tusk led here. Givremorne awaits behind three locks trapped in ice.",
+    "El hilo del colmillo de Frimadonte llevaba aquí. Givremorne espera tras tres cierres atrapados en el hielo."
+  ],
+  "Brise les verrous et ramène-le vers nous. S’il lève la tête, écarte-toi avant que sa trompe balaie la glace.": [
+    "Break the locks and bring him back to us. If he raises his head, move aside before his trunk sweeps the ice.",
+    "Rompe los cierres y tráelo de vuelta. Si levanta la cabeza, apártate antes de que su trompa barra el hielo."
+  ],
+  "La nasse fleurie": [
+    "The flowering trap",
+    "La trampa florida"
+  ],
+  "Moi, c’est Virelio. J’ai suivi une luciole éteinte jusque dans cette nasse. Les chaînes se sont serrées toutes seules.": [
+    "I'm Virelio. I followed an extinguished firefly into this trap. The chains tightened by themselves.",
+    "Soy Virelio. Seguí una luciérnaga apagada hasta esta trampa. Las cadenas se apretaron solas."
+  ],
+  "Délivre-moi, puis fais fuir la sentinelle. Mène-moi à l’abri, je garde la luciole au chaud entre mes mains.": [
+    "Free me, then drive off the sentinel. Lead me to shelter; I'm keeping the firefly warm in my hands.",
+    "Libérame y ahuyenta al centinela. Llévame al refugio, mantengo caliente la luciérnaga entre mis manos."
+  ],
+  "Les prismes de rosée": [
+    "Dew prisms",
+    "Los prismas de rocío"
+  ],
+  "Les fleurs que tu as ouvertes nous offrent deux pollens. L’un durcit tes poings, l’autre amortit les coups reçus.": [
+    "The flowers you opened give us two pollens. One hardens your fists, the other softens incoming blows.",
+    "Las flores que abriste nos dan dos pólenes. Uno endurece tus puños, el otro amortigua los golpes."
+  ],
+  "Le pollen tiendra jusqu’au bout du marais. Frappe les prismes pour secouer la boue qui les recouvre.": [
+    "The pollen will last through the marsh. Strike the prisms to shake off their mud.",
+    "El polen durará hasta el final del pantano. Golpea los prismas para quitarles el barro."
+  ],
+  "Les trois reflets": [
+    "The three reflections",
+    "Los tres reflejos"
+  ],
+  "Trois reflets pour une seule bête ! Hydralys se tient sous les feuilles et chacune de ses têtes te surveille.": [
+    "Three reflections for a single beast! Hydralys hides beneath the leaves, every head watching you.",
+    "¡Tres reflejos para una sola bestia! Hydralys se esconde bajo las hojas y cada cabeza te vigila."
+  ],
+  "Si les trois cous se replient ensemble, recule vite. Après leur détente, tu auras le temps de contre-attaquer.": [
+    "If all three necks coil together, back away quickly. Once they spring, you'll have time to counterattack.",
+    "Si los tres cuellos se repliegan juntos, retrocede rápido. Tras su ataque tendrás tiempo de contraatacar."
+  ],
+  "Les joncs couchés": [
+    "The bent reeds",
+    "Los juncos tumbados"
+  ],
+  "Les joncs cachent un sentier à l’écart des créatures. En passant sans bruit, tu peux leur échapper.": [
+    "The reeds hide a path far from the creatures. Move quietly and you can escape them.",
+    "Los juncos esconden un sendero lejos de las criaturas. Si pasas sin ruido, podrás escapar."
+  ],
+  "Tu préfères livrer bataille pour gagner de l’expérience ? Garde de l’élan pour te dégager de la boue.": [
+    "Would you rather fight for experience? Keep your momentum to break free of the mud.",
+    "¿Prefieres combatir para ganar experiencia? Conserva el impulso para salir del barro."
+  ],
+  "Le vol des lucioles": [
+    "Flight of the fireflies",
+    "El vuelo de las luciérnagas"
+  ],
+  "Notre petite luciole a rallumé sa lanterne ! Voilà qu’elle veut faire la course avec toi au-dessus des fleurs.": [
+    "Our little firefly has relit its lantern! Now it wants to race you above the flowers.",
+    "¡Nuestra pequeña luciérnaga ha encendido su farol! Ahora quiere correr contigo sobre las flores."
+  ],
+  "Cours, saute et déploie ta voile. Tu peux tenter un record ou prendre le temps de voir le marais s’illuminer.": [
+    "Run, jump and spread your sail. Aim for a record or take time to see the marsh light up.",
+    "Corre, salta y despliega tu vela. Busca un récord o tómate tiempo para ver iluminarse el pantano."
+  ],
+  "Les pontons perdus": [
+    "The lost boardwalks",
+    "Los embarcaderos perdidos"
+  ],
+  "Nos trois postes de veille sont envahis. Les habitants n’osent plus traverser les pontons après la tombée du jour.": [
+    "Our three watch posts are overrun. People no longer dare cross the boardwalks after dark.",
+    "Nuestros tres puestos de vigilancia están invadidos. La gente ya no se atreve a cruzar las pasarelas de noche."
+  ],
+  "Reprends chaque poste aux créatures de la brume. La lumière des fleurs guidera les familles vers le village.": [
+    "Take back each post from the mist creatures. The flowers' light will guide families to the village.",
+    "Recupera cada puesto de las criaturas de la niebla. La luz de las flores guiará a las familias al pueblo."
+  ],
+  "La mare de Myrk": [
+    "Myrk's pool",
+    "La charca de Myrk"
+  ],
+  "La luciole s’est posée près de trois verrous. Au fond de la mare, Myrk répond à sa lumière par un cri.": [
+    "The firefly landed beside three locks. Deep in the pool, Myrk answers its light with a cry.",
+    "La luciérnaga se posó junto a tres cierres. En el fondo de la charca, Myrk responde a su luz con un grito."
+  ],
+  "Ouvre les verrous et va le chercher. Si ses spores te repoussent, reviens dans son dos quand il reprend son souffle.": [
+    "Open the locks and fetch him. If his spores push you back, circle behind while he catches his breath.",
+    "Abre los cierres y ve a buscarlo. Si las esporas te empujan, ponte a su espalda mientras recupera el aliento."
+  ],
+  "La forge basse": [
+    "The lower forge",
+    "La forja baja"
+  ],
+  "Mycora, apprentie de Bardoc ! J’étais venue réparer la soupape quand des chaînes ont jailli de l’enclume.": [
+    "Mycora, Bardoc's apprentice! I came to repair the valve when chains burst from the anvil.",
+    "¡Mycora, aprendiz de Bardoc! Vine a reparar la válvula cuando brotaron cadenas del yunque."
+  ],
+  "Brise-les et mets la sentinelle hors de combat. Guide-moi vers l’abri avant que mon tablier ne prenne feu.": [
+    "Break them and defeat the sentinel. Guide me to shelter before my apron catches fire.",
+    "Rompe las cadenas y derrota al centinela. Guíame al refugio antes de que arda mi delantal."
+  ],
+  "Le foyer des prismes": [
+    "The prism hearth",
+    "El hogar de los prismas"
+  ],
+  "Je peux tremper le métal pour renforcer tes frappes ou en faire de fines plaques qui dévieront les coups.": [
+    "I can temper metal to strengthen your strikes or make thin plates that deflect blows.",
+    "Puedo templar el metal para fortalecer tus golpes o fabricar placas finas que desvíen los ataques."
+  ],
+  "Cette forge te prête sa force jusqu’à la sortie des Terres Ardentes. Frappe les prismes encore chauds.": [
+    "This forge lends you its strength until you leave the Burning Lands. Strike the still-hot prisms.",
+    "Esta forja te presta su fuerza hasta salir de las Tierras Ardientes. Golpea los prismas aún calientes."
+  ],
+  "La coulée noire": [
+    "The black lava flow",
+    "La colada negra"
+  ],
+  "Tout à l’heure, j’ai pris Basalcor pour un rocher. Je te jure que sa carapace ressemble à de la lave refroidie !": [
+    "Earlier I mistook Basalcor for a rock. I swear his shell looks like cooled lava!",
+    "Antes confundí a Basalcor con una roca. ¡Juro que su caparazón parece lava fría!"
+  ],
+  "Quand il rentre ses pattes, il va charger. Esquive par le côté et rejoins-le dès qu’il ralentit.": [
+    "When he pulls in his legs, he'll charge. Dodge sideways and catch up as soon as he slows down.",
+    "Cuando retraiga las patas, embestirá. Esquiva de lado y alcánzalo cuando disminuya la velocidad."
+  ],
+  "Le passage des suies": [
+    "The soot passage",
+    "El paso del hollín"
+  ],
+  "Avec cette fumée, même mes meilleurs guetteurs voient à peine leurs pieds. Tu peux contourner les patrouilles.": [
+    "In this smoke even my best sentries can barely see their feet. You can go around the patrols.",
+    "Con este humo hasta mis mejores vigías apenas ven sus pies. Puedes rodear las patrullas."
+  ],
+  "Le métal se travaille à coups de marteau. Toi aussi, tu gagneras en expérience en affrontant ces créatures.": [
+    "Metal is worked with hammer blows. You too will gain experience by facing these creatures.",
+    "El metal se trabaja a martillazos. Tú también ganarás experiencia enfrentando a estas criaturas."
+  ],
+  "La rampe rouge": [
+    "The red ramp",
+    "La rampa roja"
+  ],
+  "Bardoc dit que seules les étincelles savent voler ici. J’aimerais bien voir sa tête quand tu ouvriras ta voile !": [
+    "Bardoc says only sparks can fly here. I'd love to see his face when you open your sail!",
+    "Bardoc dice que aquí solo vuelan las chispas. ¡Me encantaría ver su cara cuando abras tu vela!"
+  ],
+  "Cours sur la pierre sombre, saute et plane loin de la lave. Essaie de battre le chrono si tu en as envie.": [
+    "Run on dark stone, jump and glide away from lava. Try beating the timer if you feel like it.",
+    "Corre sobre la piedra oscura, salta y planea lejos de la lava. Intenta superar el tiempo si quieres."
+  ],
+  "Les postes de fonte": [
+    "The smelting posts",
+    "Los puestos de fundición"
+  ],
+  "Le métal refroidit dans les conduites. Les ouvriers ne peuvent plus approcher des trois postes pris par les bêtes.": [
+    "Metal cools in the pipes. Workers can no longer reach three posts seized by beasts.",
+    "El metal se enfría en las tuberías. Los obreros ya no pueden acercarse a los tres puestos tomados por bestias."
+  ],
+  "Chasse les occupants de ces trois postes. Je retiendrai la pression tant que mes pinces tiendront le coup.": [
+    "Drive out the occupants of all three posts. I'll hold the pressure as long as my tongs endure.",
+    "Expulsa a los ocupantes de los tres puestos. Aguantaré la presión mientras resistan mis tenazas."
+  ],
+  "Le creuset d’Ignorak": [
+    "Ignorak's crucible",
+    "El crisol de Ignorak"
+  ],
+  "La chaleur remonte jusque dans mes bottes. Trois verrous bloquent l’accès au creuset où brûle Ignorak.": [
+    "Heat rises into my boots. Three locks block the crucible where Ignorak burns.",
+    "El calor me sube hasta las botas. Tres cierres bloquean el acceso al crisol donde arde Ignorak."
+  ],
+  "Brise-les et affronte le gardien. Dès qu’il rougit, éloigne-toi pour éviter la seconde secousse.": [
+    "Break them and face the guardian. When he glows red, move away to avoid the second tremor.",
+    "Rompe los cierres y enfréntate al guardián. Cuando se ponga rojo, aléjate para evitar la segunda sacudida."
+  ],
+  "L’île à la dérive": [
+    "The drifting island",
+    "La isla a la deriva"
+  ],
+  "Je suis Mossin, le cartographe. Mon île a dérivé pendant que ces chaînes me retenaient au bord du vide.": [
+    "I'm Mossin, the cartographer. My island drifted away while these chains held me at the edge of the void.",
+    "Soy Mossin, el cartógrafo. Mi isla se alejó mientras las cadenas me retenían al borde del vacío."
+  ],
+  "Fais céder mes liens et bats la sentinelle. Je te suivrai jusqu’à l’abri avec ce qu’il reste de mes cartes.": [
+    "Break my bonds and defeat the sentinel. I'll follow you to shelter with what's left of my maps.",
+    "Rompe mis ataduras y derrota al centinela. Te seguiré al refugio con lo que queda de mis mapas."
+  ],
+  "Les prismes du ciel": [
+    "The sky prisms",
+    "Los prismas del cielo"
+  ],
+  "D’ici, je peux appeler la force de l’orage dans tes poings ou plier le vent autour de toi pour te protéger.": [
+    "From here I can summon the storm's strength into your fists or bend the wind around you for protection.",
+    "Desde aquí puedo invocar la fuerza de la tormenta en tus puños o doblar el viento a tu alrededor para protegerte."
+  ],
+  "Le vent restera ton allié jusqu’au bout de l’archipel. Vise les prismes et frappe pour dégager la route.": [
+    "The wind remains your ally through the archipelago. Aim at the prisms and strike to clear the route.",
+    "El viento será tu aliado hasta el final del archipiélago. Apunta a los prismas y golpea para despejar la ruta."
+  ],
+  "La pince des nuages": [
+    "The cloud claw",
+    "La pinza de las nubes"
+  ],
+  "Sur ma carte, cette île a la forme d’un croissant. Depuis que Scorvane y niche, elle a surtout deux grosses pinces.": [
+    "On my map, this island is crescent-shaped. Since Scorvane nested here, it has mostly two huge claws.",
+    "En mi mapa, esta isla tiene forma de creciente. Desde que Scorvane anida aquí, tiene sobre todo dos grandes pinzas."
+  ],
+  "Garde un œil sur ses pinces quand elles s’ouvrent. Sors du cercle, puis frappe pendant qu’elles se referment.": [
+    "Watch his claws when they open. Leave the circle, then strike while they close.",
+    "Vigila sus pinzas cuando se abran. Sal del círculo y golpea mientras se cierran."
+  ],
+  "Le pont de brume": [
+    "The mist bridge",
+    "El puente de niebla"
+  ],
+  "Les oiseaux ont délaissé cette route. La brume pourrait bien te cacher aux yeux des créatures qui la gardent.": [
+    "Birds have abandoned this route. The mist might hide you from the creatures guarding it.",
+    "Las aves abandonaron esta ruta. La niebla podría ocultarte de las criaturas que la guardan."
+  ],
+  "Tu peux choisir de les affronter pour gagner de l’expérience. Prends garde au vide dans ton dos.": [
+    "You can choose to fight them for experience. Beware the void behind you.",
+    "Puedes enfrentarte a ellas para ganar experiencia. Cuidado con el vacío a tu espalda."
+  ],
+  "Le vol du cartographe": [
+    "The cartographer's flight",
+    "El vuelo del cartógrafo"
+  ],
+  "Je donnerais tout pour revoir mon île depuis le ciel. Prends de l’élan et saute, je suivrai ta voile des yeux.": [
+    "I'd give anything to see my island from above again. Gather speed and jump; I'll watch your sail.",
+    "Daría todo por volver a ver mi isla desde el cielo. Toma impulso y salta; seguiré tu vela con la mirada."
+  ],
+  "Plane jusqu’au bout de ce passage. Si tu veux faire la course, je noterai ton temps dans un coin de ma carte.": [
+    "Glide to the end of the passage. If you want to race, I'll note your time in a corner of my map.",
+    "Planea hasta el final del paso. Si quieres competir, anotaré tu tiempo en una esquina del mapa."
+  ],
+  "Les trois amarres": [
+    "The three moorings",
+    "Las tres amarras"
+  ],
+  "Les trois postes d’amarrage sont occupés. Sans eux, les îles s’éloignent et nos ponts se tendent dangereusement.": [
+    "The three mooring posts are occupied. Without them the islands drift apart and our bridges stretch dangerously.",
+    "Los tres puestos de amarre están ocupados. Sin ellos las islas se alejan y los puentes se tensan peligrosamente."
+  ],
+  "Reprends les trois postes avant que les dernières attaches cèdent. J’aiderai Mossin à retrouver sa maison.": [
+    "Recapture all three posts before the last ties snap. I'll help Mossin find his home.",
+    "Recupera los tres puestos antes de que cedan las últimas ataduras. Ayudaré a Mossin a encontrar su casa."
+  ],
+  "La balise haute": [
+    "The high beacon",
+    "La baliza alta"
+  ],
+  "Là, tout près d’Orvane, c’est le toit de chez moi ! Trois verrous nous barrent la route du dernier îlot.": [
+    "There, near Orvane, is the roof of my home! Three locks block the path to the last islet.",
+    "¡Allí, junto a Orvane, está el tejado de mi casa! Tres cierres bloquean el camino al último islote."
+  ],
+  "Ouvre-les, puis garde de la place pour sauter. Orvane déplace son cercle juste avant de frapper.": [
+    "Open them, then leave room to jump. Orvane moves his circle just before striking.",
+    "Ábrelos y deja espacio para saltar. Orvane mueve su círculo justo antes de golpear."
+  ],
+  "Le seuil des ombres": [
+    "The shadow threshold",
+    "El umbral de las sombras"
+  ],
+  "Je suis Lizor. Tu as entendu mon appel depuis les îles ? Ces chaînes me serrent quand je prononce ton nom.": [
+    "I'm Lizor. Did you hear my call from the islands? These chains tighten when I speak your name.",
+    "Soy Lizor. ¿Oíste mi llamada desde las islas? Estas cadenas se aprietan cuando pronuncio tu nombre."
+  ],
+  "Aide-moi à les briser et terrasse la sentinelle. Conduis-moi à l’abri, il faut que je te raconte ce que j’ai vu.": [
+    "Help me break them and defeat the sentinel. Lead me to safety; I must tell you what I saw.",
+    "Ayúdame a romperlas y derrota al centinela. Llévame al refugio; debo contarte lo que vi."
+  ],
+  "Les éclats d’Elyr": [
+    "Shards of Elyr",
+    "Los fragmentos de Elyr"
+  ],
+  "Lizor a reconnu dans la brume un geste de chaque gardien. Leurs souvenirs peuvent guider ta frappe ou ta garde.": [
+    "Lizor recognized a gesture of every guardian in the mist. Their memories can guide your strikes or guard.",
+    "Lizor reconoció en la niebla un gesto de cada guardián. Sus recuerdos pueden guiar tu ataque o defensa."
+  ],
+  "Ce dernier don te suivra jusqu’au cœur d’Elyr. Frappe les prismes pour que la lumière traverse les ombres.": [
+    "This last gift will follow you to Elyr's heart. Strike the prisms so light passes through shadows.",
+    "Este último don te acompañará al corazón de Elyr. Golpea los prismas para que la luz atraviese las sombras."
+  ],
+  "Le fond du souvenir": [
+    "The depths of memory",
+    "El fondo del recuerdo"
+  ],
+  "J’ai vu la peur de Nacreon prendre la forme d’Abysmare. Ses tentacules cherchent encore le fond de la mer.": [
+    "I saw Nacreon's fear take the form of Abysmare. Its tentacles still seek the ocean floor.",
+    "Vi el miedo de Nacreon tomar la forma de Abysmare. Sus tentáculos aún buscan el fondo del mar."
+  ],
+  "Quand il les dresse, quitte le cercle. Attends que les bras retombent et rends le premier coup.": [
+    "When it raises them, leave the circle. Wait for the arms to fall and return the first blow.",
+    "Cuando los levante, sal del círculo. Espera que bajen los brazos y devuelve el primer golpe."
+  ],
+  "La marche des peurs": [
+    "The march of fears",
+    "La marcha de los miedos"
+  ],
+  "Ces silhouettes rejouent les batailles de ceux qui t’ont précédé. Tu peux les laisser passer en silence.": [
+    "These silhouettes reenact the battles of those who came before you. You can let them pass in silence.",
+    "Estas siluetas repiten las batallas de quienes te precedieron. Puedes dejarlas pasar en silencio."
+  ],
+  "Si tu décides de les affronter, l’expérience gagnée te servira encore devant le dernier gardien.": [
+    "If you choose to fight them, the experience will help you face the final guardian.",
+    "Si decides enfrentarte a ellas, la experiencia ganada te ayudará ante el último guardián."
+  ],
+  "L’envol des noms": [
+    "The flight of names",
+    "El vuelo de los nombres"
+  ],
+  "Tu te souviens des cloches d’Oréal ? Je les entends chaque fois que tu déplies ta voile. Essaie encore !": [
+    "Remember the bells of Oréal? I hear them whenever you spread your sail. Try again!",
+    "¿Recuerdas las campanas de Oréal? Las oigo cada vez que despliegas tu vela. ¡Inténtalo otra vez!"
+  ],
+  "Cours, saute et plane jusqu’à l’autre rive. Le chrono peut attendre, je veux entendre les cloches avec toi.": [
+    "Run, jump and glide to the far bank. The timer can wait; I want to hear the bells with you.",
+    "Corre, salta y planea hasta la otra orilla. El cronómetro puede esperar; quiero oír las campanas contigo."
+  ],
+  "Les postes de l’aube": [
+    "The dawn posts",
+    "Los puestos del alba"
+  ],
+  "Trois postes retiennent les souvenirs de la terre, du vent et de la lumière. La brume y a placé ses derniers soldats.": [
+    "Three posts hold the memories of earth, wind and light. The mist placed its last soldiers there.",
+    "Tres puestos retienen los recuerdos de la tierra, el viento y la luz. La niebla colocó allí a sus últimos soldados."
+  ],
+  "Libère les trois postes. Tu as déjà rendu leur voix à neuf gardiens, laisse-les maintenant te montrer la voie.": [
+    "Free the three posts. You've restored the voices of nine guardians; let them now show you the way.",
+    "Libera los tres puestos. Ya devolviste la voz a nueve guardianes; deja que ahora te enseñen el camino."
+  ],
+  "Le dernier battement": [
+    "The last heartbeat",
+    "El último latido"
+  ],
+  "Trois verrous te séparent d’Umbrelith. Sous chacune de ses formes, j’ai entendu le même cœur battre de peur.": [
+    "Three locks separate you from Umbrelith. Beneath each of his forms I heard the same heart beating in fear.",
+    "Tres cierres te separan de Umbrelith. Bajo cada una de sus formas oí el mismo corazón latir de miedo."
+  ],
+  "Brise les verrous et affronte ses trois formes. Quand tu atteindras le sanctuaire, souviens-toi de son nom.": [
+    "Break the locks and face his three forms. When you reach the sanctuary, remember his name.",
+    "Rompe los cierres y enfréntate a sus tres formas. Cuando llegues al santuario, recuerda su nombre."
+  ],
+  "Confidentialité": [
+    "Privacy policy",
+    "Privacidad"
+  ],
+  "Accès revue": [
+    "Review access",
+    "Acceso de revisión"
+  ],
+  "Accès revue Google Play": [
+    "Google Play review access",
+    "Acceso de revisión de Google Play"
+  ],
+  "Accès réservé à la revue. Aucun achat ni sauvegarde n’est effectué.": [
+    "Review access only. No purchase or save is performed.",
+    "Acceso exclusivo de revisión. No se realiza ninguna compra ni se guarda la partida."
+  ],
+  "Code fourni dans Play Console": [
+    "Code provided in Play Console",
+    "Código proporcionado en Play Console"
+  ],
+  "Ouvrir": [
+    "Open",
+    "Abrir"
+  ],
+  "Chapitre %d": [
+    "Chapter %d",
+    "Capítulo %d"
+  ],
+  "Code invalide.": [
+    "Invalid code.",
+    "Código no válido."
+  ],
+  "Quitter la revue": [
+    "Exit review",
+    "Salir de la revisión"
+  ],
+  "Mode revue · partie non sauvegardée": [
+    "Review mode · game not saved",
+    "Modo de revisión · partida no guardada"
+  ],
+  "Qualité graphique": [
+    "Graphics quality",
+    "Calidad gráfica"
+  ],
+  "Élevé": [
+    "High",
+    "Alta"
+  ],
+  "Économique": [
+    "Battery saver",
+    "Ahorro"
+  ],
+  "Ultra": [
+    "Ultra",
+    "Ultra"
+  ],
+  "Audio": [
+    "Sound",
+    "Sonido"
+  ],
+  "Mise à jour automatique": [
+    "Automatic updates",
+    "Actualización automática"
+  ],
+  "Monte / descends au joystick · Saut pour lâcher": [
+    "Joystick: climb up/down · Jump to release",
+    "Joystick: sube/baja · Salta para soltarte"
+  ],
+  "Agir · Monter à l’échelle": [
+    "Interact · Climb ladder",
+    "Interactuar · Subir escalera"
+  ],
+  "Agir · S’agripper à la roche": [
+    "Interact · Grab rock",
+    "Interactuar · Agarrar roca"
+  ],
+  "Agir · Récupérer l’objet": [
+    "Interact · Collect item",
+    "Interactuar · Recoger objeto"
+  ],
+  "Objet découvert  ·  +35 XP  ·  2 baies  ·  +22 vie": [
+    "Item found · +35 XP · 2 berries · +22 HP",
+    "Objeto hallado · +35 XP · 2 bayas · +22 vida"
+  ],
+  "Lâcher": [
+    "Release",
+    "Soltar"
+  ],
+  "Mise à jour disponible": [
+    "Update available",
+    "Actualización disponible"
+  ],
+  "Mises à jour de Velumi": [
+    "Velumi updates",
+    "Actualizaciones de Velumi"
+  ],
+  "Vérifier les mises à jour": [
+    "Check updates",
+    "Buscar actualizaciones"
+  ],
+  "Télécharger et installer": [
+    "Download and install",
+    "Descargar e instalar"
+  ],
+  "SYNC 30 NUMÉRIQUE": [
+    "SYNC 30 DIGITAL",
+    "SYNC 30 DIGITAL"
+  ],
+  "Autorise VELUMI à installer les mises à jour puis reviens ici.": [
+    "Allow VELUMI to install updates, then return here.",
+    "Permite a VELUMI instalar actualizaciones y vuelve aquí."
+  ],
+  "Cette APK ne correspond pas à VELUMI.": [
+    "This APK is not VELUMI.",
+    "Este APK no corresponde a VELUMI."
+  ],
+  "Cette version est déjà installée.": [
+    "This version is already installed.",
+    "Esta versión ya está instalada."
+  ],
+  "Confirme la mise à jour dans l’installateur Android.": [
+    "Confirm the update in Android's installer.",
+    "Confirma la actualización en el instalador de Android."
+  ],
+  "Fichier de mise à jour invalide.": [
+    "Invalid update file.",
+    "Archivo de actualización inválido."
+  ],
+  "L’installation est réservée à Android.": [
+    "Installation is available only on Android.",
+    "La instalación solo está disponible en Android."
+  ],
+  "Signature différente. Installation annulée.": [
+    "Signature differs. Installation cancelled.",
+    "Firma diferente. Instalación cancelada."
+  ],
+  "Touche Installer pour poursuivre après autorisation.": [
+    "Tap Install to continue after granting permission.",
+    "Toca Instalar para continuar tras autorizar."
+  ],
+  "Téléchargement en cours": [
+    "Downloading",
+    "Descargando"
+  ],
+  "Application à jour": [
+    "App is up to date",
+    "Aplicación actualizada"
+  ],
+  "Connexion impossible. Réessaie plus tard.": [
+    "Connection failed. Try again later.",
+    "No se pudo conectar. Inténtalo más tarde."
+  ],
+  "Connexion à GitHub…": [
+    "Connecting to GitHub…",
+    "Conectando a GitHub…"
+  ],
+  "Contrôle du fichier · %d %%": [
+    "Checking file · %d %%",
+    "Verificando archivo · %d %%"
+  ],
+  "Contrôle du fichier…": [
+    "Checking file…",
+    "Verificando archivo…"
+  ],
+  "Contrôle indisponible": [
+    "Verification unavailable",
+    "Verificación no disponible"
+  ],
+  "Dernière vérification réussie le ": [
+    "Last successful check on ",
+    "Última verificación correcta el "
+  ],
+  "GitHub indisponible. Réessaie plus tard.": [
+    "GitHub unavailable. Try again later.",
+    "GitHub no disponible. Inténtalo más tarde."
+  ],
+  "Mise à jour prête à installer": [
+    "Update ready to install",
+    "Actualización lista para instalar"
+  ],
+  "Préférences non sauvegardées": [
+    "Preferences not saved",
+    "Preferencias no guardadas"
+  ],
+  "Redirection refusée": [
+    "Redirect refused",
+    "Redirección rechazada"
+  ],
+  "Téléchargement annulé": [
+    "Download cancelled",
+    "Descarga cancelada"
+  ],
+  "Téléchargement de %s · %d %%": [
+    "Downloading %s · %d %%",
+    "Descargando %s · %d %%"
+  ],
+  "Vérification annulée": [
+    "Verification cancelled",
+    "Verificación cancelada"
+  ],
+  "Vérification disponible": [
+    "Verification available",
+    "Verificación disponible"
+  ],
+  "Vérification en cours…": [
+    "Checking…",
+    "Verificando…"
+  ],
+  "Vérifie l’espace de stockage": [
+    "Check storage space",
+    "Comprueba el espacio de almacenamiento"
+  ],
+  "Écriture du fichier impossible": [
+    "Could not write file",
+    "No se pudo escribir el archivo"
+  ]
+}

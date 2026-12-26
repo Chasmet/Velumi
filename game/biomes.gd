@@ -81,6 +81,7 @@ func setup(world,id):
  w=world
  ch=id
  cfg=CLIMATES[id]
+ w.exploration.plan(w)
  w.rng.seed=12399+ch*329+1777*w.sector
  w.ambient.ambient_light_color=Color(cfg[7])
  w.ambient.ambient_light_energy=cfg[8]*(.77 if ch in [2,3,5,6,9] else 1.)

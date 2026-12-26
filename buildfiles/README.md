@@ -14,3 +14,6 @@ Installer Godot 4.9 Dev 1 et ses templates officiels, Android SDK (platform-tool
 `assemble-preview.py` corrige les attributs Vulkan de type texte dans le manifeste binaire généré par Godot 4.9 Dev 1, distingue les autorités AndroidX, ajoute le DEX de vérification/téléchargement, puis le script aligne et signe l'APK. Ne pas supprimer cette correction avant validation d'une nouvelle version du moteur.
 
 Le canal utilise les tags **preview49-vX.Y.Z** sur les prépublications GitHub (asset VELUMI-X.Y.Z-arm64.apk, versionCode et SHA256 dans les notes). L'ancienne release latest et Google Play restent inchangés. Chaque nouvelle mise à jour doit augmenter simultanément versionCode et version/name, et conserver le package + certificat. Le fichier 0.5.2 délivré directement a été contrôlé avec apksigner v2/v3 et zipalign, et contient 106 GLB. Les performances graphiques sur téléphone restent à valider.
+
+### Voice pack (0.5.3)
+The APK-only build materializes the existing 76-part Play voice archive from build-assets/velumi-voices-0.6.0 with SHA-256 verification. Local builds may use the complete already-extracted 720 Ogg files. All 720 voice paths and imported streams are validated in the signed APK.

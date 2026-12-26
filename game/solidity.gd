@@ -66,15 +66,28 @@ func motion_query(radius:float)->PhysicsShapeQueryParameters3D:
   queries[radius]=q
  return queries[radius]
 
-func safe_fraction(origin:Vector3,motion:Vector3,radius:float)->float:
+func safe_fraction(origin:Vector3,motion:Vector3,radius:float,mask:int=SOLID_LAYER)->float:
  if not native_motion or not is_inside_tree() or motion.length_squared()<.0000001: return 1.
  var state:=get_world_3d().direct_space_state
  if not state: return 1.
  var q:=motion_query(radius)
  q.transform=Transform3D(Basis.IDENTITY,origin+Vector3.UP*(maxf(radius,.42)+.065))
  q.motion=motion
+ q.collision_mask=mask
  var hits:=state.cast_motion(q)
- return hits[0] if hits.size()>=2 else 1.
+ var f:float=hits[0] if hits.size()>=2 else 1.
+ # The legacy capsules/cylinders keep their tested pathing behaviour.
+ # Precision architectural collision uses an independent native layer,
+ # leaving a contact skin to prevent repeated motion casts tunnelling.
+ if world.exploration.reserved(origin,.90) or world.exploration.reserved(origin+motion,.90):
+  q.collision_mask=8
+  var structure:=state.cast_motion(q)
+  if structure.size()>=2 and structure[0]<.9999:
+   f=minf(f,maxf(0.,structure[0]-.024/maxf(.025,motion.length())))
+ return f
+
+func vertical_fraction(origin:Vector3,dy:float,radius:float)->float:
+ return safe_fraction(origin,Vector3.UP*dy,radius,SOLID_LAYER|DECK_LAYER)
 
 func slide(origin:Vector3,target:Vector3,radius:float)->Vector3:
  var motion:=target-origin
