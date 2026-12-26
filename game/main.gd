@@ -8,6 +8,7 @@ var hud=preload("res://hud.gd").new()
 var camera=Camera3D.new()
 var view=SubViewport.new()
 var hero
+var hero_motion
 var player=Vector3.ZERO
 var yaw=0.
 var pitch=.28
@@ -342,6 +343,9 @@ func build_cast():
  preload("res://outfit.gd").new().dress(hero)
  var rigs=hero.find_children("*","Skeleton3D",true,false)
  if not rigs.is_empty():
+  hero_motion=preload("res://hero_motion.gd").new()
+  rigs[0].add_child(hero_motion)
+  hero_motion.setup(rigs[0],hero,12345 if testing else 0)
   var ik=preload("res://foot_ik.gd").new()
   rigs[0].add_child(ik)
   ik.setup(world,hero,rigs[0])
@@ -353,7 +357,6 @@ func build_cast():
  Cast.align_body(sage,guide.code)
  faces.clear()
  expression(sage,hero,true)
- expression(hero,sage,false)
  if sector!=2: world.block(sage.position,.245,1.3)
  altar=world.at(0.,145.)
  if sector==8:
@@ -629,6 +632,7 @@ func respawn():
   if e.hp>0: world.play(e.obj,e.data.idle)
   e.ring.visible=false
   e.time=.7
+ hero_motion.reset()
  world.play(hero,"Idle_Breathing")
  hero.reset_physics_interpolation()
 func persist(manual=false):
@@ -1192,8 +1196,13 @@ func controls():
  if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_Q) or Input.is_key_pressed(KEY_LEFT): v.x-=1.
  return v.limit_length(1.)
 func move_axis(axis,dt):
+ var start:Vector3=player
+ var was_ground:bool=ground
+ var old_yaw:float=hero.rotation.y
  var d=Vector3(axis.x,0.,axis.y).rotated(UP,yaw)
- if world.exploration.step(self,axis,d,dt): return
+ if world.exploration.step(self,axis,d,dt):
+  hero_motion.interrupt(dt)
+  return
  var depth=world.depth(player.x,-player.z)
  var on_deck:bool=player.y>world.floor_y(player.x,-player.z)+.095 and absf(world.walk_height(player,player.y,.10)-player.y)<.13
  var wet=not on_deck and ((chapter==1 and player.y<world.ridge(-player.z)-.22) or (chapter in [2,7] and depth>.17))
@@ -1245,7 +1254,7 @@ func move_axis(axis,dt):
     snd.footstep(chapter,wet)
     left_foot=not left_foot
     world.footfall(next,next-player,left_foot,wet)
-    foot=.22 if fast else .315
+    foot=hero_motion.step_interval()
  else:
   v_y-=dt*(4.4 if glide else 14.6)
   if glide:
@@ -1273,16 +1282,11 @@ func move_axis(axis,dt):
  if lock<=0.:
   if velocity.length()>.16:
    hero.rotation.y=lerp_angle(hero.rotation.y,atan2(velocity.x,velocity.z),minf(1.,dt*13.))
-  if ground and not world.exploration.traversal.special_pose():
-   var act="Idle_Breathing"
-   if d.length()>.08: act="Sprint" if fast else ("Run" if d.length()>.56 else "Walk")
-   if chapter==2 and wet: act="Swim"
-   var pace=clampf(velocity.length()/(4.35 if fast else 2.45),.60,1.22)
-   world.play(hero,act,true,pace if act!="Idle_Breathing" else 1.)
-  elif glide: world.play(hero,"Carry")
+ var travel:=Vector2(player.x-start.x,player.z-start.z).length()
+ hero_motion.drive(self,axis,travel,angle_difference(old_yaw,hero.rotation.y),wet,not was_ground and ground,dt)
  hero.position=player
  if hero.has_meta("foot_ik"):
-  hero.get_meta("foot_ik").plant_enabled=ground and not wet and not testing
+  hero.get_meta("foot_ik").plant_enabled=ground and not wet and not testing and hero_motion.gesture!="sit"
  if hero.has_meta("cape_material"):
   hero.get_meta("cape_material").set_shader_parameter("motion",clampf(velocity.length()/4.35,0.,1.) if not glide else 1.)
  shadow.position=Vector3(player.x,base+.029,player.z)
@@ -1436,6 +1440,7 @@ func step(dt):
   world.living(player,dt)
   update_camera(dt)
  elif mode in ["victory","dialogue"]:
+  if mode=="dialogue": hero_motion.dialogue(dt,sage.position)
   world.living(player,dt)
   highlight.visible=false
  ui()

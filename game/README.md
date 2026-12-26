@@ -57,3 +57,7 @@ All original E027 tower meshes register their sloped ladder from the instance tr
 - Optional merchant, coins, three equipment upgrades, ten chapter contracts and sealed relic chambers. Equipment, currency, clock, contract progress and puzzle rewards are saved per slot.
 - French, English and Spanish UI. Original 720 voiced story lines retained. Legacy checkpoint migration handles new obstacles.
 - Android package and signing certificate unchanged from 0.5.4. Preview only. Regression checks: campaign, recovery, imported_ladders, traversal, combat, climate, adventure_save, adventure_touch, physical_world, trace_integrity, home, touch, hud_layers, pacing_check and live_smoke. Linux headless and software-rendered Vulkan/OpenGL checks do not certify Android FPS or thermal performance.
+
+## APK Test 0.6.1 — Veloluni animation update
+
+Only the hero animation controller is changed. Eight shuffled gestures with varied timing, asymmetry and smooth additive posing; contextual recovery, warming hands, alertness and long idle rest. Motion and actions interrupt idle immediately. Actual travel speed controls blended locomotion and stride cadence; turning and movement influence spine, head, ears and satchel. Falling uses an airborne pose, landing adds a reaction, dialogue uses directed head movement and nodding. Existing skeleton, mesh, collision dimensions and other characters are unchanged. Facial expression is limited to the existing head/ear bones (no independent eye or mouth rig on the hero). Test: tests/hero_motion.gd.
